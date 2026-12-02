@@ -3,7 +3,7 @@
 > Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.
 
 - URL canonique : https://valentin-fiess.fr/about
-- Dernière mise à jour : 2026-09-10
+- Dernière mise à jour : 2026-12-02
 - Auteur : Valentin Fiess
 
 Je suis ingénieur IA/Data, basé à Pérols près de Montpellier
@@ -13,10 +13,13 @@ de la donnée et des modèles de langage, du prototype jusqu'à l'exploitation.
 ## Mon parcours professionnel
 
 **Juillet 2026 à aujourd'hui — Ingénieur IA/Data, Shaarp (Montpellier).**
-J'améliore les pipelines data et IA d'une application SaaS pour commerciaux :
-optimisation des flux de données, sélection et mise à jour des modèles LLM,
-amélioration continue de la stack MLOps. Technologies : API, LLM, MLOps,
-TypeScript, Data. [Voir l'étude de cas](/projets/raguia).
+SaaS B2B de prospection. Je conçois des agents IA pensés pour un maximum
+d'autonomie : ils livrent 24/7, je pilote et je relis. J'optimise modèles et
+harnais LLM sur mesure à partir de métriques réelles (coûts en baisse, qualité
+en hausse), je joue des golden sets issus de la production à chaque changement
+de modèle ou de prompt, et je construis une architecture LLM-agnostic
+souveraine (RGPD, fournisseurs français). Technologies : TypeScript, NestJS,
+PostgreSQL, OpenAI, Anthropic, Mistral, PostHog, Notion.
 
 **Février 2026 à juillet 2026 — Fondateur et développeur IA, Raguia
 (Montpellier).** J'ai développé un assistant RAG sécurisé : ingestion
@@ -42,10 +45,9 @@ converti les images en WebP et optimisé les performances et le contenu.
 
 ## Ma formation
 
-- **2022–2025 — Licence Développeur Data/IA, EPSI Montpellier.** Diplômé,
-  spécialité Développement et Big Data, titre RNCP de niveau 6.
-- **2021–2022 — BTS Management Économique de la Construction (1ère année),**
-  Lycée Aimé Césaire, Clisson.
+- **2024–2025 — Licence Développeur Data/IA, EPSI Montpellier.** Bac+3,
+  titre RNCP de niveau 6.
+- **2022–2024 — BTS Développeur Fullstack, EPSI Montpellier.**
 - **2020 — Certification TOSA,** Gréta, Clermont-l'Hérault. Word 688,
   Excel 815, PowerPoint 715.
 - **2018–2020 — Baccalauréat STI2D,** Lycée Émile Peytavin, Mende.

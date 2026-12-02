@@ -43,11 +43,11 @@ export const seoRoutes = [
   {
     path: '/',
     slug: 'home',
-    lastmod: '2026-07-11',
-    title: 'Valentin Fiess | Ingénieur IA & Data',
+    lastmod: '2026-12-02',
+    title: 'Valentin Fiess | Ingénieur IA & Data, expert LLM et agents IA',
     description:
-      'Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours.',
-    og: { kicker: 'valentin-fiess.fr', heading: 'Ingénieur IA / Data', sub: 'RAG · LLM · MLOps · Python — Montpellier' },
+      'Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.',
+    og: { kicker: 'valentin-fiess.fr', heading: 'Ingénieur IA / Data', sub: 'LLM · Harnais custom · Agents IA métier — Montpellier' },
   },
   {
     path: '/projets',
@@ -224,7 +224,7 @@ export const seoRoutes = [
   {
     path: '/about',
     slug: 'about',
-    lastmod: '2026-09-10',
+    lastmod: '2026-12-02',
     title: 'À propos de Valentin Fiess | Ingénieur IA & Data',
     description:
       "Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.",

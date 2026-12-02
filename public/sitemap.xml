@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://valentin-fiess.fr/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/index.md" />
     <image:image>
       <image:loc>https://valentin-fiess.fr/assets/assets_index/Valentin_Fiess.webp</image:loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://valentin-fiess.fr/about</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/about.md" />
     <image:image>
       <image:loc>https://valentin-fiess.fr/assets/assets_index/Valentin_Fiess.webp</image:loc>
@@ -104,6 +104,6 @@
   </url>
   <url>
     <loc>https://valentin-fiess.fr/assets/assets_index/CV_Valentin_Fiess.pdf</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

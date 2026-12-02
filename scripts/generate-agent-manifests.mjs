@@ -105,7 +105,7 @@ const contentFor = (route) => {
 
 // Ressources indexables qui ne sont pas des routes de l'application.
 const extraSitemapUrls = [
-  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-07-11' },
+  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-12-02' },
 ];
 
 export const buildSitemap = () => {

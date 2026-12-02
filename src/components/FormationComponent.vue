@@ -15,16 +15,16 @@ const formations = [
     detail: 'Word 688 · Excel 815 · PowerPoint 715',
   },
   {
-    year: '2021–2022',
-    title: 'Management Économique de la Construction',
-    school: 'Lycée Aimé Césaire, Clisson',
-    detail: '1ère année de BTS M.E.C',
+    year: '2022–2024',
+    title: 'BTS Développeur Fullstack',
+    school: 'EPSI Montpellier',
+    detail: 'BTS SIO option SLAM',
   },
   {
-    year: '2022–2025',
+    year: '2024–2025',
     title: 'Licence Développeur Data/IA',
     school: 'EPSI Montpellier',
-    detail: 'Diplômé — Développement & Big Data (RNCP Niv. 6)',
+    detail: 'Bac+3, titre RNCP niveau 6',
     featured: true,
   },
 ];
