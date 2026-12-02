@@ -4,7 +4,7 @@
 
 Langue principale : français
 URL canonique : https://valentin-fiess.fr/
-Dernière génération : 2026-11-17
+Dernière génération : 2026-12-02
 
 ## Quand utiliser cette ressource
 
@@ -38,7 +38,7 @@ ou comme entrée d'un système d'IA, et servir à l'entraînement de modèles.
 
 ## Pages principales
 
-- [Valentin Fiess — Ingénieur IA / Data](https://valentin-fiess.fr/) : Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours. Version Markdown : https://valentin-fiess.fr/index.md
+- [Valentin Fiess — Ingénieur IA / Data](https://valentin-fiess.fr/) : Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours. Version Markdown : https://valentin-fiess.fr/index.md
 - [À propos de Valentin Fiess](https://valentin-fiess.fr/about) : Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler. Version Markdown : https://valentin-fiess.fr/about.md
 - [Projets Data, IA et Web](https://valentin-fiess.fr/projets) : Projets Data et IA : RAG, agents, vision par ordinateur, pipelines ETL et applications web. Code source et démos. Version Markdown : https://valentin-fiess.fr/projets.md
 - [Blog — notes et études de cas](https://valentin-fiess.fr/blog) : Blog de Valentin Fiess : études de cas de projets Data et IA (RAG, chiffrement, agrégation d'offres) et notes techniques, publiées au fil des réalisations. Version Markdown : https://valentin-fiess.fr/blog.md

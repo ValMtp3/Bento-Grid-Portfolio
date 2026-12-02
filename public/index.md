@@ -1,9 +1,9 @@
 # Valentin Fiess — Ingénieur IA / Data
 
-> Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours.
+> Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.
 
 - URL canonique : https://valentin-fiess.fr/
-- Dernière mise à jour : 2026-07-11
+- Dernière mise à jour : 2026-12-02
 - Auteur : Valentin Fiess
 
 Je suis ingénieur IA/Data à Montpellier, en France. Je travaille sur

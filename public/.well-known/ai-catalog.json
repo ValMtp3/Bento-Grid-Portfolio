@@ -1,7 +1,7 @@
 {
   "specification": "https://ai-catalog.io/",
   "version": "1.0",
-  "updated": "2026-11-17T00:00:00.000Z",
+  "updated": "2026-12-02T00:00:00.000Z",
   "name": "Valentin Fiess — Portfolio",
   "description": "Site personnel et portfolio de Valentin Fiess, Ingénieur IA / Data basé à Montpellier (France).",
   "url": "https://valentin-fiess.fr/",
@@ -29,8 +29,8 @@
       "title": "Valentin Fiess — Ingénieur IA / Data",
       "url": "https://valentin-fiess.fr/",
       "markdown": "https://valentin-fiess.fr/index.md",
-      "description": "Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours.",
-      "updated": "2026-07-11"
+      "description": "Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.",
+      "updated": "2026-12-02"
     },
     {
       "title": "Projets Data, IA et Web",
@@ -142,7 +142,7 @@
       "url": "https://valentin-fiess.fr/about",
       "markdown": "https://valentin-fiess.fr/about.md",
       "description": "Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.",
-      "updated": "2026-09-10"
+      "updated": "2026-12-02"
     },
     {
       "title": "Contacter Valentin Fiess",
