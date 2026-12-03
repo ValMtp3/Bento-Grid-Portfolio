@@ -1,42 +1,39 @@
 {
-  "generatedAt": "2026-11-28T00:48:06.043Z",
+  "generatedAt": "2026-12-03T18:10:03.864Z",
   "github": {
-    "lastCommit": null,
+    "lastCommit": {
+      "repo": "ValMtp3/Bento-Grid-Portfolio",
+      "sha": "1ac1ba432f424bfb59140b1109e579ae17097aab",
+      "date": "2026-12-03T10:33:27Z",
+      "message": "fix: serve /favicon.ico for Bing/Brave and lock chat input until Turnstile token (#97)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/1ac1ba432f424bfb59140b1109e579ae17097aab"
+    },
     "week": {
       "days": 7,
-      "commits": 0,
-      "repos": 0,
-      "languages": []
+      "commits": 7,
+      "repos": 2,
+      "languages": [
+        {
+          "name": "Docs",
+          "share": 75
+        },
+        {
+          "name": "Vue",
+          "share": 10
+        },
+        {
+          "name": "JavaScript",
+          "share": 9
+        },
+        {
+          "name": "Config",
+          "share": 4
+        }
+      ]
     }
   },
   "om": {
     "last": {
-      "date": "2026-11-22T19:45:00Z",
-      "competition": "Ligue 1",
-      "matchday": 11,
-      "home": {
-        "name": "Marseille",
-        "tla": "OM",
-        "colors": [
-          "#2faee0",
-          "#ffffff"
-        ]
-      },
-      "away": {
-        "name": "Le Mans",
-        "tla": "LMF",
-        "colors": [
-          "#020101",
-          "#e60018"
-        ]
-      },
-      "outcome": "loss",
-      "score": {
-        "home": 2,
-        "away": 3
-      }
-    },
-    "next": {
       "date": "2026-11-29T14:00:00Z",
       "competition": "Ligue 1",
       "matchday": 12,
@@ -55,13 +52,39 @@
           "#2faee0",
           "#ffffff"
         ]
+      },
+      "outcome": "win",
+      "score": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    "next": {
+      "date": "2026-12-06T19:45:00Z",
+      "competition": "Ligue 1",
+      "matchday": 13,
+      "home": {
+        "name": "Marseille",
+        "tla": "OM",
+        "colors": [
+          "#2faee0",
+          "#ffffff"
+        ]
+      },
+      "away": {
+        "name": "Nice",
+        "tla": "NIC",
+        "colors": [
+          "#e30613",
+          "#000000"
+        ]
       }
     },
     "standing": {
-      "position": 6,
-      "points": 18,
-      "played": 11,
-      "won": 6,
+      "position": 3,
+      "points": 21,
+      "played": 12,
+      "won": 7,
       "draw": 0,
       "lost": 5
     },
