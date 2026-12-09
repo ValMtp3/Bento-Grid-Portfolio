@@ -1,38 +1,17 @@
 <script setup>
 import { computed } from 'vue';
 
+import { AVAILABILITY } from '../data/seo.js';
 import ResponsiveImage from './ResponsiveImage.vue';
 
-// Date de prise de poste. L'anciennete en decoule et se met a jour seule :
-// un chiffre ecrit en dur vieillirait en silence.
-const STARTED_AT = new Date('2026-07-01T00:00:00Z');
-
-const MONTHS_PER_YEAR = 12;
-
-const monthsSince = (from, now = new Date()) =>
-  Math.max(
-    (now.getFullYear() - from.getFullYear()) * MONTHS_PER_YEAR +
-      (now.getMonth() - from.getMonth()),
-    0,
-  );
-
-// "3 mois", "1 an", "2 ans et 4 mois".
-const formatSeniority = (months) => {
-  if (months < 1) return 'ce mois-ci';
-  if (months < MONTHS_PER_YEAR) return `${months} mois`;
-
-  const years = Math.floor(months / MONTHS_PER_YEAR);
-  const rest = months % MONTHS_PER_YEAR;
-  const yearsLabel = `${years} an${years > 1 ? 's' : ''}`;
-
-  return rest === 0 ? yearsLabel : `${yearsLabel} et ${rest} mois`;
-};
-
-const seniority = computed(() => formatSeniority(monthsSince(STARTED_AT)));
+// Shaarp est le dernier poste (juillet a decembre 2026). La carte suit
+// l'interrupteur AVAILABILITY de seo.js : fermee, elle ne dit plus
+// « en recherche », ce qui serait faux pour un recruteur.
+const heading = computed(() => (AVAILABILITY.open ? '$ En recherche' : '$ Profil'));
 
 const details = computed(() => [
-  { label: 'Depuis', value: `Juillet 2026 · ${seniority.value}` },
-  { label: 'Contrat', value: 'CDI' },
+  ...(AVAILABILITY.open ? [{ label: 'Dispo', value: 'Immédiate' }] : []),
+  { label: 'Contrat', value: 'CDI · Freelance' },
   { label: 'Focus', value: 'LLM · MLOps · Data' },
 ]);
 </script>
@@ -50,7 +29,7 @@ const details = computed(() => [
         <p
           class="mb-2 font-code text-[10px] font-semibold uppercase tracking-[0.18em] text-regal-navy-600 dark:text-regal-navy-400"
         >
-          $ En poste
+          {{ heading }}
         </p>
         <div class="flex items-center gap-3">
           <!-- Meme silhouette carree que l'indicateur du widget chatbot. -->
@@ -69,12 +48,12 @@ const details = computed(() => [
           </span>
         </div>
         <p class="mt-1.5 text-sm text-coffee-bean-600 dark:text-soft-blush-300">
-          Shaarp — Montpellier
+          Dernier poste : Shaarp — Montpellier
         </p>
       </div>
 
-      <!-- Logo de l'employeur : il ancre la carte visuellement et rend le poste
-           immediatement credible. Desature au repos comme tous les logos
+      <!-- Logo du dernier employeur : il ancre la carte visuellement et rend
+           l'experience immediatement credible. Desature au repos comme tous les logos
            exterieurs, il reprend ses couleurs au survol de la carte. -->
       <ResponsiveImage
         src="/assets/assets_index/SHAARP_logo.webp"

@@ -3,11 +3,11 @@
 > Étude de cas Investia : le harness d'agent IA que je construis à la main — portefeuille simulé de 10 000 €, décisions par modèle de décision (Jev), exécution par Mistral Large 4, données de marché temps réel.
 
 - URL canonique : https://valentin-fiess.fr/projets/investia
-- Dernière mise à jour : 2026-11-17
+- Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
-Étude de cas : Investia, le harness d'agent IA que je construis à la main en
-parallèle de mon poste, avec le conseil en investissement comme terrain
+Étude de cas : Investia, le harness d'agent IA que je construis à la main
+depuis novembre 2026, avec le conseil en investissement comme terrain
 d'apprentissage.
 
 Mon agent lit des données de marché quasi temps réel (Finnhub, Stooq, CoinGecko,

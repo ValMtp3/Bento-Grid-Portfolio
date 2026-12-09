@@ -25,7 +25,7 @@ export const projets = [
     description:
       "Mon harness d'agent IA écrit à la main : conseil en investissement avec portefeuille simulé de 10 000 €",
     descriptionlongue:
-      "Mon projet d'apprentissage, mené en parallèle de mon poste : je construis à la main un harness d'agent IA (outils, mémoire, règles, tests, traces), avec le conseil en investissement comme terrain d'entraînement. Mon agent lit des données de marché quasi temps réel (actions, ETF, crypto via Finnhub, Stooq, CoinGecko et Binance), produit des analyses sourcées et gère un portefeuille simulé de 10 000 € — aucun ordre réel, donc aucun conseil financier. Backend FastAPI en Python, modèles derrière la gateway LiteLLM (Jev pour les décisions, Mistral Large 4 pour le raisonnement), PostgreSQL 17 avec pgvector, cache Redis, dashboard React, déployé sur mon VPS OVH derrière Nginx Proxy Manager avec Authelia.",
+      "Mon projet d'apprentissage, mené depuis novembre 2026 : je construis à la main un harness d'agent IA (outils, mémoire, règles, tests, traces), avec le conseil en investissement comme terrain d'entraînement. Mon agent lit des données de marché quasi temps réel (actions, ETF, crypto via Finnhub, Stooq, CoinGecko et Binance), produit des analyses sourcées et gère un portefeuille simulé de 10 000 € — aucun ordre réel, donc aucun conseil financier. Backend FastAPI en Python, modèles derrière la gateway LiteLLM (Jev pour les décisions, Mistral Large 4 pour le raisonnement), PostgreSQL 17 avec pgvector, cache Redis, dashboard React, déployé sur mon VPS OVH derrière Nginx Proxy Manager avec Authelia.",
     src: 'https://github.com/ValMtp3/investia',
     name: 'Investia',
     caseStudy: '/projets/investia',

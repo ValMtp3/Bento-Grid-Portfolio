@@ -51,7 +51,7 @@ const stack = [
           Ce que c’est
         </h2>
         <p>
-          En parallèle de mon poste chez Shaarp, je construis Investia : un harness d’agent
+          Depuis novembre 2026, je construis Investia : un harness d’agent
           IA écrit entièrement à la main, avec le conseil en investissement comme terrain
           d’apprentissage. Mon agent lit des données de marché quasi temps réel, produit des
           analyses sourcées et gère un portefeuille simulé de 10 000 €.

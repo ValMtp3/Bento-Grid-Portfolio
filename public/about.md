@@ -3,7 +3,7 @@
 > Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.
 
 - URL canonique : https://valentin-fiess.fr/about
-- Dernière mise à jour : 2026-12-02
+- Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
 Je suis ingénieur IA/Data, basé à Pérols près de Montpellier
@@ -12,13 +12,13 @@ de la donnée et des modèles de langage, du prototype jusqu'à l'exploitation.
 
 ## Mon parcours professionnel
 
-**Juillet 2026 à aujourd'hui — Ingénieur IA/Data, Shaarp (Montpellier).**
-SaaS B2B de prospection. Je conçois des agents IA pensés pour un maximum
-d'autonomie : ils livrent 24/7, je pilote et je relis. J'optimise modèles et
-harnais LLM sur mesure à partir de métriques réelles (coûts en baisse, qualité
-en hausse), je joue des golden sets issus de la production à chaque changement
-de modèle ou de prompt, et je construis une architecture LLM-agnostic
-souveraine (RGPD, fournisseurs français). Technologies : TypeScript, NestJS,
+**Juillet 2026 à décembre 2026 — Ingénieur IA/Data, Shaarp (Montpellier).**
+SaaS B2B de prospection. J'ai conçu des agents IA pensés pour un maximum
+d'autonomie : ils livraient 24/7, je pilotais et je relisais. J'ai optimisé
+modèles et harnais LLM sur mesure à partir de métriques réelles (coûts en
+baisse, qualité en hausse), j'ai joué des golden sets issus de la production à
+chaque changement de modèle ou de prompt, et j'ai construit une architecture
+LLM-agnostic souveraine (RGPD, fournisseurs français). Technologies : TypeScript, NestJS,
 PostgreSQL, OpenAI, Anthropic, Mistral, PostHog, Notion.
 
 **Février 2026 à juillet 2026 — Fondateur et développeur IA, Raguia
@@ -27,8 +27,8 @@ documentaire, recherche sémantique, permissions utilisateurs et architecture
 conteneurisée. Technologies : FastAPI, PostgreSQL et PGVector, React, Docker.
 [Voir l'étude de cas](/projets/raguia).
 
-**Depuis novembre 2026 — Investia, projet personnel d'apprentissage.** En
-parallèle de mon poste, je construis à la main un harness d'agent IA appliqué au
+**Depuis novembre 2026 — Investia, projet personnel d'apprentissage.** Je
+construis à la main un harness d'agent IA appliqué au
 conseil en investissement, avec un portefeuille simulé de 10 000 € (aucun ordre
 réel) : décisions prises par un modèle de décision (Jev) derrière LiteLLM,
 exécution par Mistral Large 4. Voir [l'étude de cas](/projets/investia) et mon
