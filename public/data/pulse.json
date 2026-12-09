@@ -1,65 +1,39 @@
 {
-  "generatedAt": "2026-12-03T18:10:03.864Z",
+  "generatedAt": "2026-12-09T21:40:34.630Z",
   "github": {
     "lastCommit": {
       "repo": "ValMtp3/Bento-Grid-Portfolio",
-      "sha": "1ac1ba432f424bfb59140b1109e579ae17097aab",
-      "date": "2026-12-03T10:33:27Z",
-      "message": "fix: serve /favicon.ico for Bing/Brave and lock chat input until Turnstile token (#97)",
-      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/1ac1ba432f424bfb59140b1109e579ae17097aab"
+      "sha": "8afb41f144bdb35eeacaf9b3ba934477287f5047",
+      "date": "2026-12-09T21:39:43Z",
+      "message": "fix: repair pnpm lockfile broken by separate Dependabot merges (#99)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/8afb41f144bdb35eeacaf9b3ba934477287f5047"
     },
     "week": {
       "days": 7,
-      "commits": 7,
-      "repos": 2,
+      "commits": 6,
+      "repos": 1,
       "languages": [
         {
+          "name": "JavaScript",
+          "share": 51
+        },
+        {
           "name": "Docs",
-          "share": 75
+          "share": 39
         },
         {
           "name": "Vue",
-          "share": 10
-        },
-        {
-          "name": "JavaScript",
-          "share": 9
+          "share": 5
         },
         {
           "name": "Config",
-          "share": 4
+          "share": 5
         }
       ]
     }
   },
   "om": {
     "last": {
-      "date": "2026-11-29T14:00:00Z",
-      "competition": "Ligue 1",
-      "matchday": 12,
-      "home": {
-        "name": "Auxerre",
-        "tla": "AJA",
-        "colors": [
-          "#0b4ea2",
-          "#ffffff"
-        ]
-      },
-      "away": {
-        "name": "Marseille",
-        "tla": "OM",
-        "colors": [
-          "#2faee0",
-          "#ffffff"
-        ]
-      },
-      "outcome": "win",
-      "score": {
-        "home": 0,
-        "away": 2
-      }
-    },
-    "next": {
       "date": "2026-12-06T19:45:00Z",
       "competition": "Ligue 1",
       "matchday": 13,
@@ -78,13 +52,39 @@
           "#e30613",
           "#000000"
         ]
+      },
+      "outcome": "win",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    "next": {
+      "date": "2026-12-13T19:45:00Z",
+      "competition": "Ligue 1",
+      "matchday": 14,
+      "home": {
+        "name": "Olympique Lyon",
+        "tla": "LYO",
+        "colors": [
+          "#1b3f94",
+          "#e30613"
+        ]
+      },
+      "away": {
+        "name": "Marseille",
+        "tla": "OM",
+        "colors": [
+          "#2faee0",
+          "#ffffff"
+        ]
       }
     },
     "standing": {
-      "position": 3,
-      "points": 21,
-      "played": 12,
-      "won": 7,
+      "position": 2,
+      "points": 24,
+      "played": 13,
+      "won": 8,
       "draw": 0,
       "lost": 5
     },
