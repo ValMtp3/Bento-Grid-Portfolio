@@ -1,9 +1,9 @@
 {
   "specification": "https://ai-catalog.io/",
   "version": "1.0",
-  "updated": "2026-09-10T00:00:00.000Z",
+  "updated": "2026-12-09T00:00:00.000Z",
   "name": "Valentin Fiess — Portfolio",
-  "description": "Site personnel et portfolio de Valentin Fiess, Ingenieur IA / Data basé à Montpellier (France).",
+  "description": "Site personnel et portfolio de Valentin Fiess, Ingénieur IA / Data basé à Montpellier (France).",
   "url": "https://valentin-fiess.fr/",
   "language": [
     "fr"
@@ -29,8 +29,8 @@
       "title": "Valentin Fiess — Ingénieur IA / Data",
       "url": "https://valentin-fiess.fr/",
       "markdown": "https://valentin-fiess.fr/index.md",
-      "description": "Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours.",
-      "updated": "2026-07-11"
+      "description": "Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.",
+      "updated": "2026-12-09"
     },
     {
       "title": "Projets Data, IA et Web",
@@ -47,11 +47,130 @@
       "updated": "2026-09-01"
     },
     {
+      "title": "Seed Generator — étude de cas",
+      "url": "https://valentin-fiess.fr/projets/seed-generator",
+      "markdown": "https://valentin-fiess.fr/projets/seed-generator.md",
+      "description": "Étude de cas Seed Generator : un générateur de phrases BIP-39 hors ligne en Go, zéro dépendance, vérifiable plutôt que cru sur parole.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Juste Recrute Moi — étude de cas",
+      "url": "https://valentin-fiess.fr/projets/juste-recrute-moi",
+      "markdown": "https://valentin-fiess.fr/projets/juste-recrute-moi.md",
+      "description": "Étude de cas Juste Recrute Moi : un agrégateur local-first d'offres d'emploi pour le marché français, fork de JustHireMe adapté aux sources hexagonales.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Chiffremento CLI — étude de cas",
+      "url": "https://valentin-fiess.fr/projets/chiffremento-cli",
+      "markdown": "https://valentin-fiess.fr/projets/chiffremento-cli.md",
+      "description": "Étude de cas Chiffremento CLI : chiffrement authentifié de fichiers en Go, format v4 à enveloppe DEK/KEK, Argon2id et releases signées.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Investia — étude de cas",
+      "url": "https://valentin-fiess.fr/projets/investia",
+      "markdown": "https://valentin-fiess.fr/projets/investia.md",
+      "description": "Étude de cas Investia : le harness d'agent IA que je construis à la main — portefeuille simulé de 10 000 €, décisions par modèle de décision (Jev), exécution par Mistral Large 4, données de marché temps réel.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Blog — notes et études de cas",
+      "url": "https://valentin-fiess.fr/blog",
+      "markdown": "https://valentin-fiess.fr/blog.md",
+      "description": "Blog de Valentin Fiess : études de cas de projets Data et IA (RAG, chiffrement, agrégation d'offres) et notes techniques, publiées au fil des réalisations.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Rendre un site Vue lisible par les agents IA : ce qui marche, ce qui est spéculatif",
+      "url": "https://valentin-fiess.fr/blog/site-vue-agents-ia",
+      "markdown": "https://valentin-fiess.fr/blog/site-vue-agents-ia.md",
+      "description": "Prérendu, robots.txt par famille de robots, jumeaux Markdown, soft 404 nginx : ce qui rend un site Vue lisible par les IA, ce qui reste spéculatif (llms.txt), avec 12 jours de logs.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Brancher un chatbot RAG sur un site statique : sans base vectorielle, avec quelques pièges",
+      "url": "https://valentin-fiess.fr/blog/chatbot-rag-site-statique",
+      "markdown": "https://valentin-fiess.fr/blog/chatbot-rag-site-statique.md",
+      "description": "Brancher un chatbot RAG sur un site statique : corpus JSON sans embeddings, API Gradio en deux temps, flux SSE, piège du session_hash qui casse en production et CSP qui échoue sans bruit.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "RAG multi-tenant : filtrer les permissions au moment de la recherche, pas après",
+      "url": "https://valentin-fiess.fr/blog/rag-multi-tenant-permissions",
+      "markdown": "https://valentin-fiess.fr/blog/rag-multi-tenant-permissions.md",
+      "description": "RAG multi-tenant avec pgvector : pré-filtrer plutôt que post-filtrer, valeurs par défaut qui échouent vers « tout voir », ON DELETE SET NULL, caches, row security. Avec un défaut réel trouvé dans mon propre projet Raguia.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Chiffrer des fichiers en Go : ce que fait mon outil, et ce qu’il ne fait pas",
+      "url": "https://valentin-fiess.fr/blog/chiffrement-fichiers-go",
+      "markdown": "https://valentin-fiess.fr/blog/chiffrement-fichiers-go.md",
+      "description": "Chiffrement authentifié de fichiers en Go : Argon2id, AES-256-GCM ou ChaCha20-Poly1305, clé de fichier scellée, en-tête authentifié, écriture atomique. Ce que fait mon outil, et trois limites trouvées en le relisant.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Chiffrement post-quantique : ce qu’il faut vraiment craindre, et ce qui n’est pas cassé",
+      "url": "https://valentin-fiess.fr/blog/chiffrement-post-quantique",
+      "markdown": "https://valentin-fiess.fr/blog/chiffrement-post-quantique.md",
+      "description": "AES est-il cassé par l'ordinateur quantique ? Cryptographie symétrique contre clé publique, « harvest now, decrypt later », ML-KEM, hybride, ce que Cloudflare, Go et OpenSSH déploient. Sources primaires datées du 9 décembre 2026.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Mon setup de développement agentique : outils, règles et garde-fous",
+      "url": "https://valentin-fiess.fr/blog/setup-developpement-agentique",
+      "markdown": "https://valentin-fiess.fr/blog/setup-developpement-agentique.md",
+      "description": "Claude Code, Codex, OpenCode et Vibe, Orca, RTK, Context7 et skills : comment je dirige des agents de code, mon échelle d'initiative, mes garde-fous (branches, TDD, revues) et ce que j'ai appris à ne pas croire.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Quel LLM choisir en France quand on veut du souverain ou du conforme RGPD ?",
+      "url": "https://valentin-fiess.fr/blog/llm-souverain-rgpd-france",
+      "markdown": "https://valentin-fiess.fr/blog/llm-souverain-rgpd-france.md",
+      "description": "Souverain, RGPD, CNIL, points d'accès européens : ce que Mistral, OpenAI, Anthropic, Google, Azure et OVHcloud déclarent sur la localisation des données (9 décembre 2026), les pièges et 8 questions à poser. Sans conseil juridique.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Modèles de décision : Jev, Elephant, d1 — et le routage de modèles",
+      "url": "https://valentin-fiess.fr/blog/modeles-de-decision",
+      "markdown": "https://valentin-fiess.fr/blog/modeles-de-decision.md",
+      "description": "Jev (TypeSafe), Elephant-1 (Base Labs) et d1 (Liquid AI) : ce que sont les modèles de décision System One, comment ils remplacent le LLM-as-a-judge et accélèrent le routage de modèles, avec cas d'usage, benchmarks et limites.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Harness² de Google : l’agent qui réécrit son propre harness",
+      "url": "https://valentin-fiess.fr/blog/harness2-google",
+      "markdown": "https://valentin-fiess.fr/blog/harness2-google.md",
+      "description": "Le papier arXiv:2610.14224 et le framework open source google-research/harness2 : raffinement récursif du harness (prompts, outils, mémoire) à poids figés, Propose-Probe-Compose sans vérificateur, jusqu'à +11,5 points sur WorkBuddy-Bench.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Olala mini 7A1B : OVHcloud entre dans la course aux LLM souverains",
+      "url": "https://valentin-fiess.fr/blog/olala-ovh",
+      "markdown": "https://valentin-fiess.fr/blog/olala-ovh.md",
+      "description": "OVHcloud dévoile Olala, sa première famille de LLM : Olala mini 7A1B, modèle compact 7A1B open source (Apache 2.0) entraîné de zéro sur des supercalculateurs européens, qui tourne sur 8 Go de VRAM voire sans GPU. Contexte, rachat de Dragon LLM et enjeux de souveraineté.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Mistral à l’automne 2026 : Large 4 « Le Chonk », Voxtral 3 et Vibe 3.0 en Rust",
+      "url": "https://valentin-fiess.fr/blog/mistral-automne-2026",
+      "markdown": "https://valentin-fiess.fr/blog/mistral-automne-2026.md",
+      "description": "Trois annonces Mistral : Mistral Large 4 (1T paramètres, poids ouverts, n°1 open du Coding Agent Index, cyberdéfense), Voxtral 3 (transcription 50+ langues, TTS, SDK d'agents vocaux LiveKit) et Vibe CLI 3.0 réécrit en Rust avec un harness unifié.",
+      "updated": "2026-11-17"
+    },
+    {
+      "title": "Ingénieur IA & Data à Montpellier",
+      "url": "https://valentin-fiess.fr/ingenieur-ia-montpellier",
+      "markdown": "https://valentin-fiess.fr/ingenieur-ia-montpellier.md",
+      "description": "Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI (hybride) : RAG, agents IA et LLM en production, avec les preuves.",
+      "updated": "2026-12-09"
+    },
+    {
       "title": "Stack technique",
       "url": "https://valentin-fiess.fr/stack",
       "markdown": "https://valentin-fiess.fr/stack.md",
-      "description": "Stack technique complète : développement agentique avec OpenCode, MCP et lean-ctx, ZED, VPS OVH, Docker et Cloudflare.",
-      "updated": "2026-07-11"
+      "description": "Stack technique complète : développement agentique avec Claude Code, Codex, OpenCode et Vibe, Orca, MCP et RTK, ZED, VPS OVH, Docker et Cloudflare.",
+      "updated": "2026-12-09"
     },
     {
       "title": "Assistant IA",
@@ -79,14 +198,14 @@
       "url": "https://valentin-fiess.fr/about",
       "markdown": "https://valentin-fiess.fr/about.md",
       "description": "Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.",
-      "updated": "2026-09-10"
+      "updated": "2026-12-02"
     },
     {
       "title": "Contacter Valentin Fiess",
       "url": "https://valentin-fiess.fr/contact",
       "markdown": "https://valentin-fiess.fr/contact.md",
       "description": "Contacter Valentin Fiess, ingénieur IA/Data à Montpellier : email, LinkedIn, GitHub, délai de réponse et types de missions étudiées.",
-      "updated": "2026-09-10"
+      "updated": "2026-12-09"
     },
     {
       "title": "Confidentialité et traitement des données",

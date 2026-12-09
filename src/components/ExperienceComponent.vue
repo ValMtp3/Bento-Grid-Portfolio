@@ -31,8 +31,8 @@ const experiences = [
     title: 'Ingénieur IA/Data',
     company: 'Shaarp, Montpellier',
     detail:
-      "Amélioration des pipelines data et IA d'une application SaaS IA pour commerciaux : optimisation des flux de données, sélection et mise à jour des modèles LLM et amélioration continue de la stack MLOps.",
-    skills: ['API', 'LLM', 'MLOps', 'TypeScript', 'Data'],
+      "SaaS B2B de prospection : agents IA autonomes qui livrent 24/7, harnais LLM sur mesure optimisés sur métriques réelles, golden sets rejoués à chaque changement, architecture LLM-agnostic souveraine (RGPD).",
+    skills: ['TypeScript', 'NestJS', 'PostgreSQL', 'Agents IA', 'Harnais LLM', 'Mistral', 'Anthropic', 'PostHog'],
     featured: true,
   },
 ];

@@ -1,23 +1,30 @@
 # Valentin Fiess — Ingénieur IA / Data
 
-> Ingénieur IA/Data à Montpellier. RAG, LLM, MLOps, Python. Projets, stack technique et parcours.
+> Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.
 
 - URL canonique : https://valentin-fiess.fr/
-- Dernière mise à jour : 2026-07-11
+- Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
-Valentin Fiess est ingénieur IA/Data à Montpellier, en France. Il travaille sur
+Je suis ingénieur IA/Data à Montpellier, en France. Je travaille sur
 des systèmes de génération augmentée par la recherche (RAG), des pipelines de
 données et des plateformes MLOps.
 
-## Poste actuel
+## Disponibilité
 
-Depuis juillet 2026, Ingénieur IA/Data chez **Shaarp** (Montpellier). Il y
+Disponible immédiatement, pour un poste en CDI à Montpellier ou en hybride.
+[Mon CV](/assets/assets_index/CV_Valentin_Fiess.pdf) se télécharge librement, et
+la page [Ingénieur IA à Montpellier](/ingenieur-ia-montpellier) détaille ce que
+je cherche et ce que j'apporte.
+
+## Mon poste actuel
+
+Depuis juillet 2026, ingénieur IA/Data chez **Shaarp** (Montpellier). J'y
 améliore les pipelines data et IA d'une application SaaS destinée aux
 commerciaux : optimisation des flux de données, sélection et mise à jour des
 modèles LLM, amélioration continue de la stack MLOps.
 
-## Domaines de compétence
+## Mes domaines de compétence
 
 - **IA générative** : architectures RAG, orchestration de LLM, évaluation.
 - **Data** : pipelines ETL, PostgreSQL et PGVector, modélisation.
@@ -27,11 +34,14 @@ modèles LLM, amélioration continue de la stack MLOps.
 
 ## Sections du site
 
-- [Projets](/projets) — réalisations Data, IA, automatisation et web.
-- [Étude de cas Raguia](/projets/raguia) — architecture d'un RAG multi-tenant.
-- [Stack technique](/stack) — outils et environnement de travail.
-- [À propos](/about) — parcours détaillé et méthode de travail.
-- [Contact](/contact) — moyens de contact et types de missions étudiées.
+- [Projets](/projets) — mes réalisations Data, IA, automatisation et web.
+- [Ingénieur IA à Montpellier](/ingenieur-ia-montpellier) — ce que je cherche,
+  ce que j'apporte, avec les preuves.
+- [Blog](/blog) — études de cas et notes techniques, dont l'architecture d'un
+  [RAG multi-tenant sécurisé](/projets/raguia).
+- [Stack technique](/stack) — mes outils et mon environnement de travail.
+- [À propos](/about) — mon parcours détaillé et ma méthode de travail.
+- [Contact](/contact) — comment me contacter et les types de missions étudiées.
 
 ---
 

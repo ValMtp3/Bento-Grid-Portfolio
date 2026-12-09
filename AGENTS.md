@@ -58,6 +58,14 @@ Markdown, le JSON-LD, et les pages Vue `/about`, `/contact`, `/privacy` via
 `pnpm build`. Le générateur lève une erreur explicite si l'entrée de contenu
 manque.
 
+**Pour ajouter un article de blog :** écrivez son texte dans
+`src/data/blog/<nom>.js` (voir un article existant pour la convention
+`String.raw`), importez-le dans `agent-content.js` sous la clé `blog-<nom>`, et
+ajoutez son entrée dans `seo.js` avec un slug en `blog-`. La route Vue, la page
+`/blog`, `llms.txt` et le sitemap en découlent ; ne les éditez pas. Les
+articles qui citent un fait daté ou une source doivent dire à quelle date ils
+l'ont relue.
+
 N'éditez jamais à la main les fichiers portant l'en-tête « Genere par
 scripts/... » : `public/sitemap.xml`, `public/llms.txt`, `public/*.md`,
 `public/schemamap.xml`, `public/feeds/`, `public/.well-known/*.json`. Ils sont

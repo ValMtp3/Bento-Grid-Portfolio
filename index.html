@@ -75,7 +75,7 @@
             "@type": "Person",
             "@id": "https://valentin-fiess.fr/#person",
             "name": "Valentin Fiess",
-            "jobTitle": "Ingenieur IA / Data",
+            "jobTitle": "Ingénieur IA / Data",
             "url": "https://valentin-fiess.fr/",
             "sameAs": [
               "https://github.com/ValMtp3",
@@ -86,8 +86,12 @@
       }
     </script>
 
-    <!-- Favicon -->
-    <link href="/assets/assets_index/val.ico" rel="icon" type="image/x-icon" />
+    <!-- Favicon. /favicon.ico a la racine est le chemin que Bing, Brave et les
+         moteurs independants demandent par defaut, meme quand une balise link
+         declare un autre emplacement : sans lui, pas d'icone dans leurs
+         resultats de recherche. -->
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" sizes="any" />
+    <link href="/assets/assets_index/val.ico" rel="icon" type="image/x-icon" sizes="256x256" />
     <link href="/assets/assets_index/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
     <!-- L'accueil lit sur GitHub le graphique de contributions et les donnees
          Finance et Pulse, rafraichis par des robots sans redeploiement. Pas de

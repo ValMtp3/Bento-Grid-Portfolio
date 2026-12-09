@@ -1,48 +1,48 @@
 {
-  "generatedAt": "2026-11-09T03:28:46.331Z",
+  "generatedAt": "2026-12-03T18:10:03.864Z",
   "github": {
     "lastCommit": {
       "repo": "ValMtp3/Bento-Grid-Portfolio",
-      "sha": "32ca079aa3cf62a2c4ba68857e70be7ae005817b",
-      "date": "2026-11-08T21:49:07Z",
-      "message": "feat: bouton Copier et aria-label lisible sur l'email protege",
-      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/32ca079aa3cf62a2c4ba68857e70be7ae005817b"
+      "sha": "1ac1ba432f424bfb59140b1109e579ae17097aab",
+      "date": "2026-12-03T10:33:27Z",
+      "message": "fix: serve /favicon.ico for Bing/Brave and lock chat input until Turnstile token (#97)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/1ac1ba432f424bfb59140b1109e579ae17097aab"
     },
     "week": {
       "days": 7,
-      "commits": 33,
+      "commits": 7,
       "repos": 2,
       "languages": [
         {
-          "name": "Python",
-          "share": 52
-        },
-        {
-          "name": "TypeScript",
-          "share": 19
-        },
-        {
           "name": "Docs",
-          "share": 12
+          "share": 75
+        },
+        {
+          "name": "Vue",
+          "share": 10
         },
         {
           "name": "JavaScript",
-          "share": 8
+          "share": 9
+        },
+        {
+          "name": "Config",
+          "share": 4
         }
       ]
     }
   },
   "om": {
     "last": {
-      "date": "2026-11-08T19:45:00Z",
+      "date": "2026-11-29T14:00:00Z",
       "competition": "Ligue 1",
-      "matchday": 10,
+      "matchday": 12,
       "home": {
-        "name": "Lens",
-        "tla": "LEN",
+        "name": "Auxerre",
+        "tla": "AJA",
         "colors": [
-          "#ed1c24",
-          "#fff300"
+          "#0b4ea2",
+          "#ffffff"
         ]
       },
       "away": {
@@ -55,14 +55,14 @@
       },
       "outcome": "win",
       "score": {
-        "home": 1,
+        "home": 0,
         "away": 2
       }
     },
     "next": {
-      "date": "2026-11-22T19:45:00Z",
+      "date": "2026-12-06T19:45:00Z",
       "competition": "Ligue 1",
-      "matchday": 11,
+      "matchday": 13,
       "home": {
         "name": "Marseille",
         "tla": "OM",
@@ -72,39 +72,25 @@
         ]
       },
       "away": {
-        "name": "Le Mans",
-        "tla": "LMF",
+        "name": "Nice",
+        "tla": "NIC",
         "colors": [
-          "#020101",
-          "#e60018"
+          "#e30613",
+          "#000000"
         ]
       }
     },
     "standing": {
-      "position": 4,
-      "points": 18,
-      "played": 10,
-      "won": 6,
+      "position": 3,
+      "points": 21,
+      "played": 12,
+      "won": 7,
       "draw": 0,
-      "lost": 4
+      "lost": 5
     },
     "cups": {
       "france": null,
-      "europe": {
-        "competition": "C3",
-        "name": "UEFA Europa League",
-        "state": "league",
-        "round": "LEAGUE_STAGE",
-        "label": "Phase de ligue",
-        "standing": {
-          "position": 31,
-          "of": 36,
-          "played": 4,
-          "points": 3,
-          "matchdays": 8
-        },
-        "text": "Phase de ligue · 31e/36 · J4/8"
-      }
+      "europe": null
     }
   },
   "favoris": {

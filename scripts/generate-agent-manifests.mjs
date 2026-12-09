@@ -27,7 +27,14 @@ import { fileURLToPath } from 'node:url';
 
 import { agentContent, AGENT_INSTRUCTIONS, faq } from '../src/data/agent-content.js';
 import { obfuscateEmails } from '../src/markdown.js';
-import { IDENTITY, SITE_URL, seoRoutes } from '../src/data/seo.js';
+import {
+  IDENTITY,
+  PROFILE_IMAGE,
+  blogArticleRoutes,
+  personDescription,
+  SITE_URL,
+  seoRoutes,
+} from '../src/data/seo.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = resolve(root, 'public');
@@ -65,6 +72,10 @@ const absoluteUrl = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 const publicRoutes = seoRoutes.filter(
   (route) => route.prerender !== false && !String(route.robots || '').includes('noindex'),
 );
+
+// Les articles du blog sont les routes dont le slug commence par blog- : une
+// liste ecrite a la main laissait les nouveaux articles hors de llms.txt.
+const blogSlugs = ['blog', ...blogArticleRoutes.map((route) => route.slug)];
 
 // Chemin du jumeau Markdown. L'accueil est un cas particulier : les agents
 // attendent /index.md pour la racine.
@@ -105,10 +116,10 @@ const contentFor = (route) => {
 
 // Ressources indexables qui ne sont pas des routes de l'application.
 const extraSitemapUrls = [
-  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-07-11' },
+  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-12-09' },
 ];
 
-const buildSitemap = () => {
+export const buildSitemap = () => {
   const entries = [
     ...publicRoutes.map((route) => ({
       loc: route.path,
@@ -116,23 +127,29 @@ const buildSitemap = () => {
       // Declare le jumeau Markdown comme representation alternative : un agent
       // qui lit le sitemap trouve la version machine sans la deviner.
       alternate: markdownPath(route),
+      image: PROFILE_IMAGE.slugs.includes(route.slug) ? PROFILE_IMAGE.path : undefined,
     })),
     ...extraSitemapUrls,
   ];
 
   const body = entries
-    .map(({ loc, lastmod, alternate }) => {
+    .map(({ loc, lastmod, alternate, image }) => {
       const alternateTag = alternate
         ? `\n    <xhtml:link rel="alternate" type="text/markdown" href="${escapeXml(absoluteUrl(alternate))}" />`
         : '';
       const lastmodTag = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
-      return `  <url>\n    <loc>${escapeXml(absoluteUrl(loc))}</loc>${lastmodTag}${alternateTag}\n  </url>`;
+      // Sans cette balise, Google ne decouvre l'image qu'en executant le
+      // JavaScript de la page, donc plus tard et pas toujours.
+      const imageTag = image
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(image))}</image:loc>\n    </image:image>`
+        : '';
+      return `  <url>\n    <loc>${escapeXml(absoluteUrl(loc))}</loc>${lastmodTag}${alternateTag}${imageTag}\n  </url>`;
     })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Genere par scripts/generate-agent-manifests.mjs. Ne pas editer a la main. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${body}
 </urlset>
 `;
@@ -144,7 +161,21 @@ ${body}
 const llmsTxtSections = [
   {
     title: 'Pages principales',
-    slugs: ['home', 'about', 'projets', 'projets-raguia', 'stack', 'contact', 'chatbot'],
+    slugs: ['home', 'about', 'projets', 'blog', 'stack', 'contact', 'chatbot'],
+  },
+  {
+    title: 'Études de cas de projets',
+    slugs: [
+      'projets-raguia',
+      'projets-seed-generator',
+      'projets-juste-recrute-moi',
+      'projets-chiffremento-cli',
+      'projets-investia',
+    ],
+  },
+  {
+    title: 'Blog',
+    slugs: blogSlugs,
   },
   { title: 'Informations légales', slugs: ['privacy', 'policy', 'legal'] },
 ];
@@ -496,12 +527,20 @@ export const buildJsonLd = (route) => {
       '@id': personId,
       name: IDENTITY.name,
       jobTitle: IDENTITY.jobTitle,
-      description: `${IDENTITY.jobTitle} à Montpellier : RAG, LLM, MLOps, Python et applications web.`,
+      description: personDescription(),
       url: `${SITE_URL}/`,
       // Pas de champ email ici : le JSON-LD est injecte en clair dans chaque
       // coquille HTML, exactement ce que scannent les harvesters de spam.
       // Le contact reste trouvable via /contact et les manifestes agent.
-      image: `${SITE_URL}/assets/assets_index/Valentin_Fiess.webp`,
+      image: {
+        '@type': 'ImageObject',
+        '@id': `${SITE_URL}/#person-image`,
+        url: `${SITE_URL}${PROFILE_IMAGE.path}`,
+        contentUrl: `${SITE_URL}${PROFILE_IMAGE.path}`,
+        width: PROFILE_IMAGE.width,
+        height: PROFILE_IMAGE.height,
+        caption: PROFILE_IMAGE.alt,
+      },
       sameAs: IDENTITY.sameAs,
       address: {
         '@type': 'PostalAddress',
@@ -541,7 +580,9 @@ export const buildJsonLd = (route) => {
       license: 'https://creativecommons.org/licenses/by/4.0/',
     },
     {
-      '@type': 'WebPage',
+      // /about est la page dont le sujet est la personne : ProfilePage le dit
+      // explicitement a Google, qui peut alors lier le visage au nom.
+      '@type': route.slug === 'about' ? ['WebPage', 'ProfilePage'] : 'WebPage',
       '@id': `${absoluteUrl(route.path)}#webpage`,
       url: absoluteUrl(route.path),
       name: route.title,
@@ -549,6 +590,7 @@ export const buildJsonLd = (route) => {
       inLanguage: 'fr-FR',
       isPartOf: { '@id': websiteId },
       about: { '@id': personId },
+      ...(route.slug === 'about' ? { mainEntity: { '@id': personId } } : {}),
       dateModified: route.lastmod,
       primaryImageOfPage: `${SITE_URL}/assets/og/${route.slug}.png`,
       // Declare le jumeau Markdown au niveau de la page : c'est le signal que
@@ -560,6 +602,27 @@ export const buildJsonLd = (route) => {
       },
     },
   ];
+
+  // Un article se declare BlogPosting, relie a sa WebPage : c'est ce noeud qui
+  // porte la date de publication et la signature, que WebPage ne porte pas.
+  // `published` est exige dans seo.js pour toute route /blog/<slug>.
+  if (/^\/blog\/[^/]+$/.test(route.path)) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${absoluteUrl(route.path)}#article`,
+      mainEntityOfPage: { '@id': `${absoluteUrl(route.path)}#webpage` },
+      url: absoluteUrl(route.path),
+      headline: contentFor(route).heading,
+      description: route.description,
+      inLanguage: 'fr-FR',
+      datePublished: route.published,
+      dateModified: route.lastmod,
+      image: `${SITE_URL}/assets/og/${route.slug}.png`,
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+      isPartOf: { '@id': websiteId },
+    });
+  }
 
   // Fil d'Ariane : seulement pour les pages internes, la racine n'en a pas.
   if (route.path !== '/') {
@@ -613,8 +676,24 @@ const main = async () => {
     resolve(publicDir, 'projets/llms.txt'),
     buildSectionLlmsTxt(
       'Projets — Valentin Fiess',
-      ['projets', 'projets-raguia'],
-      'Réalisations Data, IA, automatisation et développement web, avec une étude de cas architecturale détaillée.',
+      [
+        'projets',
+        'projets-raguia',
+        'projets-seed-generator',
+        'projets-juste-recrute-moi',
+        'projets-chiffremento-cli',
+        'projets-investia',
+      ],
+      'Réalisations Data, IA, automatisation et développement web, avec des études de cas architecturales détaillées.',
+    ),
+  );
+
+  await write(
+    resolve(publicDir, 'blog/llms.txt'),
+    buildSectionLlmsTxt(
+      'Blog — Valentin Fiess',
+      blogSlugs,
+      'Notes techniques (modèles de décision, agents, souveraineté IA) et études de cas publiées par Valentin Fiess.',
     ),
   );
 

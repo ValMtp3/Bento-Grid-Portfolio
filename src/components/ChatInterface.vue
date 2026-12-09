@@ -213,6 +213,19 @@ const setStreamingClass = (isActive) => {
   chatElement.value?.classList.toggle('streaming', isActive);
 };
 
+// Tant que le jeton Turnstile n'est pas arrive, la saisie et le bouton d'envoi
+// sont desactives : mieux vaut un chat bloque d'emblee qu'un message parti et
+// rejete ensuite sans que le visiteur comprenne pourquoi.
+const applyCaptchaLock = () => {
+  const element = chatElement.value;
+  if (!element) return;
+  const locked = !turnstileToken.value;
+  element.textInput = { ...element.textInput, disabled: locked };
+  if (locked) element.disableSubmitButton?.();
+  else element.disableSubmitButton?.(false);
+  statusMessage.value = locked ? 'Vérification de sécurité en cours…' : '';
+};
+
 const handleChatRequest = createChatHandler({
   getTurnstileToken: () => turnstileToken.value,
   onError: (kind) => trackMatomoEvent('chatbot', 'error', kind),
@@ -268,6 +281,7 @@ const configureChat = (previousMessages = []) => {
   const { style, ...chatProperties } = buildChatStyles({ isDark, variant: props.variant });
   Object.assign(element.style, style);
   Object.assign(element, chatProperties);
+  applyCaptchaLock();
 
   element.htmlClassUtilities = hasSuggestions.value ? introPanelStyles(isDark) : {};
   element.errorMessages = { displayServiceErrorMessages: false };
@@ -366,6 +380,10 @@ watch(resolvedTheme, () => {
   if (isStreaming) themeChangeIsPending = true;
   else void applyThemeChange();
 });
+
+// Le jeton Turnstile arrive apres le montage : le verrou se leve des qu'il est
+// la (verification invisible) ou apres le defi, selon ce que Cloudflare demande.
+watch(turnstileToken, () => applyCaptchaLock());
 
 const showCopyFeedback = (state, announcement) => {
   copyState.value = state;
