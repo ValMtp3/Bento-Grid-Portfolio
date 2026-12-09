@@ -35,4 +35,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/assets/assets_index/github-contributions.svg
           git commit -m "chore: refresh github chart cache"
-          git push
+          # Les workflows qui poussent sur main (finance, pulse, chart) peuvent
+          # se croiser : un push refuse se rattrape par un rebase. Chacun ne
+          # touche que son propre fichier, donc le rebase ne peut pas conflit.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push refuse (essai $attempt/3) : main a avance, rebase puis nouvel essai."
+            sleep $((attempt * 5))
+            git pull --rebase
+          done
+          echo "Push impossible apres 3 essais." >&2
+          exit 1
