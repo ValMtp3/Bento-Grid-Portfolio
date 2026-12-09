@@ -5,3 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Une seule PR par semaine : des PR separees regenerent chacune
+    # pnpm-lock.yaml depuis leur propre base, et leur fusion successive
+    # laisse un lockfile incoherent qui casse `pnpm install --frozen-lockfile`.
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
