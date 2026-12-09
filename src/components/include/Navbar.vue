@@ -14,15 +14,28 @@ const closeMenu = () => {
   isMenuOpen.value = false;
 };
 
+// Quatre sections de l'accueil (entreprises, experience, formation, maitrise)
+// tenaient chacune un lien : la barre debordait des 768 px. Elles restent sur la
+// page, atteintes en defilant ; un seul lien "Parcours" mene au debut.
 const navLinks = [
-  { name: 'Entreprises', to: '/#entreprises' },
-  { name: 'Expérience', to: '/#experience' },
-  { name: 'Formation', to: '/#formation' },
-  { name: 'Maitrise', to: '/#competences' },
+  { name: 'Parcours', to: '/#experience' },
   { name: 'Projets', to: '/projets' },
+  { name: 'Blog', to: '/blog' },
   { name: 'Chatbot', to: '/chatbot' },
   { name: 'À propos', to: '/about' },
 ];
+
+// Lien actif : une page enfant (/blog/mon-article) garde son parent allume. Un
+// lien a ancre n'est actif que sur l'accueil, section "Parcours" comprise.
+const ACCUEIL_PARCOURS = ['#entreprises', '#experience', '#formation', '#competences'];
+
+const isActive = (link) => {
+  const [path, hash] = link.to.split('#');
+  if (hash) {
+    return route.path === path && ACCUEIL_PARCOURS.includes(route.hash);
+  }
+  return route.path === path || route.path.startsWith(`${path}/`);
+};
 </script>
 
 <template>
@@ -34,33 +47,27 @@ const navLinks = [
         <!-- Logo -->
         <router-link
           to="/"
-          class="font-heading font-bold text-lg sm:text-xl text-coffee-bean-950 dark:text-soft-blush-50 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors"
+          class="shrink-0 whitespace-nowrap font-heading font-bold text-lg sm:text-xl text-coffee-bean-950 dark:text-soft-blush-50 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors"
           @click="closeMenu"
         >
           VALENTIN FIESS 🦞
         </router-link>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center space-x-4 lg:space-x-5">
+        <nav class="hidden lg:flex items-center space-x-6">
           <router-link
             v-for="link in navLinks"
             :key="link.name"
             :to="link.to"
-            class="text-xs font-heading font-medium text-coffee-bean-700 dark:text-soft-blush-200 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors relative py-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-spicy-paprika-500 dark:after:bg-spicy-paprika-400 after:transition-all after:duration-300 hover:after:w-full"
-            :class="{
-              'text-spicy-paprika-500 dark:text-spicy-paprika-400':
-                route.path === link.to.split('#')[0] &&
-                (link.to.includes('#')
-                  ? route.hash === link.to.substring(link.to.indexOf('#'))
-                  : true),
-            }"
+            class="whitespace-nowrap text-xs font-heading font-medium text-coffee-bean-700 dark:text-soft-blush-200 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors relative py-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-spicy-paprika-500 dark:after:bg-spicy-paprika-400 after:transition-all after:duration-300 hover:after:w-full"
+            :class="{ 'text-spicy-paprika-500 dark:text-spicy-paprika-400': isActive(link) }"
           >
             {{ link.name }}
           </router-link>
         </nav>
 
         <!-- Right Side Button -->
-        <div class="hidden md:flex md:items-center md:gap-2">
+        <div class="hidden lg:flex lg:items-center lg:gap-2">
           <ThemeToggle />
           <router-link
             to="/#contact"
@@ -71,7 +78,7 @@ const navLinks = [
         </div>
 
         <!-- Mobile Menu Button -->
-        <div class="md:hidden flex items-center">
+        <div class="lg:hidden flex items-center">
           <button
             @click="toggleMenu"
             class="flex min-h-11 min-w-11 items-center justify-center text-coffee-bean-950 dark:text-soft-blush-50 p-2 hover:text-spicy-paprika-500"
@@ -112,7 +119,7 @@ const navLinks = [
       <div
         v-if="isMenuOpen"
         id="mobile-navigation"
-        class="md:hidden border-t border-coffee-bean-100/40 dark:border-coffee-bean-900/60 bg-soft-blush-50 dark:bg-coffee-bean-950 shadow-inner px-4 pt-2 pb-6 space-y-3"
+        class="lg:hidden border-t border-coffee-bean-100/40 dark:border-coffee-bean-900/60 bg-soft-blush-50 dark:bg-coffee-bean-950 shadow-inner px-4 pt-2 pb-6 space-y-3"
       >
         <router-link
           v-for="link in navLinks"

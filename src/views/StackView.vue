@@ -21,7 +21,9 @@ const stack = [
     title: 'IDE',
     items: [
       { label: 'Éditeur principal', value: 'ZED' },
-      { label: 'Agent IA', value: 'OpenCode' },
+      { label: 'Agents de code (pro)', value: 'Claude Code et Codex' },
+      { label: 'Agents de code (perso)', value: 'OpenCode et Vibe (l’agent de Mistral)' },
+      { label: 'Espaces de travail', value: 'Orca — chaque agent travaille dans son propre git worktree, plusieurs en parallèle' },
     ],
   },
   {
@@ -69,23 +71,24 @@ const stack = [
   {
     title: 'Intelligence Artificielle',
     items: [
-      { label: 'Agent principal', value: 'OpenCode — framework agentique pour le développement assisté par IA' },
-      { label: 'Modèles', value: 'Mistral, Claude, Euria' },
+      { label: 'Agents principaux', value: 'Claude Code et Codex au travail ; OpenCode et Vibe sur mes projets perso' },
+      { label: 'Modèles (pro)', value: 'Claude Opus avec Fable en advisor (un modèle plus fort qui relit le travail), modèles OpenAI via Codex' },
+      { label: 'Modèles (perso)', value: 'Mistral Large 4, Mistral, Euria' },
       { label: 'Locaux', value: 'LM Studio / LocallyAI — modèles exécutés en local' },
     ],
   },
   {
-    title: 'OpenCode — Tools',
+    title: 'Outils agentiques',
     items: [
       { label: 'RTK', value: 'Compression des sorties shell et économie de tokens' },
-      { label: 'lean-ctx', value: 'Context Engineering avancé — compression agressive du contexte, 81 outils MCP, 10 modes de lecture, support de 27 langages via tree-sitter AST' },
     ],
   },
   {
-    title: 'OpenCode — MCP Servers',
+    title: 'MCP & Skills',
     items: [
       { label: 'Context7', value: 'Documentation à jour des librairies et frameworks' },
       { label: 'Superpowers', value: 'Bibliothèque de skills réutilisables pour agents' },
+      { label: 'Skills de Matt Pocock', value: 'TDD, diagnostic de bugs, revue de code, cadrage d’un plan en le soumettant à des questions serrées' },
     ],
   },
   {

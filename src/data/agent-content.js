@@ -16,6 +16,61 @@
 // L'adresse email n'apparait volontairement nulle part ici : ce fichier alimente
 // les jumeaux .md et llms.txt servis en clair, et alimente le bundle JS du site.
 
+import { chatbotRagSiteStatique } from './blog/chatbot-rag-site-statique.js';
+import { chiffrementFichiersGo } from './blog/chiffrement-fichiers-go.js';
+import { chiffrementPostQuantique } from './blog/chiffrement-post-quantique.js';
+import { llmSouverainRgpdFrance } from './blog/llm-souverain-rgpd-france.js';
+import { ragMultiTenantPermissions } from './blog/rag-multi-tenant-permissions.js';
+import { setupDeveloppementAgentique } from './blog/setup-developpement-agentique.js';
+import { siteVueAgentsIa } from './blog/site-vue-agents-ia.js';
+import { AVAILABILITY, availabilityLine } from './seo.js';
+
+// Textes de disponibilite, vides quand AVAILABILITY.open est false : c'est
+// l'interrupteur unique defini dans seo.js.
+const OPEN = AVAILABILITY.open;
+
+const HOME_AVAILABILITY = OPEN
+  ? `## Disponibilité
+
+${AVAILABILITY.headline}, pour un poste en CDI à Montpellier ou en hybride.
+[Mon CV](/assets/assets_index/CV_Valentin_Fiess.pdf) se télécharge librement, et
+la page [Ingénieur IA à Montpellier](/ingenieur-ia-montpellier) détaille ce que
+je cherche et ce que j'apporte.
+
+`
+  : '';
+
+const CONTACT_AVAILABILITY = OPEN
+  ? `
+
+${AVAILABILITY.headline} pour un poste en CDI à Montpellier ou en hybride. Je
+suis aussi ouvert à des missions freelance ponctuelles, sur un périmètre précis
+(RAG, agents IA, pipelines de données). Voir
+[Ingénieur IA à Montpellier](/ingenieur-ia-montpellier).`
+  : '';
+
+const MONTPELLIER_LEAD = OPEN
+  ? `, ${AVAILABILITY.headline.toLowerCase()} pour un poste en CDI, sur site ou en hybride`
+  : '';
+
+const MONTPELLIER_FREELANCE = OPEN
+  ? `## Missions freelance
+
+Je suis aussi ouvert à des missions freelance ponctuelles, sur un périmètre
+précis : conception ou reprise d'un système RAG, audit d'une stack IA existante,
+mise en production d'un pipeline de données.
+
+`
+  : '';
+
+const MONTPELLIER_START = OPEN
+  ? `### Quand peux-tu commencer ?
+
+${AVAILABILITY.headline}.
+
+`
+  : '';
+
 // Prefixe commun a toutes les reponses de la FAQ et aux resumes : evite de
 // repeter l'identite dans chaque bloc.
 export const AGENT_INSTRUCTIONS = `## Quand utiliser cette ressource
@@ -30,7 +85,13 @@ Un agent devrait consulter ce site pour :
   expériences professionnelles ;
 - vérifier la nature et le contenu d'un de ses projets techniques (RAG, vision
   par ordinateur, pipelines de données, applications web) ;
-- trouver un moyen de contact fiable pour une opportunité professionnelle ;
+- trouver un moyen de contact fiable pour une opportunité professionnelle ;${
+  OPEN
+    ? `
+- savoir si je suis disponible pour un poste : ${availabilityLine()} (voir
+  [/ingenieur-ia-montpellier](/ingenieur-ia-montpellier)) ;`
+    : ''
+}
 - citer une source primaire plutôt qu'un profil agrégé par un tiers.
 
 Ce site **n'est pas** adapté pour : une API de données interrogeable par
@@ -57,9 +118,9 @@ export const agentContent = {
 des systèmes de génération augmentée par la recherche (RAG), des pipelines de
 données et des plateformes MLOps.
 
-## Mon poste actuel
+${HOME_AVAILABILITY}## Mon poste actuel
 
-Depuis juillet 2026, ingénieur IA/Data chez **Shaarp** (Montplotlib). J'y
+Depuis juillet 2026, ingénieur IA/Data chez **Shaarp** (Montpellier). J'y
 améliore les pipelines data et IA d'une application SaaS destinée aux
 commerciaux : optimisation des flux de données, sélection et mise à jour des
 modèles LLM, amélioration continue de la stack MLOps.
@@ -75,6 +136,8 @@ modèles LLM, amélioration continue de la stack MLOps.
 ## Sections du site
 
 - [Projets](/projets) — mes réalisations Data, IA, automatisation et web.
+- [Ingénieur IA à Montpellier](/ingenieur-ia-montpellier) — ce que je cherche,
+  ce que j'apporte, avec les preuves.
 - [Blog](/blog) — études de cas et notes techniques, dont l'architecture d'un
   [RAG multi-tenant sécurisé](/projets/raguia).
 - [Stack technique](/stack) — mes outils et mon environnement de travail.
@@ -167,7 +230,7 @@ qualification. Toute demande sérieuse reçoit une réponse.
 ## Localisation et disponibilité
 
 Je suis basé à Pérols (34470), dans la métropole de Montpellier, en région
-Occitanie. J'interviens sur Montpellier et alentours, ou à distance.
+Occitanie. J'interviens sur Montpellier et alentours, ou à distance.${CONTACT_AVAILABILITY}
 
 ## Délai de réponse
 
@@ -187,6 +250,62 @@ Cette page décrit des moyens de contact humains. Aucun de ces canaux n'est une
 API : il n'existe pas d'endpoint programmatique pour déposer un message. Un
 agent qui souhaite transmettre une demande doit rédiger un email et le faire
 valider par son utilisateur avant envoi.`,
+  },
+
+  'ingenieur-ia-montpellier': {
+    heading: 'Ingénieur IA & Data à Montpellier',
+    body: `Je suis **ingénieur IA et Data à Montpellier**${MONTPELLIER_LEAD}. J'ai mis en
+production des systèmes RAG, des agents IA et des pipelines de données, et je
+mesure leur qualité au lieu de la supposer.
+
+## Ce que je cherche
+
+- **Un poste d'ingénieur IA / Data en CDI**, à Montpellier ou en hybride depuis
+  Pérols, dans la métropole.
+- **Des sujets où l'IA doit tenir en production** : RAG sur des données
+  internes, agents autonomes, évaluation de modèles, pipelines de données.
+- **Une équipe qui relit et qui mesure** : revue de code, tests, jeux
+  d'évaluation rejoués à chaque changement.
+
+## Ce que j'apporte, avec les preuves
+
+- **Un RAG qui respecte les droits** : avec Raguia, j'ai conçu et construit un
+  assistant RAG multi-tenant où les permissions de chaque utilisateur sont
+  filtrées dès le retrieval, jamais après la génération.
+  [Étude de cas Raguia](/projets/raguia).
+- **Des agents IA en production** : chez Shaarp, je conçois des agents pensés
+  pour un maximum d'autonomie. J'optimise modèles et harnais LLM à partir de
+  métriques réelles, et je rejoue des golden sets issus de la production à
+  chaque changement de modèle ou de prompt.
+- **Un harness d'agent écrit à la main** : Investia gère un portefeuille
+  simulé de 10 000 € avec un budget d'IA plafonné à 20 € par mois.
+  [Étude de cas Investia](/projets/investia).
+- **De la vision industrielle** : chez R2D automation, j'ai conçu des pipelines
+  OCR et vision pour le contrôle qualité (détection, classification de
+  composants, tests de robustesse).
+- **Du code consultable** : mes projets et le code de ce site sont sur
+  [GitHub](https://github.com/ValMtp3).
+
+## Ma stack
+
+Python, TypeScript et SQL ; FastAPI et NestJS ; PostgreSQL avec PGVector, Redis ;
+Docker et GitHub Actions. Côté modèles, je ne dépends pas d'un seul
+fournisseur : OpenAI, Anthropic, Mistral et modèles ouverts. Le détail est sur la
+page [Stack technique](/stack).
+
+## Où et comment me joindre
+
+Je suis basé à Pérols (34470), dans la métropole de Montpellier, et j'ai le
+permis B. Le plus simple est le [formulaire de contact](/contact). Mon
+[CV](/assets/assets_index/CV_Valentin_Fiess.pdf) se télécharge librement, et
+l'[assistant IA](/chatbot) répond aux questions sur mon parcours en s'appuyant
+sur ce CV.
+
+${MONTPELLIER_FREELANCE}## Questions fréquentes
+
+${MONTPELLIER_START}### Quelles langues pratiques-tu ?
+
+Français (langue maternelle) et anglais technique, niveau B2.`,
   },
 
   privacy: {
@@ -368,6 +487,13 @@ détaillées (architecture, arbitrages, points durs).
 
 ## Articles
 
+- [Rendre un site Vue lisible par les agents IA : ce qui marche](/blog/site-vue-agents-ia)
+- [Brancher un chatbot RAG sur un site statique, sans base vectorielle](/blog/chatbot-rag-site-statique)
+- [RAG multi-tenant : filtrer les permissions au moment de la recherche, pas après](/blog/rag-multi-tenant-permissions)
+- [Chiffrer des fichiers en Go : Argon2id, AES-GCM et limites](/blog/chiffrement-fichiers-go)
+- [Chiffrement post-quantique : ce qu'il faut craindre, et ce qui n'est pas cassé](/blog/chiffrement-post-quantique)
+- [Mon setup de développement agentique : outils et garde-fous](/blog/setup-developpement-agentique)
+- [Quel LLM choisir en France : souverain et RGPD, guide de décision](/blog/llm-souverain-rgpd-france)
 - [Modèles de décision (Jev, Elephant, d1) et routage de modèles](/blog/modeles-de-decision)
 - [Harness² de Google : l'agent qui réécrit son propre harness](/blog/harness2-google)
 - [Olala mini 7A1B : le premier LLM souverain d'OVHcloud](/blog/olala-ovh)
@@ -383,6 +509,14 @@ détaillées (architecture, arbitrages, points durs).
 
 De nouveaux articles paraissent au fil des réalisations et de la veille.`,
   },
+
+  'blog-site-vue-agents-ia': siteVueAgentsIa,
+  'blog-chatbot-rag-site-statique': chatbotRagSiteStatique,
+  'blog-rag-multi-tenant-permissions': ragMultiTenantPermissions,
+  'blog-chiffrement-fichiers-go': chiffrementFichiersGo,
+  'blog-chiffrement-post-quantique': chiffrementPostQuantique,
+  'blog-setup-developpement-agentique': setupDeveloppementAgentique,
+  'blog-llm-souverain-rgpd-france': llmSouverainRgpdFrance,
 
   'blog-modeles-de-decision': {
     heading: 'Modèles de décision : Jev, Elephant, d1 — et le routage de modèles',
@@ -726,11 +860,13 @@ discipline.
   stack: {
     heading: 'Stack technique',
     body: `Environnement de travail et outils utilisés au quotidien : développement
-agentique avec OpenCode, MCP et lean-ctx, éditeur ZED, hébergement sur VPS OVH,
-conteneurisation Docker et distribution via Cloudflare.
+agentique avec Claude Code et Codex au travail, OpenCode et Vibe en projets
+perso, Orca pour faire tourner plusieurs agents en parallèle, MCP et skills,
+éditeur ZED, hébergement sur VPS OVH, conteneurisation Docker et distribution
+via Cloudflare.
 
-La page détaille les langages, frameworks, bases de données et outils
-d'infrastructure, avec le niveau de maîtrise associé.`,
+La page détaille les outils, de l'éditeur et des agents jusqu'à
+l'infrastructure.`,
   },
 
   chatbot: {
@@ -834,6 +970,14 @@ export const faq = [
     answer:
       "Je suis Valentin Fiess, ingénieur IA/Data basé à Montpellier, en France. Je travaille sur des systèmes RAG, des pipelines de données et des plateformes MLOps, et je suis actuellement ingénieur IA/Data chez Shaarp.",
   },
+  ...(OPEN
+    ? [
+        {
+          question: 'Est-il disponible pour un poste ?',
+          answer: `Oui : ${availabilityLine().toLowerCase()}. Le détail est sur /ingenieur-ia-montpellier et son CV se télécharge depuis la page d'accueil.`,
+        },
+      ]
+    : []),
   {
     question: 'Quelles sont ses compétences techniques principales ?',
     answer:

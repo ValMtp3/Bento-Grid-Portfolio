@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { getScrollBehavior } from '@/scroll';
-import { routeMeta } from '@/data/seo.js';
+import { blogArticleRoutes, routeMeta } from '@/data/seo.js';
 
 const HomeView = () => import('@/views/HomeView.vue');
 const LegalView = () => import('@/views/LegalView.vue');
@@ -16,10 +16,18 @@ const BlogArticleView = () => import('@/views/BlogArticleView.vue');
 const PolicyView = () => import('@/views/PolicyView.vue');
 const AboutView = () => import('@/views/AboutView.vue');
 const ContactView = () => import('@/views/ContactView.vue');
+const MontpellierView = () => import('@/views/MontpellierView.vue');
 const PrivacyView = () => import('@/views/PrivacyView.vue');
 const ChatbotView = () => import('@/views/ChatbotView.vue');
 const JusticeView = () => import('@/views/JusticeView.vue');
 const NotFound = () => import('@/views/errors/NotFound.vue');
+
+const blogRoutes = blogArticleRoutes.map((route) => ({
+  path: route.path,
+  name: route.slug,
+  component: BlogArticleView,
+  meta: routeMeta(route.slug),
+}));
 
 // Titres, descriptions et images OG vivent dans src/data/seo.js : le meme fichier
 // alimente la navigation client et la prerendition des coquilles HTML statiques.
@@ -61,32 +69,10 @@ const router = createRouter({
       meta: routeMeta('projets-investia'),
     },
     { path: '/blog', name: 'blog', component: BlogView, meta: routeMeta('blog') },
-    // Le nom de la route est le slug de l'article : BlogArticleView lit
-    // agent-content.js avec, une seule source pour la page et le jumeau .md.
-    {
-      path: '/blog/modeles-de-decision',
-      name: 'blog-modeles-de-decision',
-      component: BlogArticleView,
-      meta: routeMeta('blog-modeles-de-decision'),
-    },
-    {
-      path: '/blog/harness2-google',
-      name: 'blog-harness2-google',
-      component: BlogArticleView,
-      meta: routeMeta('blog-harness2-google'),
-    },
-    {
-      path: '/blog/olala-ovh',
-      name: 'blog-olala-ovh',
-      component: BlogArticleView,
-      meta: routeMeta('blog-olala-ovh'),
-    },
-    {
-      path: '/blog/mistral-automne-2026',
-      name: 'blog-mistral-automne-2026',
-      component: BlogArticleView,
-      meta: routeMeta('blog-mistral-automne-2026'),
-    },
+    // Les articles se deduisent de seo.js : le nom de la route est le slug, et
+    // BlogArticleView lit agent-content.js avec. Ajouter un article ne demande
+    // plus d'entree ici.
+    ...blogRoutes,
     { path: '/policy', name: 'policy', component: PolicyView, meta: routeMeta('policy') },
     { path: '/chatbot', name: 'chatbot', component: ChatbotView, meta: routeMeta('chatbot') },
     // /about, /contact et /privacy sont les pages que les agents consultent pour
@@ -94,6 +80,12 @@ const router = createRouter({
     // /legal et /policy en version lisible plutot qu'en version juridique.
     { path: '/about', name: 'about', component: AboutView, meta: routeMeta('about') },
     { path: '/contact', name: 'contact', component: ContactView, meta: routeMeta('contact') },
+    {
+      path: '/ingenieur-ia-montpellier',
+      name: 'ingenieur-ia-montpellier',
+      component: MontpellierView,
+      meta: routeMeta('ingenieur-ia-montpellier'),
+    },
     { path: '/privacy', name: 'privacy', component: PrivacyView, meta: routeMeta('privacy') },
     {
       path: '/justice',

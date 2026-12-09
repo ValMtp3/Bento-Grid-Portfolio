@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://valentin-fiess.fr/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/index.md" />
     <image:image>
       <image:loc>https://valentin-fiess.fr/assets/assets_index/Valentin_Fiess.webp</image:loc>
@@ -45,6 +45,41 @@
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog.md" />
   </url>
   <url>
+    <loc>https://valentin-fiess.fr/blog/site-vue-agents-ia</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/site-vue-agents-ia.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/chatbot-rag-site-statique</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/chatbot-rag-site-statique.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/rag-multi-tenant-permissions</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/rag-multi-tenant-permissions.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/chiffrement-fichiers-go</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/chiffrement-fichiers-go.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/chiffrement-post-quantique</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/chiffrement-post-quantique.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/setup-developpement-agentique</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/setup-developpement-agentique.md" />
+  </url>
+  <url>
+    <loc>https://valentin-fiess.fr/blog/llm-souverain-rgpd-france</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/llm-souverain-rgpd-france.md" />
+  </url>
+  <url>
     <loc>https://valentin-fiess.fr/blog/modeles-de-decision</loc>
     <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/modeles-de-decision.md" />
@@ -65,8 +100,13 @@
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/blog/mistral-automne-2026.md" />
   </url>
   <url>
+    <loc>https://valentin-fiess.fr/ingenieur-ia-montpellier</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/ingenieur-ia-montpellier.md" />
+  </url>
+  <url>
     <loc>https://valentin-fiess.fr/stack</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/stack.md" />
   </url>
   <url>
@@ -94,7 +134,7 @@
   </url>
   <url>
     <loc>https://valentin-fiess.fr/contact</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" type="text/markdown" href="https://valentin-fiess.fr/contact.md" />
   </url>
   <url>
@@ -104,6 +144,6 @@
   </url>
   <url>
     <loc>https://valentin-fiess.fr/assets/assets_index/CV_Valentin_Fiess.pdf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

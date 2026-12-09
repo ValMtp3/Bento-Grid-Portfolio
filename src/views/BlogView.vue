@@ -3,14 +3,12 @@ import { computed } from 'vue';
 import SectionHeading from '@/components/SectionHeading.vue';
 import { agentContent } from '@/data/agent-content.js';
 import { projets } from '@/data/projets.js';
-import { seoRoutes } from '@/data/seo.js';
+import { blogArticleRoutes } from '@/data/seo.js';
 import { trackMatomoEvent } from '@/matomo';
 
-// Les articles sont les routes seo.js dont le slug commence par blog- : le
-// contenu, le titre et la description viennent de la meme source que la page.
+// Le contenu, le titre et la description viennent de la meme source que la page.
 const articles = computed(() =>
-  seoRoutes
-    .filter((route) => route.slug.startsWith('blog-'))
+  [...blogArticleRoutes]
     .sort((a, b) => String(b.lastmod || '').localeCompare(String(a.lastmod || '')))
     .map((route) => ({ ...route, heading: agentContent[route.slug]?.heading ?? route.title })),
 );

@@ -1,7 +1,7 @@
 {
   "specification": "https://ai-catalog.io/",
   "version": "1.0",
-  "updated": "2026-12-02T00:00:00.000Z",
+  "updated": "2026-12-09T00:00:00.000Z",
   "name": "Valentin Fiess — Portfolio",
   "description": "Site personnel et portfolio de Valentin Fiess, Ingénieur IA / Data basé à Montpellier (France).",
   "url": "https://valentin-fiess.fr/",
@@ -30,7 +30,7 @@
       "url": "https://valentin-fiess.fr/",
       "markdown": "https://valentin-fiess.fr/index.md",
       "description": "Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.",
-      "updated": "2026-12-02"
+      "updated": "2026-12-09"
     },
     {
       "title": "Projets Data, IA et Web",
@@ -82,6 +82,55 @@
       "updated": "2026-11-17"
     },
     {
+      "title": "Rendre un site Vue lisible par les agents IA : ce qui marche, ce qui est spéculatif",
+      "url": "https://valentin-fiess.fr/blog/site-vue-agents-ia",
+      "markdown": "https://valentin-fiess.fr/blog/site-vue-agents-ia.md",
+      "description": "Prérendu, robots.txt par famille de robots, jumeaux Markdown, soft 404 nginx : ce qui rend un site Vue lisible par les IA, ce qui reste spéculatif (llms.txt), avec 12 jours de logs.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Brancher un chatbot RAG sur un site statique : sans base vectorielle, avec quelques pièges",
+      "url": "https://valentin-fiess.fr/blog/chatbot-rag-site-statique",
+      "markdown": "https://valentin-fiess.fr/blog/chatbot-rag-site-statique.md",
+      "description": "Brancher un chatbot RAG sur un site statique : corpus JSON sans embeddings, API Gradio en deux temps, flux SSE, piège du session_hash qui casse en production et CSP qui échoue sans bruit.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "RAG multi-tenant : filtrer les permissions au moment de la recherche, pas après",
+      "url": "https://valentin-fiess.fr/blog/rag-multi-tenant-permissions",
+      "markdown": "https://valentin-fiess.fr/blog/rag-multi-tenant-permissions.md",
+      "description": "RAG multi-tenant avec pgvector : pré-filtrer plutôt que post-filtrer, valeurs par défaut qui échouent vers « tout voir », ON DELETE SET NULL, caches, row security. Avec un défaut réel trouvé dans mon propre projet Raguia.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Chiffrer des fichiers en Go : ce que fait mon outil, et ce qu’il ne fait pas",
+      "url": "https://valentin-fiess.fr/blog/chiffrement-fichiers-go",
+      "markdown": "https://valentin-fiess.fr/blog/chiffrement-fichiers-go.md",
+      "description": "Chiffrement authentifié de fichiers en Go : Argon2id, AES-256-GCM ou ChaCha20-Poly1305, clé de fichier scellée, en-tête authentifié, écriture atomique. Ce que fait mon outil, et trois limites trouvées en le relisant.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Chiffrement post-quantique : ce qu’il faut vraiment craindre, et ce qui n’est pas cassé",
+      "url": "https://valentin-fiess.fr/blog/chiffrement-post-quantique",
+      "markdown": "https://valentin-fiess.fr/blog/chiffrement-post-quantique.md",
+      "description": "AES est-il cassé par l'ordinateur quantique ? Cryptographie symétrique contre clé publique, « harvest now, decrypt later », ML-KEM, hybride, ce que Cloudflare, Go et OpenSSH déploient. Sources primaires datées du 9 décembre 2026.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Mon setup de développement agentique : outils, règles et garde-fous",
+      "url": "https://valentin-fiess.fr/blog/setup-developpement-agentique",
+      "markdown": "https://valentin-fiess.fr/blog/setup-developpement-agentique.md",
+      "description": "Claude Code, Codex, OpenCode et Vibe, Orca, RTK, Context7 et skills : comment je dirige des agents de code, mon échelle d'initiative, mes garde-fous (branches, TDD, revues) et ce que j'ai appris à ne pas croire.",
+      "updated": "2026-12-09"
+    },
+    {
+      "title": "Quel LLM choisir en France quand on veut du souverain ou du conforme RGPD ?",
+      "url": "https://valentin-fiess.fr/blog/llm-souverain-rgpd-france",
+      "markdown": "https://valentin-fiess.fr/blog/llm-souverain-rgpd-france.md",
+      "description": "Souverain, RGPD, CNIL, points d'accès européens : ce que Mistral, OpenAI, Anthropic, Google, Azure et OVHcloud déclarent sur la localisation des données (9 décembre 2026), les pièges et 8 questions à poser. Sans conseil juridique.",
+      "updated": "2026-12-09"
+    },
+    {
       "title": "Modèles de décision : Jev, Elephant, d1 — et le routage de modèles",
       "url": "https://valentin-fiess.fr/blog/modeles-de-decision",
       "markdown": "https://valentin-fiess.fr/blog/modeles-de-decision.md",
@@ -110,11 +159,18 @@
       "updated": "2026-11-17"
     },
     {
+      "title": "Ingénieur IA & Data à Montpellier",
+      "url": "https://valentin-fiess.fr/ingenieur-ia-montpellier",
+      "markdown": "https://valentin-fiess.fr/ingenieur-ia-montpellier.md",
+      "description": "Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI (hybride) : RAG, agents IA et LLM en production, avec les preuves.",
+      "updated": "2026-12-09"
+    },
+    {
       "title": "Stack technique",
       "url": "https://valentin-fiess.fr/stack",
       "markdown": "https://valentin-fiess.fr/stack.md",
-      "description": "Stack technique complète : développement agentique avec OpenCode, MCP et lean-ctx, ZED, VPS OVH, Docker et Cloudflare.",
-      "updated": "2026-07-11"
+      "description": "Stack technique complète : développement agentique avec Claude Code, Codex, OpenCode et Vibe, Orca, MCP et RTK, ZED, VPS OVH, Docker et Cloudflare.",
+      "updated": "2026-12-09"
     },
     {
       "title": "Assistant IA",
@@ -149,7 +205,7 @@
       "url": "https://valentin-fiess.fr/contact",
       "markdown": "https://valentin-fiess.fr/contact.md",
       "description": "Contacter Valentin Fiess, ingénieur IA/Data à Montpellier : email, LinkedIn, GitHub, délai de réponse et types de missions étudiées.",
-      "updated": "2026-09-10"
+      "updated": "2026-12-09"
     },
     {
       "title": "Confidentialité et traitement des données",

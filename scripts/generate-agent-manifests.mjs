@@ -27,7 +27,14 @@ import { fileURLToPath } from 'node:url';
 
 import { agentContent, AGENT_INSTRUCTIONS, faq } from '../src/data/agent-content.js';
 import { obfuscateEmails } from '../src/markdown.js';
-import { IDENTITY, PROFILE_IMAGE, SITE_URL, seoRoutes } from '../src/data/seo.js';
+import {
+  IDENTITY,
+  PROFILE_IMAGE,
+  blogArticleRoutes,
+  personDescription,
+  SITE_URL,
+  seoRoutes,
+} from '../src/data/seo.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = resolve(root, 'public');
@@ -65,6 +72,10 @@ const absoluteUrl = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 const publicRoutes = seoRoutes.filter(
   (route) => route.prerender !== false && !String(route.robots || '').includes('noindex'),
 );
+
+// Les articles du blog sont les routes dont le slug commence par blog- : une
+// liste ecrite a la main laissait les nouveaux articles hors de llms.txt.
+const blogSlugs = ['blog', ...blogArticleRoutes.map((route) => route.slug)];
 
 // Chemin du jumeau Markdown. L'accueil est un cas particulier : les agents
 // attendent /index.md pour la racine.
@@ -105,7 +116,7 @@ const contentFor = (route) => {
 
 // Ressources indexables qui ne sont pas des routes de l'application.
 const extraSitemapUrls = [
-  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-12-02' },
+  { loc: '/assets/assets_index/CV_Valentin_Fiess.pdf', lastmod: '2026-12-09' },
 ];
 
 export const buildSitemap = () => {
@@ -164,13 +175,7 @@ const llmsTxtSections = [
   },
   {
     title: 'Blog',
-    slugs: [
-      'blog',
-      'blog-modeles-de-decision',
-      'blog-harness2-google',
-      'blog-olala-ovh',
-      'blog-mistral-automne-2026',
-    ],
+    slugs: blogSlugs,
   },
   { title: 'Informations légales', slugs: ['privacy', 'policy', 'legal'] },
 ];
@@ -522,7 +527,7 @@ export const buildJsonLd = (route) => {
       '@id': personId,
       name: IDENTITY.name,
       jobTitle: IDENTITY.jobTitle,
-      description: `${IDENTITY.jobTitle} à Montpellier : RAG, LLM, MLOps, Python et applications web.`,
+      description: personDescription(),
       url: `${SITE_URL}/`,
       // Pas de champ email ici : le JSON-LD est injecte en clair dans chaque
       // coquille HTML, exactement ce que scannent les harvesters de spam.
@@ -598,6 +603,27 @@ export const buildJsonLd = (route) => {
     },
   ];
 
+  // Un article se declare BlogPosting, relie a sa WebPage : c'est ce noeud qui
+  // porte la date de publication et la signature, que WebPage ne porte pas.
+  // `published` est exige dans seo.js pour toute route /blog/<slug>.
+  if (/^\/blog\/[^/]+$/.test(route.path)) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${absoluteUrl(route.path)}#article`,
+      mainEntityOfPage: { '@id': `${absoluteUrl(route.path)}#webpage` },
+      url: absoluteUrl(route.path),
+      headline: contentFor(route).heading,
+      description: route.description,
+      inLanguage: 'fr-FR',
+      datePublished: route.published,
+      dateModified: route.lastmod,
+      image: `${SITE_URL}/assets/og/${route.slug}.png`,
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+      isPartOf: { '@id': websiteId },
+    });
+  }
+
   // Fil d'Ariane : seulement pour les pages internes, la racine n'en a pas.
   if (route.path !== '/') {
     const segments = route.path.split('/').filter(Boolean);
@@ -666,13 +692,7 @@ const main = async () => {
     resolve(publicDir, 'blog/llms.txt'),
     buildSectionLlmsTxt(
       'Blog — Valentin Fiess',
-      [
-        'blog',
-        'blog-modeles-de-decision',
-        'blog-harness2-google',
-        'blog-olala-ovh',
-        'blog-mistral-automne-2026',
-      ],
+      blogSlugs,
       'Notes techniques (modèles de décision, agents, souveraineté IA) et études de cas publiées par Valentin Fiess.',
     ),
   );

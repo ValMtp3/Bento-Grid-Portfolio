@@ -28,6 +28,26 @@ export const IDENTITY = {
   ],
 };
 
+// Disponibilite pour un poste : un seul interrupteur. Passer `open` a false
+// retire la pastille de l'accueil, la ligne du JSON-LD, la section de
+// l'accueil et la page /ingenieur-ia-montpellier des textes agents ; il ne
+// reste alors rien de « disponible » qui dirait faux a un recruteur.
+export const AVAILABILITY = {
+  open: true,
+  headline: 'Disponible immédiatement',
+  detail: 'CDI à Montpellier (hybride)',
+};
+
+// Ligne courte, vide quand la disponibilite est fermee.
+export const availabilityLine = (availability = AVAILABILITY) =>
+  availability.open ? `${availability.headline} · ${availability.detail}` : '';
+
+// Description de la personne dans le JSON-LD de toutes les pages.
+export const personDescription = (availability = AVAILABILITY) => {
+  const base = `${IDENTITY.jobTitle} à Montpellier : RAG, LLM, MLOps, Python et applications web.`;
+  return availability.open ? `${base} ${availability.headline}.` : base;
+};
+
 // Photo de profil, declaree au meme endroit pour le JSON-LD, le sitemap et la
 // coquille HTML prerendue. `slugs` liste les pages ou elle apparait vraiment :
 // la declarer ailleurs dirait a Google qu'une page contient une image absente.
@@ -43,7 +63,7 @@ export const seoRoutes = [
   {
     path: '/',
     slug: 'home',
-    lastmod: '2026-12-02',
+    lastmod: '2026-12-09',
     title: 'Valentin Fiess | Ingénieur IA & Data, expert LLM et agents IA',
     description:
       'Ingénieur IA & Data à Montpellier, expert LLM, harnais custom et agents IA métier. Je pilote mes agents IA 24/7. Projets, stack et parcours.',
@@ -133,8 +153,107 @@ export const seoRoutes = [
     og: { kicker: 'valentin-fiess.fr/blog', heading: 'Blog', sub: 'Études de cas · notes Data & IA' },
   },
   {
+    path: '/blog/site-vue-agents-ia',
+    slug: 'blog-site-vue-agents-ia',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Rendre un site Vue lisible par les agents IA : ce qui marche | Valentin Fiess',
+    description:
+      "Prérendu, robots.txt par famille de robots, jumeaux Markdown, soft 404 nginx : ce qui rend un site Vue lisible par les IA, ce qui reste spéculatif (llms.txt), avec 12 jours de logs.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/site-vue-agents-ia',
+      heading: 'Site Vue lisible par les IA',
+      sub: 'Prérendu · robots.txt · Markdown · logs',
+    },
+  },
+  {
+    path: '/blog/chatbot-rag-site-statique',
+    slug: 'blog-chatbot-rag-site-statique',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Chatbot RAG sur un site statique : sans base vectorielle | Valentin Fiess',
+    description:
+      "Brancher un chatbot RAG sur un site statique : corpus JSON sans embeddings, API Gradio en deux temps, flux SSE, piège du session_hash qui casse en production et CSP qui échoue sans bruit.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/chatbot-rag-site-statique',
+      heading: 'Chatbot RAG sur site statique',
+      sub: 'Gradio · SSE · CSP — sans base vectorielle',
+    },
+  },
+  {
+    path: '/blog/rag-multi-tenant-permissions',
+    slug: 'blog-rag-multi-tenant-permissions',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'RAG multi-tenant : filtrer les permissions à la recherche | Valentin Fiess',
+    description:
+      "RAG multi-tenant avec pgvector : pré-filtrer plutôt que post-filtrer, valeurs par défaut qui échouent vers « tout voir », ON DELETE SET NULL, caches, row security. Avec un défaut réel trouvé dans mon propre projet Raguia.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/rag-multi-tenant-permissions',
+      heading: 'RAG multi-tenant : les permissions',
+      sub: 'pgvector · fail closed · un défaut réel',
+    },
+  },
+  {
+    path: '/blog/chiffrement-fichiers-go',
+    slug: 'blog-chiffrement-fichiers-go',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Chiffrer des fichiers en Go : Argon2id, AES-GCM et limites | Valentin Fiess',
+    description:
+      "Chiffrement authentifié de fichiers en Go : Argon2id, AES-256-GCM ou ChaCha20-Poly1305, clé de fichier scellée, en-tête authentifié, écriture atomique. Ce que fait mon outil, et trois limites trouvées en le relisant.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/chiffrement-fichiers-go',
+      heading: 'Chiffrer des fichiers en Go',
+      sub: 'Argon2id · AES-GCM · ce que l’outil ne fait pas',
+    },
+  },
+  {
+    path: '/blog/chiffrement-post-quantique',
+    slug: 'blog-chiffrement-post-quantique',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Chiffrement post-quantique : ce qu’il faut craindre (et ce qui tient) | Valentin Fiess',
+    description:
+      "AES est-il cassé par l'ordinateur quantique ? Cryptographie symétrique contre clé publique, « harvest now, decrypt later », ML-KEM, hybride, ce que Cloudflare, Go et OpenSSH déploient. Sources primaires datées du 9 décembre 2026.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/chiffrement-post-quantique',
+      heading: 'Post-quantique : que craindre ?',
+      sub: 'Symétrique vs clé publique · sources datées',
+    },
+  },
+  {
+    path: '/blog/setup-developpement-agentique',
+    slug: 'blog-setup-developpement-agentique',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Mon setup de développement agentique : outils et garde-fous | Valentin Fiess',
+    description:
+      "Claude Code, Codex, OpenCode et Vibe, Orca, RTK, Context7 et skills : comment je dirige des agents de code, mon échelle d'initiative, mes garde-fous (branches, TDD, revues) et ce que j'ai appris à ne pas croire.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/setup-developpement-agentique',
+      heading: 'Mon setup agentique',
+      sub: 'Claude Code · Codex · Orca · garde-fous',
+    },
+  },
+  {
+    path: '/blog/llm-souverain-rgpd-france',
+    slug: 'blog-llm-souverain-rgpd-france',
+    published: '2026-12-09',
+    lastmod: '2026-12-09',
+    title: 'Quel LLM choisir en France : souverain et RGPD, guide de décision | Valentin Fiess',
+    description:
+      "Souverain, RGPD, CNIL, points d'accès européens : ce que Mistral, OpenAI, Anthropic, Google, Azure et OVHcloud déclarent sur la localisation des données (9 décembre 2026), les pièges et 8 questions à poser. Sans conseil juridique.",
+    og: {
+      kicker: 'valentin-fiess.fr/blog/llm-souverain-rgpd-france',
+      heading: 'LLM souverain et RGPD en France',
+      sub: 'Guide de décision · déclarations datées',
+    },
+  },
+  {
     path: '/blog/modeles-de-decision',
     slug: 'blog-modeles-de-decision',
+    published: '2026-11-17',
     lastmod: '2026-11-17',
     title:
       'Modèles de décision (Jev, Elephant, d1 de Liquid AI) et routage de modèles | Valentin Fiess',
@@ -149,6 +268,7 @@ export const seoRoutes = [
   {
     path: '/blog/harness2-google',
     slug: 'blog-harness2-google',
+    published: '2026-11-17',
     lastmod: '2026-11-17',
     title: 'Harness² de Google : l’agent qui réécrit son propre harness | Valentin Fiess',
     description:
@@ -162,6 +282,7 @@ export const seoRoutes = [
   {
     path: '/blog/olala-ovh',
     slug: 'blog-olala-ovh',
+    published: '2026-11-17',
     lastmod: '2026-11-17',
     title: 'Olala mini 7A1B : le premier LLM souverain d’OVHcloud | Valentin Fiess',
     description:
@@ -175,6 +296,7 @@ export const seoRoutes = [
   {
     path: '/blog/mistral-automne-2026',
     slug: 'blog-mistral-automne-2026',
+    published: '2026-11-17',
     lastmod: '2026-11-17',
     title:
       'Mistral à l’automne 2026 : Large 4 « Le Chonk », Voxtral 3 et Vibe 3.0 en Rust | Valentin Fiess',
@@ -187,13 +309,27 @@ export const seoRoutes = [
     },
   },
   {
+    path: '/ingenieur-ia-montpellier',
+    slug: 'ingenieur-ia-montpellier',
+    lastmod: '2026-12-09',
+    title: 'Ingénieur IA & Data à Montpellier | Valentin Fiess',
+    description: AVAILABILITY.open
+      ? 'Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI (hybride) : RAG, agents IA et LLM en production, avec les preuves.'
+      : 'Valentin Fiess, ingénieur IA & Data à Montpellier : RAG, agents IA et LLM en production, avec les preuves.',
+    og: {
+      kicker: 'valentin-fiess.fr/ingenieur-ia-montpellier',
+      heading: 'Ingénieur IA à Montpellier',
+      sub: availabilityLine() || 'RAG · Agents IA · LLM en production',
+    },
+  },
+  {
     path: '/stack',
     slug: 'stack',
-    lastmod: '2026-07-11',
+    lastmod: '2026-12-09',
     title: 'Stack technique | Valentin Fiess',
     description:
-      'Stack technique complète : développement agentique avec OpenCode, MCP et lean-ctx, ZED, VPS OVH, Docker et Cloudflare.',
-    og: { kicker: 'valentin-fiess.fr/stack', heading: 'Stack technique', sub: 'OpenCode · MCP · Docker · OVH' },
+      'Stack technique complète : développement agentique avec Claude Code, Codex, OpenCode et Vibe, Orca, MCP et RTK, ZED, VPS OVH, Docker et Cloudflare.',
+    og: { kicker: 'valentin-fiess.fr/stack', heading: 'Stack technique', sub: 'Claude Code · Codex · Orca · Docker' },
   },
   {
     path: '/chatbot',
@@ -233,7 +369,7 @@ export const seoRoutes = [
   {
     path: '/contact',
     slug: 'contact',
-    lastmod: '2026-09-10',
+    lastmod: '2026-12-09',
     title: 'Contact | Valentin Fiess',
     description:
       'Contacter Valentin Fiess, ingénieur IA/Data à Montpellier : email, LinkedIn, GitHub, délai de réponse et types de missions étudiées.',
@@ -265,6 +401,10 @@ export const seoRoutes = [
     prerender: false,
   },
 ];
+
+// Les articles de blog sont les routes dont le slug commence par blog- : le
+// routeur, la page /blog et les manifestes s'appuient sur cette seule liste.
+export const blogArticleRoutes = seoRoutes.filter((route) => route.slug.startsWith('blog-'));
 
 export const ogImagePath = (slug) => `/assets/og/${slug}.png`;
 

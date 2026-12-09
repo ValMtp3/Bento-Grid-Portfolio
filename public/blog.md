@@ -12,6 +12,13 @@ détaillées (architecture, arbitrages, points durs).
 
 ## Articles
 
+- [Rendre un site Vue lisible par les agents IA : ce qui marche](/blog/site-vue-agents-ia)
+- [Brancher un chatbot RAG sur un site statique, sans base vectorielle](/blog/chatbot-rag-site-statique)
+- [RAG multi-tenant : filtrer les permissions au moment de la recherche, pas après](/blog/rag-multi-tenant-permissions)
+- [Chiffrer des fichiers en Go : Argon2id, AES-GCM et limites](/blog/chiffrement-fichiers-go)
+- [Chiffrement post-quantique : ce qu'il faut craindre, et ce qui n'est pas cassé](/blog/chiffrement-post-quantique)
+- [Mon setup de développement agentique : outils et garde-fous](/blog/setup-developpement-agentique)
+- [Quel LLM choisir en France : souverain et RGPD, guide de décision](/blog/llm-souverain-rgpd-france)
 - [Modèles de décision (Jev, Elephant, d1) et routage de modèles](/blog/modeles-de-decision)
 - [Harness² de Google : l'agent qui réécrit son propre harness](/blog/harness2-google)
 - [Olala mini 7A1B : le premier LLM souverain d'OVHcloud](/blog/olala-ovh)
