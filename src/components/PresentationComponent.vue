@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Icon } from '@iconify/vue';
 import ResponsiveImage from './ResponsiveImage.vue';
 import LobsterParade from './LobsterParade.vue';
+import { AVAILABILITY, availabilityLine } from '@/data/seo.js';
 import { trackMatomoEvent } from '@/matomo';
 import { createTerminalPlayer } from '@/terminal';
 
@@ -151,6 +152,22 @@ const maskStyle = (icon) => ({
     <!-- Bloc d'actions ancre en bas : la carte s'etire sur deux rangees, ce
          groupe absorbe la hauteur restante au lieu de la laisser en trou. -->
     <div class="mt-auto flex flex-col gap-4">
+      <!-- Disponibilite : pilotee par l'interrupteur AVAILABILITY de seo.js. Le
+           point ne pulse pas pour qui a demande moins d'animation. -->
+      <router-link
+        v-if="AVAILABILITY.open"
+        to="/ingenieur-ia-montpellier"
+        @click="trackMatomoEvent('portfolio_cta', 'open_availability', 'hero')"
+        class="inline-flex w-fit items-center gap-2.5 border border-regal-navy-300 px-3 py-1.5 font-code text-xs text-regal-navy-700 transition-colors hover:border-regal-navy-500 hover:bg-regal-navy-50 dark:border-regal-navy-700 dark:text-regal-navy-200 dark:hover:bg-regal-navy-950/40"
+      >
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping bg-regal-navy-400 opacity-60 motion-reduce:animate-none"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 bg-regal-navy-500 dark:bg-regal-navy-400"></span>
+        </span>
+        {{ availabilityLine() }}
+      </router-link>
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
         <a
           href="/assets/assets_index/CV_Valentin_Fiess.pdf"

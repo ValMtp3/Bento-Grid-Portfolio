@@ -3,6 +3,12 @@
 À chaque push sur `main`, GitHub Actions construit le site et l'installe sur le VPS.
 Ce document est la référence ; la mise en place se fait **une seule fois**.
 
+> **Règle : la CI d'abord.** Le déploiement normal passe toujours par GitHub
+> Actions. Ce document sert à la mettre en place, puis de **solution de secours**
+> quand la CI échoue ou est indisponible : voir « Si la CI échoue : déploiement
+> manuel depuis le VPS ». Une seule exception à « CI d'abord » : `nginx.conf`,
+> que la CI n'envoie pas (étape 7).
+
 > **Confidentialité :** ce document ne contient aucune valeur réelle
 > d'infrastructure (hôte, port SSH, compte administrateur). Ces valeurs vivent
 > uniquement dans les secrets GitHub (`VPS_HOST`, `VPS_USER`, `VPS_SSH_PORT`,
@@ -258,10 +264,13 @@ Onglet **Actions → Deploy to VPS → Run workflow** (sans rien pousser).
 ## Étape 7 — Appliquer la config nginx du dépôt
 
 `scripts/deploy/nginx.conf` porte les en-têtes de sécurité, la négociation
-Markdown pour les agents, les 404 en JSON et le cache. Le déploiement GitHub
-n'envoie que `dist/` : **ce fichier se recopie à la main**, à refaire à chaque
-modification. Le tester d'abord en local (`AGENTS.md`, « Tester la config nginx
-en local »).
+Markdown pour les agents, les 404 (JSON pour les chemins de machines, vrai 404
+pour toute adresse inconnue), le cache et le format des logs. Le déploiement
+GitHub n'envoie que `dist/` : **ce fichier se recopie à la main**, à refaire à
+chaque modification. C'est la seule exception à la règle « on passe d'abord par
+la CI » : la CI ne peut pas le déployer. Ordre conseillé : site d'abord (CI),
+nginx ensuite. Le tester d'abord en local (`AGENTS.md`, « Tester la config
+nginx en local »).
 
 `public/.htaccess` n'a aucun effet ici : nginx ne le lit pas.
 
@@ -298,6 +307,27 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' -H 'Accept: text/markdo
 # Attendu : 200 text/markdown; charset=utf-8
 curl -s -o /dev/null -w '%{http_code} %{content_type}\n' https://valentin-fiess.fr/.well-known/nexiste-pas
 # Attendu : 404 application/json; charset=utf-8
+curl -s -o /dev/null -w '%{http_code}\n' https://valentin-fiess.fr/wp-login.php
+# Attendu : 404 (une adresse inconnue ne renvoie plus 200 avec l'accueil)
+curl -s -o /dev/null -w '%{http_code}\n' https://valentin-fiess.fr/justice
+# Attendu : 200 (route sans page pré-rendue, listée dans le map $spa_only_route)
+```
+
+**Routes sans page pré-rendue.** Une route Vue qui n'a pas de dossier dans
+`dist/` doit figurer dans le `map $spa_only_route` de `nginx.conf` (aujourd'hui
+`/justice`), sinon nginx répond 404. Les routes de `src/data/seo.js` sont
+pré-rendues : rien à faire pour elles.
+
+**Lire les logs.** Chaque ligne se termine par deux champs ajoutés : le type
+servi (`text/markdown` ou `text/html`) et l'en-tête `Accept` demandé. Les
+champs d'avant ne bougent pas (`awk -F'"'` : requête `$2`, statut `$3`,
+user-agent `$6`, type servi `$8`, Accept `$10`). Les logs sont ceux du
+conteneur : ils repartent de zéro à chaque recréation, donc à chaque
+déploiement de l'image. Compter les jours réels avant d'annoncer un chiffre.
+
+```bash
+# Réponses Markdown servies, par user-agent
+docker logs static-site 2>&1 | awk -F'"' '$8 ~ /text\/markdown/ { print substr($6,1,60) }' | sort | uniq -c | sort -rn | head
 ```
 
 Retour arrière si quelque chose casse :
@@ -314,6 +344,59 @@ directive` donne le domaine à ajouter. Pour tester un nouveau domaine sans
 risque, renommer temporairement `Content-Security-Policy` en
 `Content-Security-Policy-Report-Only` : le navigateur signale alors sans
 bloquer.
+
+---
+
+## Si la CI échoue : déploiement manuel depuis le VPS
+
+À n'utiliser que si la CI ne peut pas être réparée vite (GitHub indisponible,
+étape Tailscale ou SSH en échec, runner bloqué). **D'abord** lire les logs de
+l'exécution dans l'onglet Actions et le tableau « En cas de problème » plus bas :
+la plupart des pannes se corrigent et se relancent avec **Run workflow**.
+
+Le VPS ne construit rien (voir « Quatre idées »). On construit donc sur ton Mac,
+puis on donne au script de réception, `/usr/local/bin/deploy-portfolio`, la même
+archive que la CI lui aurait envoyée. Il fait les mêmes contrôles (pas de lien
+symbolique, `index.html` présent) et la même bascule atomique.
+
+Sur ton Mac, depuis la racine du dépôt, sur la branche à publier :
+
+```bash
+pnpm install --frozen-lockfile
+pnpm test                                  # la CI s'arrête sur un test rouge, toi aussi
+pnpm build                                 # le .env local fournit les 4 clés VITE_*
+find dist ! -type f ! -type d              # doit n'afficher RIEN (liens symboliques interdits)
+tar -czf /tmp/dist.tar.gz -C dist .
+scp -P <port-ssh> /tmp/dist.tar.gz <user-vps>@<adresse-du-vps>:/tmp/dist.tar.gz
+```
+
+Sur le VPS, avec ton compte administrateur (celui qui sert à l'étape 7) :
+
+```bash
+sudo -u deploy /usr/local/bin/deploy-portfolio < /tmp/dist.tar.gz
+# Attendu : "[deploy] Release en ligne : <horodatage>"
+rm /tmp/dist.tar.gz
+```
+
+Vérifier ensuite depuis n'importe où :
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://valentin-fiess.fr/
+# Attendu : 200
+```
+
+Notes :
+
+- Sans les clés `VITE_*` dans le `.env`, le build passe mais le formulaire de
+  contact et l'anti-spam sont inertes : la CI refuse ce cas, pas cette procédure.
+  Vérifier le `.env` avant de lancer `pnpm build`.
+- Une release manuelle compte parmi les 5 conservées et se retire avec le
+  rollback ci-dessous.
+- Le prochain push sur `main` redéploie normalement. Corriger la cause de
+  l'échec de la CI avant de pousser, sinon le même échec reviendra.
+- Cette procédure repose sur les mêmes éléments que la CI (script de réception,
+  utilisateur `deploy`). Si le script lui-même est absent ou cassé, reprendre
+  l'étape 2.
 
 ---
 

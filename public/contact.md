@@ -3,7 +3,7 @@
 > Contacter Valentin Fiess, ingénieur IA/Data à Montpellier : email, LinkedIn, GitHub, délai de réponse et types de missions étudiées.
 
 - URL canonique : https://valentin-fiess.fr/contact
-- Dernière mise à jour : 2026-09-10
+- Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
 Je suis joignable directement, sans intermédiaire ni formulaire de
@@ -26,6 +26,11 @@ qualification. Toute demande sérieuse reçoit une réponse.
 
 Je suis basé à Pérols (34470), dans la métropole de Montpellier, en région
 Occitanie. J'interviens sur Montpellier et alentours, ou à distance.
+
+Disponible immédiatement pour un poste en CDI à Montpellier ou en hybride. Je
+suis aussi ouvert à des missions freelance ponctuelles, sur un périmètre précis
+(RAG, agents IA, pipelines de données). Voir
+[Ingénieur IA à Montpellier](/ingenieur-ia-montpellier).
 
 ## Délai de réponse
 

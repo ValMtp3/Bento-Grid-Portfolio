@@ -93,6 +93,65 @@ const body = computed(() => renderMarkdown(entry.value?.body ?? ''));
   background: rgb(0 0 0 / 6%);
 }
 
+/* Blocs de code : defilement horizontal plutot que retour a la ligne, qui
+   casserait l'indentation d'une config ou d'un extrait Go. Le conteneur est
+   focusable (tabindex pose par le convertisseur), donc defilable au clavier. */
+.doc-article :deep(pre) {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 6%);
+  font-family: var(--font-code, monospace);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.doc-article :deep(pre code) {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.doc-article :deep(.doc-table-scroll) {
+  margin: 0 0 1rem;
+  overflow-x: auto;
+}
+
+.doc-article :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.doc-article :deep(th),
+.doc-article :deep(td) {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-article :deep(th) {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doc-article :deep([data-align='center']) {
+  text-align: center;
+}
+
+.doc-article :deep([data-align='right']) {
+  text-align: right;
+}
+
+.doc-article :deep(.doc-table-scroll:focus-visible),
+.doc-article :deep(pre:focus-visible) {
+  outline: 2px solid var(--color-regal-navy-500, #3b5b8c);
+  outline-offset: 2px;
+}
+
 /* Le projet n'active pas la variante `dark` par une classe : Tailwind v4 la
    derive de prefers-color-scheme. Ce bloc doit suivre la meme regle, sinon le
    fond du code reste sombre sur sombre. */
@@ -103,6 +162,15 @@ const body = computed(() => renderMarkdown(entry.value?.body ?? ''));
 
   .doc-article :deep(a) {
     color: var(--color-regal-navy-300, #7aa7ef);
+  }
+
+  .doc-article :deep(pre) {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .doc-article :deep(th),
+  .doc-article :deep(td) {
+    border-bottom-color: rgb(255 255 255 / 18%);
   }
 }
 </style>

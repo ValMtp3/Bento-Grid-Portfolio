@@ -1,17 +1,19 @@
 # Stack technique
 
-> Stack technique complète : développement agentique avec OpenCode, MCP et lean-ctx, ZED, VPS OVH, Docker et Cloudflare.
+> Stack technique complète : développement agentique avec Claude Code, Codex, OpenCode et Vibe, Orca, MCP et RTK, ZED, VPS OVH, Docker et Cloudflare.
 
 - URL canonique : https://valentin-fiess.fr/stack
-- Dernière mise à jour : 2026-07-11
+- Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
 Environnement de travail et outils utilisés au quotidien : développement
-agentique avec OpenCode, MCP et lean-ctx, éditeur ZED, hébergement sur VPS OVH,
-conteneurisation Docker et distribution via Cloudflare.
+agentique avec Claude Code et Codex au travail, OpenCode et Vibe en projets
+perso, Orca pour faire tourner plusieurs agents en parallèle, MCP et skills,
+éditeur ZED, hébergement sur VPS OVH, conteneurisation Docker et distribution
+via Cloudflare.
 
-La page détaille les langages, frameworks, bases de données et outils
-d'infrastructure, avec le niveau de maîtrise associé.
+La page détaille les outils, de l'éditeur et des agents jusqu'à
+l'infrastructure.
 
 ---
 

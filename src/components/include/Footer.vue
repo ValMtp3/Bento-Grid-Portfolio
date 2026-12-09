@@ -6,6 +6,7 @@ const navLinks = [
   { to: '/stack', label: 'Stack' },
   { to: '/projets', label: 'Projets' },
   { to: '/blog', label: 'Blog' },
+  { to: '/ingenieur-ia-montpellier', label: 'IA à Montpellier' },
   { to: '/about', label: 'À propos' },
   { to: '/chatbot', label: 'Chatbot' },
 ];
