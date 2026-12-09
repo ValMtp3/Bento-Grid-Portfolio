@@ -1,12 +1,13 @@
 # Ingénieur IA & Data à Montpellier
 
-> Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI (hybride) : RAG, agents IA et LLM en production, avec les preuves.
+> Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI ou en freelance (hybride) : RAG, agents IA et LLM en production, avec les preuves.
 
 - URL canonique : https://valentin-fiess.fr/ingenieur-ia-montpellier
 - Dernière mise à jour : 2026-12-09
 - Auteur : Valentin Fiess
 
-Je suis **ingénieur IA et Data à Montpellier**, disponible immédiatement pour un poste en CDI, sur site ou en hybride. J'ai mis en
+Je suis **ingénieur IA et Data à Montpellier**, disponible immédiatement pour un poste en CDI, sur site ou en hybride,
+ou pour une mission freelance. J'ai mis en
 production des systèmes RAG, des agents IA et des pipelines de données, et je
 mesure leur qualité au lieu de la supposer.
 
@@ -25,9 +26,9 @@ mesure leur qualité au lieu de la supposer.
   assistant RAG multi-tenant où les permissions de chaque utilisateur sont
   filtrées dès le retrieval, jamais après la génération.
   [Étude de cas Raguia](/projets/raguia).
-- **Des agents IA en production** : chez Shaarp, je conçois des agents pensés
-  pour un maximum d'autonomie. J'optimise modèles et harnais LLM à partir de
-  métriques réelles, et je rejoue des golden sets issus de la production à
+- **Des agents IA en production** : chez Shaarp, j'ai conçu des agents pensés
+  pour un maximum d'autonomie. J'ai optimisé modèles et harnais LLM à partir de
+  métriques réelles, et j'ai rejoué des golden sets issus de la production à
   chaque changement de modèle ou de prompt.
 - **Un harness d'agent écrit à la main** : Investia gère un portefeuille
   simulé de 10 000 € avec un budget d'IA plafonné à 20 € par mois.

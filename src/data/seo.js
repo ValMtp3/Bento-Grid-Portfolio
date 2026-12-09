@@ -35,7 +35,7 @@ export const IDENTITY = {
 export const AVAILABILITY = {
   open: true,
   headline: 'Disponible immédiatement',
-  detail: 'CDI à Montpellier (hybride)',
+  detail: 'CDI ou freelance, Montpellier (hybride)',
 };
 
 // Ligne courte, vide quand la disponibilite est fermee.
@@ -133,7 +133,7 @@ export const seoRoutes = [
   {
     path: '/projets/investia',
     slug: 'projets-investia',
-    lastmod: '2026-11-17',
+    lastmod: '2026-12-09',
     title: 'Investia, étude de cas | Valentin Fiess',
     description:
       "Étude de cas Investia : le harness d'agent IA que je construis à la main — portefeuille simulé de 10 000 €, décisions par modèle de décision (Jev), exécution par Mistral Large 4, données de marché temps réel.",
@@ -314,7 +314,7 @@ export const seoRoutes = [
     lastmod: '2026-12-09',
     title: 'Ingénieur IA & Data à Montpellier | Valentin Fiess',
     description: AVAILABILITY.open
-      ? 'Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI (hybride) : RAG, agents IA et LLM en production, avec les preuves.'
+      ? 'Valentin Fiess, ingénieur IA & Data à Montpellier, disponible immédiatement en CDI ou en freelance (hybride) : RAG, agents IA et LLM en production, avec les preuves.'
       : 'Valentin Fiess, ingénieur IA & Data à Montpellier : RAG, agents IA et LLM en production, avec les preuves.',
     og: {
       kicker: 'valentin-fiess.fr/ingenieur-ia-montpellier',
@@ -360,7 +360,7 @@ export const seoRoutes = [
   {
     path: '/about',
     slug: 'about',
-    lastmod: '2026-12-02',
+    lastmod: '2026-12-09',
     title: 'À propos de Valentin Fiess | Ingénieur IA & Data',
     description:
       "Qui est Valentin Fiess : parcours d'ingénieur IA/Data à Montpellier, expériences chez Shaarp, Raguia et R2D automation, formation EPSI et façon de travailler.",

@@ -27,7 +27,7 @@ const experiences = [
     skills: ['FastAPI', 'PostgreSQL / PGVector', 'React', 'Docker'],
   },
   {
-    year: 'Juillet 2026 – Présent',
+    year: 'Juillet 2026 – Décembre 2026',
     title: 'Ingénieur IA/Data',
     company: 'Shaarp, Montpellier',
     detail:

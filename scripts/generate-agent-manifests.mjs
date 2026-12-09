@@ -556,7 +556,6 @@ export const buildJsonLd = (route) => {
         url: `${SITE_URL}/contact`,
         availableLanguage: ['fr', 'en'],
       },
-      worksFor: { '@type': 'Organization', name: 'Shaarp', url: 'https://shaarp.ai' },
       alumniOf: { '@type': 'EducationalOrganization', name: 'EPSI Montpellier' },
       knowsAbout: [
         'Retrieval-Augmented Generation',

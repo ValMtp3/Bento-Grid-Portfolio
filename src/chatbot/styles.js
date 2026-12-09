@@ -11,7 +11,7 @@
 //   - surfaces arrondies facon `.bento-cell` (rounded-xl, bordure fine, ombre
 //     discrete), et non des coins droits ;
 //   - metadonnees en `font-code` 10px capitales tres espacees, comme les
-//     etiquettes `$ En poste` des cellules du bento ;
+//     etiquettes `$ En recherche` des cellules du bento ;
 //   - une seule courbe d'animation, cubic-bezier(0.22, 1, 0.36, 1), celle que
 //     tailwind.css utilise pour reveal-rise, stat-reveal et bar-grow ;
 //   - degrades a 135 degres, l'angle du fond du site.

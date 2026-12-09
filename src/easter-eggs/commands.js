@@ -71,7 +71,7 @@ const COMMANDS = {
     summary: 'qui je suis',
     run: () => [
       'valentin fiess',
-      'ingenieur ia / data — shaarp, montpellier',
+      'ingenieur ia / data — montpellier, en recherche',
       'rag · llm · mlops · python',
       '',
       dim("`projets` liste ce que je construis, `neofetch` donne la fiche complete."),
@@ -147,7 +147,7 @@ const COMMANDS = {
     summary: 'la vraie raison de ce terminal',
     run: () => [
       'poste recherche : ingenieur ia / data.',
-      'en poste chez shaarp, ouvert aux conversations.',
+      'disponible immediatement : cdi ou freelance.',
       '',
       { effect: 'navigate', path: '/', hash: '#contact' },
     ],

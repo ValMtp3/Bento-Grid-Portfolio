@@ -32,7 +32,8 @@ const OPEN = AVAILABILITY.open;
 const HOME_AVAILABILITY = OPEN
   ? `## Disponibilité
 
-${AVAILABILITY.headline}, pour un poste en CDI à Montpellier ou en hybride.
+${AVAILABILITY.headline}, pour un poste en CDI à Montpellier ou en hybride, ou
+pour une mission freelance.
 [Mon CV](/assets/assets_index/CV_Valentin_Fiess.pdf) se télécharge librement, et
 la page [Ingénieur IA à Montpellier](/ingenieur-ia-montpellier) détaille ce que
 je cherche et ce que j'apporte.
@@ -50,7 +51,8 @@ suis aussi ouvert à des missions freelance ponctuelles, sur un périmètre pré
   : '';
 
 const MONTPELLIER_LEAD = OPEN
-  ? `, ${AVAILABILITY.headline.toLowerCase()} pour un poste en CDI, sur site ou en hybride`
+  ? `, ${AVAILABILITY.headline.toLowerCase()} pour un poste en CDI, sur site ou en hybride,
+ou pour une mission freelance`
   : '';
 
 const MONTPELLIER_FREELANCE = OPEN
@@ -118,10 +120,10 @@ export const agentContent = {
 des systèmes de génération augmentée par la recherche (RAG), des pipelines de
 données et des plateformes MLOps.
 
-${HOME_AVAILABILITY}## Mon poste actuel
+${HOME_AVAILABILITY}## Mon dernier poste
 
-Depuis juillet 2026, ingénieur IA/Data chez **Shaarp** (Montpellier). J'y
-améliore les pipelines data et IA d'une application SaaS destinée aux
+De juillet à décembre 2026, ingénieur IA/Data chez **Shaarp** (Montpellier).
+J'y ai amélioré les pipelines data et IA d'une application SaaS destinée aux
 commerciaux : optimisation des flux de données, sélection et mise à jour des
 modèles LLM, amélioration continue de la stack MLOps.
 
@@ -153,13 +155,13 @@ de la donnée et des modèles de langage, du prototype jusqu'à l'exploitation.
 
 ## Mon parcours professionnel
 
-**Juillet 2026 à aujourd'hui — Ingénieur IA/Data, Shaarp (Montpellier).**
-SaaS B2B de prospection. Je conçois des agents IA pensés pour un maximum
-d'autonomie : ils livrent 24/7, je pilote et je relis. J'optimise modèles et
-harnais LLM sur mesure à partir de métriques réelles (coûts en baisse, qualité
-en hausse), je joue des golden sets issus de la production à chaque changement
-de modèle ou de prompt, et je construis une architecture LLM-agnostic
-souveraine (RGPD, fournisseurs français). Technologies : TypeScript, NestJS,
+**Juillet 2026 à décembre 2026 — Ingénieur IA/Data, Shaarp (Montpellier).**
+SaaS B2B de prospection. J'ai conçu des agents IA pensés pour un maximum
+d'autonomie : ils livraient 24/7, je pilotais et je relisais. J'ai optimisé
+modèles et harnais LLM sur mesure à partir de métriques réelles (coûts en
+baisse, qualité en hausse), j'ai joué des golden sets issus de la production à
+chaque changement de modèle ou de prompt, et j'ai construit une architecture
+LLM-agnostic souveraine (RGPD, fournisseurs français). Technologies : TypeScript, NestJS,
 PostgreSQL, OpenAI, Anthropic, Mistral, PostHog, Notion.
 
 **Février 2026 à juillet 2026 — Fondateur et développeur IA, Raguia
@@ -168,8 +170,8 @@ documentaire, recherche sémantique, permissions utilisateurs et architecture
 conteneurisée. Technologies : FastAPI, PostgreSQL et PGVector, React, Docker.
 [Voir l'étude de cas](/projets/raguia).
 
-**Depuis novembre 2026 — Investia, projet personnel d'apprentissage.** En
-parallèle de mon poste, je construis à la main un harness d'agent IA appliqué au
+**Depuis novembre 2026 — Investia, projet personnel d'apprentissage.** Je
+construis à la main un harness d'agent IA appliqué au
 conseil en investissement, avec un portefeuille simulé de 10 000 € (aucun ordre
 réel) : décisions prises par un modèle de décision (Jev) derrière LiteLLM,
 exécution par Mistral Large 4. Voir [l'étude de cas](/projets/investia) et mon
@@ -273,9 +275,9 @@ mesure leur qualité au lieu de la supposer.
   assistant RAG multi-tenant où les permissions de chaque utilisateur sont
   filtrées dès le retrieval, jamais après la génération.
   [Étude de cas Raguia](/projets/raguia).
-- **Des agents IA en production** : chez Shaarp, je conçois des agents pensés
-  pour un maximum d'autonomie. J'optimise modèles et harnais LLM à partir de
-  métriques réelles, et je rejoue des golden sets issus de la production à
+- **Des agents IA en production** : chez Shaarp, j'ai conçu des agents pensés
+  pour un maximum d'autonomie. J'ai optimisé modèles et harnais LLM à partir de
+  métriques réelles, et j'ai rejoué des golden sets issus de la production à
   chaque changement de modèle ou de prompt.
 - **Un harness d'agent écrit à la main** : Investia gère un portefeuille
   simulé de 10 000 € avec un budget d'IA plafonné à 20 € par mois.
@@ -458,8 +460,8 @@ Stack : Go, AES-256-GCM, ChaCha20-Poly1305, Argon2id, zstd, GoReleaser, cosign.`
 
   'projets-investia': {
     heading: 'Investia — étude de cas',
-    body: `Étude de cas : Investia, le harness d'agent IA que je construis à la main en
-parallèle de mon poste, avec le conseil en investissement comme terrain
+    body: `Étude de cas : Investia, le harness d'agent IA que je construis à la main
+depuis novembre 2026, avec le conseil en investissement comme terrain
 d'apprentissage.
 
 Mon agent lit des données de marché quasi temps réel (Finnhub, Stooq, CoinGecko,
@@ -968,7 +970,7 @@ export const faq = [
   {
     question: 'Qui est Valentin Fiess ?',
     answer:
-      "Je suis Valentin Fiess, ingénieur IA/Data basé à Montpellier, en France. Je travaille sur des systèmes RAG, des pipelines de données et des plateformes MLOps, et je suis actuellement ingénieur IA/Data chez Shaarp.",
+      "Je suis Valentin Fiess, ingénieur IA/Data basé à Montpellier, en France. Je travaille sur des systèmes RAG, des pipelines de données et des plateformes MLOps, et j'ai été ingénieur IA/Data chez Shaarp de juillet à décembre 2026.",
   },
   ...(OPEN
     ? [
