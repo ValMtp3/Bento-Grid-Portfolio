@@ -1,12 +1,35 @@
 {
-  "generatedAt": "2026-12-10T11:55:11.971Z",
+  "generatedAt": "2026-12-11T04:56:50.290Z",
   "github": {
-    "lastCommit": null,
+    "lastCommit": {
+      "repo": "ValMtp3/chiffremento-go-cli",
+      "sha": "268c8e992a68a5f339102928dcb7d1fd138da96e",
+      "date": "2026-12-10T19:25:43Z",
+      "message": "docs: aligne la documentation sur la version 2.4.1",
+      "url": "https://github.com/ValMtp3/chiffremento-go-cli/commit/268c8e992a68a5f339102928dcb7d1fd138da96e"
+    },
     "week": {
       "days": 7,
-      "commits": 0,
-      "repos": 0,
-      "languages": []
+      "commits": 5,
+      "repos": 2,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 52
+        },
+        {
+          "name": "Docs",
+          "share": 39
+        },
+        {
+          "name": "Vue",
+          "share": 5
+        },
+        {
+          "name": "Config",
+          "share": 3
+        }
+      ]
     }
   },
   "om": {
