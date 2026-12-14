@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-12T09:52:19.152Z",
+  "generatedAt": "2026-12-14T14:43:15.233Z",
   "mix": [
     {
       "label": "Crypto",
-      "share": 60
+      "share": 55
     },
     {
       "label": "Actions",
-      "share": 30
+      "share": 35
     },
     {
       "label": "ETF",
@@ -47,9 +47,9 @@
     "workingShare": 5
   },
   "behaviour": {
-    "avgHoldingDays": 182,
+    "avgHoldingDays": 184,
     "oldestPositionMonths": 10,
-    "ordersLast30d": 14,
+    "ordersLast30d": 13,
     "buyRatio": 100,
     "favouriteDay": "jeudi"
   },
