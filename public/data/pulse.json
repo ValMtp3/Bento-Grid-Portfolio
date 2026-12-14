@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:56:50.290Z",
+  "generatedAt": "2026-12-14T02:50:40.389Z",
   "github": {
     "lastCommit": {
       "repo": "ValMtp3/chiffremento-go-cli",
@@ -34,32 +34,6 @@
   },
   "om": {
     "last": {
-      "date": "2026-12-06T19:45:00Z",
-      "competition": "Ligue 1",
-      "matchday": 13,
-      "home": {
-        "name": "Marseille",
-        "tla": "OM",
-        "colors": [
-          "#2faee0",
-          "#ffffff"
-        ]
-      },
-      "away": {
-        "name": "Nice",
-        "tla": "NIC",
-        "colors": [
-          "#e30613",
-          "#000000"
-        ]
-      },
-      "outcome": "win",
-      "score": {
-        "home": 1,
-        "away": 0
-      }
-    },
-    "next": {
       "date": "2026-12-13T19:45:00Z",
       "competition": "Ligue 1",
       "matchday": 14,
@@ -78,13 +52,39 @@
           "#2faee0",
           "#ffffff"
         ]
+      },
+      "outcome": "win",
+      "score": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    "next": {
+      "date": "2027-01-02T16:00:00Z",
+      "competition": "Ligue 1",
+      "matchday": 15,
+      "home": {
+        "name": "Brest",
+        "tla": "BRE",
+        "colors": [
+          "#e30613",
+          "#ffffff"
+        ]
+      },
+      "away": {
+        "name": "Marseille",
+        "tla": "OM",
+        "colors": [
+          "#2faee0",
+          "#ffffff"
+        ]
       }
     },
     "standing": {
       "position": 2,
-      "points": 24,
-      "played": 13,
-      "won": 8,
+      "points": 27,
+      "played": 14,
+      "won": 9,
       "draw": 0,
       "lost": 5
     },
