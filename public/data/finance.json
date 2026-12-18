@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:19:43.518Z",
+  "generatedAt": "2026-12-18T22:17:39.222Z",
   "mix": [
     {
       "label": "Crypto",
@@ -40,7 +40,7 @@
   ],
   "structure": {
     "positions": 73,
-    "topThreeShare": 45,
+    "topThreeShare": 50,
     "countries": 10,
     "currencies": 2,
     "networks": 9,
