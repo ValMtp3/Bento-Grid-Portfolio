@@ -76,9 +76,57 @@
       </deep-chat>
     </div>
 
-    <!-- Verification Cloudflare en mode discret : le cadre n'apparait que si un
-         defi est reellement demande au visiteur. -->
-    <div ref="turnstileContainer" class="flex justify-center empty:hidden"></div>
+    <!-- Verification anti-robot : Cloudflare ne montre son cadre que s'il
+         demande une action. Le bandeau reste monte meme replie pour que
+         Turnstile garde son conteneur dans le flux ; il explique l'attente et
+         propose de relancer en cas d'echec. -->
+    <section
+      ref="turnstilePanel"
+      class="scroll-mb-4"
+      :class="
+        isVerificationVisible
+          ? 'border-t border-coffee-bean-100 bg-spicy-paprika-50/50 px-4 py-3 dark:border-soft-blush-50/10 dark:bg-spicy-paprika-950/20'
+          : 'h-0 overflow-hidden'
+      "
+      :aria-hidden="isVerificationVisible ? undefined : 'true'"
+      :inert="!isVerificationVisible"
+    >
+      <div v-if="isVerificationVisible" class="mb-2 flex flex-wrap items-start gap-x-3 gap-y-2">
+        <span
+          class="mt-0.5 shrink-0 text-spicy-paprika-600 dark:text-spicy-paprika-300"
+          aria-hidden="true"
+        >
+          <Icon icon="mdi:shield-check-outline" class="h-4 w-4" />
+        </span>
+        <div class="min-w-0 flex-1">
+          <p
+            class="font-code text-[10px] font-semibold uppercase tracking-[0.16em] text-regal-navy-700 dark:text-regal-navy-300"
+          >
+            {{ verificationTitle }}
+          </p>
+          <p class="mt-0.5 text-xs leading-snug text-coffee-bean-600 dark:text-soft-blush-300">
+            {{ verificationHint }}
+          </p>
+        </div>
+        <button
+          v-if="turnstileState === 'error'"
+          type="button"
+          class="chat-action shrink-0"
+          @click="retryTurnstile"
+        >
+          <Icon icon="mdi:refresh" class="chat-action-icon" aria-hidden="true" />
+          <span>Réessayer</span>
+        </button>
+      </div>
+      <!-- Le conteneur deborde du padding lateral quand le bandeau est ouvert
+           pour rendre au widget les 300 px qu'il occupait avant : sur un ecran
+           etroit, le cadre reste ainsi le moins rogne possible. -->
+      <div
+        ref="turnstileContainer"
+        class="flex justify-center"
+        :class="isVerificationVisible ? '-mx-4' : ''"
+      ></div>
+    </section>
 
     <div
       class="flex items-center gap-3 border-t border-coffee-bean-100 px-3 py-2 dark:border-soft-blush-50/10"
@@ -108,6 +156,7 @@
     <!-- Les changements d'etat sont annonces aux lecteurs d'ecran, qui ne voient
          pas le texte du bouton changer. -->
     <p class="sr-only" role="status" aria-live="polite">{{ statusMessage }}</p>
+    <p class="sr-only" role="status" aria-live="polite">{{ verificationAnnouncement }}</p>
   </div>
 </template>
 
@@ -120,9 +169,10 @@ import { createConversationSession } from '@/chatbot/conversation';
 import { createChatHandler } from '@/chatbot/handler';
 import { createModelTagElement, MODEL_TAG_CLASS } from '@/chatbot/modelTag';
 import { buildChatStyles, buildIntroPanelStyles } from '@/chatbot/styles';
+import { createTokenGate } from '@/chatbot/tokenGate';
 import { trackMatomoEvent } from '@/matomo';
 import { DARK, resolvedTheme } from '@/theme';
-import { removeTurnstile, renderTurnstile } from '@/turnstile';
+import { removeTurnstile, renderTurnstile, resetTurnstile } from '@/turnstile';
 
 const DEFAULT_INITIAL_MESSAGE =
   "Bonjour ! Je suis Valentin Chatbot 🦞, l'assistant virtuel de Valentin. Je peux répondre à vos questions sur son parcours, ses projets et ses compétences. Que souhaitez-vous savoir ?";
@@ -152,8 +202,15 @@ const props = defineProps({
 });
 
 const chatElement = ref(null);
+const turnstilePanel = ref(null);
 const turnstileContainer = ref(null);
 const turnstileToken = ref(null);
+// Etat du controle Cloudflare : 'loading' (initialisation ou renouvellement),
+// 'interactive' (le visiteur doit valider), 'verified' (jeton disponible) ou
+// 'error' (script ou controle en echec, bouton Reessayer).
+const turnstileState = ref('loading');
+const isRetryingTurnstile = ref(false);
+const pendingTokenWaits = ref(0);
 const chatKey = ref(0);
 const copyState = ref('idle');
 const statusMessage = ref('');
@@ -169,6 +226,8 @@ let hasTrackedFirstMessage = false;
 let stopActiveAnswer = null;
 // Promesse du montage Turnstile, gardee pour pouvoir liberer le widget.
 let turnstileRender = null;
+let turnstileWidgetId = null;
+const turnstileGate = createTokenGate();
 // Un nom de modele par reponse produite, dans l'ordre du fil, et `null` quand
 // le Space n'a rien signe (une erreur, par exemple). Chaque echange ajoute
 // exactement une entree : c'est ce qui permet de retrouver la bulle de chaque
@@ -214,23 +273,103 @@ const setStreamingClass = (isActive) => {
   chatElement.value?.classList.toggle('streaming', isActive);
 };
 
-// Tant que le jeton Turnstile n'est pas arrive, la saisie et le bouton d'envoi
-// sont desactives : mieux vaut un chat bloque d'emblee qu'un message parti et
-// rejete ensuite sans que le visiteur comprenne pourquoi.
-const applyCaptchaLock = () => {
-  const element = chatElement.value;
-  if (!element) return;
-  const locked = !turnstileToken.value;
-  element.textInput = { ...element.textInput, disabled: locked };
-  if (locked) element.disableSubmitButton?.();
-  else element.disableSubmitButton?.(false);
-  statusMessage.value = locked ? 'Vérification de sécurité en cours…' : '';
+// Le jeton Cloudflare n'est pas encore la : le handler attend au lieu de
+// refuser le message. La porte d'attente est liberee des que le jeton arrive,
+// ou avec null si le visiteur arrete la generation. Pendant l'attente, le
+// bandeau de verification reste visible et indique que rien n'est perdu.
+const waitForTurnstileToken = ({ signal } = {}) => {
+  if (turnstileToken.value) return Promise.resolve(turnstileToken.value);
+  pendingTokenWaits.value += 1;
+  return turnstileGate.wait({ signal }).finally(() => {
+    pendingTokenWaits.value -= 1;
+  });
+};
+
+const isWaitingForTurnstile = computed(() => pendingTokenWaits.value > 0);
+
+const isVerificationVisible = computed(
+  () =>
+    turnstileState.value === 'error' ||
+    turnstileState.value === 'interactive' ||
+    isWaitingForTurnstile.value ||
+    isRetryingTurnstile.value,
+);
+
+const verificationTitle = computed(() => {
+  if (turnstileState.value === 'error') return 'Vérification de sécurité impossible';
+  if (turnstileState.value === 'interactive') return 'Confirmez que vous êtes humain';
+  if (isRetryingTurnstile.value) return 'Nouvelle vérification en cours…';
+  return 'Vérification de sécurité en cours…';
+});
+
+const verificationHint = computed(() => {
+  if (turnstileState.value === 'error') {
+    return isWaitingForTurnstile.value
+      ? "Votre message est en attente : relancez la vérification pour l'envoyer."
+      : "Le contrôle anti-robot n'a pas abouti. Réessayez pour discuter.";
+  }
+  if (turnstileState.value === 'interactive') {
+    return isWaitingForTurnstile.value
+      ? 'Validez le contrôle : votre message partira automatiquement ensuite.'
+      : 'Validez le contrôle pour discuter avec le chatbot.';
+  }
+  if (isWaitingForTurnstile.value) {
+    return 'Votre message partira automatiquement dès que la vérification sera terminée.';
+  }
+  return 'Le contrôle anti-robot redémarre.';
+});
+
+const verificationAnnouncement = computed(() =>
+  isVerificationVisible.value ? `${verificationTitle.value}. ${verificationHint.value}` : '',
+);
+
+const handleTurnstileError = () => {
+  turnstileState.value = 'error';
+  isRetryingTurnstile.value = false;
+};
+
+const handleTurnstileInteractive = (isInteractive) => {
+  if (isInteractive) {
+    turnstileState.value = 'interactive';
+    return;
+  }
+  if (turnstileState.value === 'interactive') {
+    turnstileState.value = turnstileToken.value ? 'verified' : 'loading';
+  }
+};
+
+const mountTurnstile = () => {
+  turnstileRender = renderTurnstile(turnstileContainer, turnstileToken, {
+    appearance: 'interaction-only',
+    onError: handleTurnstileError,
+    onInteractive: handleTurnstileInteractive,
+  });
+  return turnstileRender.then((widgetId) => {
+    if (widgetId) turnstileWidgetId = widgetId;
+    return widgetId;
+  });
+};
+
+const retryTurnstile = async () => {
+  if (isRetryingTurnstile.value) return;
+  isRetryingTurnstile.value = true;
+  turnstileState.value = 'loading';
+
+  // Un widget deja monte se relance sur place ; s'il a disparu ou si
+  // Cloudflare refuse, on repart d'un montage neuf dans un conteneur vide.
+  if (turnstileWidgetId && resetTurnstile(turnstileWidgetId)) return;
+
+  removeTurnstile(turnstileWidgetId);
+  turnstileWidgetId = null;
+  turnstileContainer.value?.replaceChildren();
+  void mountTurnstile();
 };
 
 const conversation = createConversationSession();
 const handleChatRequest = createChatHandler({
   getSessionHash: conversation.getSessionHash,
   getTurnstileToken: () => turnstileToken.value,
+  waitForTurnstileToken,
   onError: (kind) => trackMatomoEvent('chatbot', 'error', kind),
   onModel: (model) => {
     currentAnswerModel = model;
@@ -284,7 +423,6 @@ const configureChat = (previousMessages = []) => {
   const { style, ...chatProperties } = buildChatStyles({ isDark, variant: props.variant });
   Object.assign(element.style, style);
   Object.assign(element, chatProperties);
-  applyCaptchaLock();
 
   element.htmlClassUtilities = hasSuggestions.value ? introPanelStyles(isDark) : {};
   element.errorMessages = { displayServiceErrorMessages: false };
@@ -387,9 +525,34 @@ watch(resolvedTheme, () => {
   else void applyThemeChange();
 });
 
-// Le jeton Turnstile arrive apres le montage : le verrou se leve des qu'il est
-// la (verification invisible) ou apres le defi, selon ce que Cloudflare demande.
-watch(turnstileToken, () => applyCaptchaLock());
+// Le jeton Turnstile arrive apres le montage : on tient la porte d'attente a
+// jour de facon synchrone pour qu'un envoi ne voie jamais un jeton perime.
+watch(
+  turnstileToken,
+  (token) => {
+    turnstileGate.update(token);
+    if (token) {
+      turnstileState.value = 'verified';
+      isRetryingTurnstile.value = false;
+    } else if (turnstileState.value === 'verified') {
+      turnstileState.value = 'loading';
+    }
+  },
+  { flush: 'sync' },
+);
+
+// Quand un message attend le jeton, le bandeau peut s'ouvrir sous la zone
+// visible : on le ramene a l'ecran, sans voler le focus du champ de saisie.
+watch([isVerificationVisible, verificationTitle, verificationHint], async ([visible]) => {
+  if (!visible || !isWaitingForTurnstile.value) return;
+  await nextTick();
+  turnstilePanel.value?.scrollIntoView({
+    block: 'nearest',
+    behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      ? 'auto'
+      : 'smooth',
+  });
+});
 
 const showCopyFeedback = (state, announcement) => {
   copyState.value = state;
@@ -432,9 +595,7 @@ onMounted(() => {
   // La promesse est conservee plutot que son resultat : le widget flottant peut
   // etre referme avant que Cloudflare ait fini de monter son cadre, et il faut
   // tout de meme pouvoir le liberer.
-  turnstileRender = renderTurnstile(turnstileContainer, turnstileToken, {
-    appearance: 'interaction-only',
-  });
+  void mountTurnstile();
 });
 
 onBeforeUnmount(async () => {

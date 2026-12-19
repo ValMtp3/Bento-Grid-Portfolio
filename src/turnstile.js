@@ -22,21 +22,33 @@ const loadTurnstile = () => {
     const existingScript = document.querySelector('script[data-turnstile-script]');
     const script = existingScript || document.createElement('script');
 
-    const handleLoad = () => {
+    const cleanup = () => {
+      script.removeEventListener('load', handleLoad);
+      script.removeEventListener('error', handleError);
+    };
+
+    function handleLoad() {
+      cleanup();
       if (window.turnstile) {
         resolve(window.turnstile);
       } else {
+        script.remove();
         turnstilePromise = undefined;
-        reject(new Error('Turnstile chargé sans API disponible'));
+        reject(new Error('Turnstile charge sans API disponible'));
       }
-    };
-    const handleError = () => {
+    }
+
+    function handleError() {
+      cleanup();
+      // Un script en echec est retire pour qu'un nouvel essai cree une balise
+      // neuve : reecouter l'evenement d'une balise deja terminee n'aboutirait pas.
+      script.remove();
       turnstilePromise = undefined;
       reject(new Error('Impossible de charger Turnstile'));
-    };
+    }
 
-    script.addEventListener('load', handleLoad, { once: true });
-    script.addEventListener('error', handleError, { once: true });
+    script.addEventListener('load', handleLoad);
+    script.addEventListener('error', handleError);
 
     if (!existingScript) {
       script.src = TURNSTILE_SCRIPT_URL;
@@ -52,8 +64,11 @@ const loadTurnstile = () => {
 
 /**
  * Monte le widget Turnstile dans un conteneur et pousse le token dans une ref.
- * Le token repasse a null a l'expiration ou en cas d'erreur, ce qui redesactive
- * le formulaire appelant.
+ * Le token repasse a null a l'expiration ou en cas d'erreur.
+ *
+ * `onError` signale un echec de chargement ou de verification a l'appelant, qui
+ * peut proposer un nouvel essai. `onInteractive` suit l'entree et la sortie du
+ * defi visible : l'interface s'en sert pour afficher son bandeau au bon moment.
  *
  * `appearance` vaut 'always' par defaut : le cadre reste visible, comme sur le
  * formulaire de contact. Le chatbot demande 'interaction-only', qui ne montre
@@ -61,9 +76,16 @@ const loadTurnstile = () => {
  *
  * @param {import('vue').Ref<HTMLElement | null>} container
  * @param {import('vue').Ref<string | null>} tokenRef
- * @param {{ appearance?: 'always' | 'execute' | 'interaction-only' }} [options]
+ * @param {object} [options]
+ * @param {'always' | 'execute' | 'interaction-only'} [options.appearance]
+ * @param {() => void} [options.onError]
+ * @param {(isInteractive: boolean) => void} [options.onInteractive]
  */
-export const renderTurnstile = async (container, tokenRef, { appearance = 'always' } = {}) => {
+export const renderTurnstile = async (
+  container,
+  tokenRef,
+  { appearance = 'always', onError = () => {}, onInteractive = () => {} } = {},
+) => {
   try {
     const turnstile = await loadTurnstile();
     if (!container.value) return null;
@@ -80,11 +102,43 @@ export const renderTurnstile = async (container, tokenRef, { appearance = 'alway
       },
       'error-callback': () => {
         tokenRef.value = null;
+        onError();
+      },
+      'unsupported-callback': () => {
+        tokenRef.value = null;
+        onError();
+      },
+      'before-interactive-callback': () => {
+        onInteractive(true);
+      },
+      'after-interactive-callback': () => {
+        onInteractive(false);
       },
     });
   } catch (error) {
     console.warn('Turnstile:', error.message);
+    onError();
     return null;
+  }
+};
+
+/**
+ * Relance un widget Turnstile deja monte (defi expire, erreur passagere).
+ * Renvoie false quand aucun widget n'existe ou que Cloudflare refuse : l'appelant
+ * peut alors retenter un montage complet.
+ *
+ * @param {string | null | undefined} widgetId - l'identifiant rendu par renderTurnstile.
+ * @returns {boolean}
+ */
+export const resetTurnstile = (widgetId) => {
+  if (!widgetId || !window.turnstile) return false;
+
+  try {
+    window.turnstile.reset(widgetId);
+    return true;
+  } catch (error) {
+    console.warn('Turnstile:', error.message);
+    return false;
   }
 };
 
