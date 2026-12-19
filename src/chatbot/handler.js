@@ -20,8 +20,8 @@ import { createTypewriter } from './typewriter.js';
 const COLD_START_MESSAGE =
   'Le serveur démarre (Cold Boot). Veuillez réessayer dans quelques secondes.';
 const GENERIC_ERROR_MESSAGE = 'Désolé, une erreur est survenue lors de la connexion.';
-const MISSING_TOKEN_MESSAGE =
-  "Veuillez patienter pendant la vérification de sécurité, puis renvoyez votre message.";
+const VERIFICATION_UNAVAILABLE_MESSAGE =
+  "La vérification de sécurité n'a pas abouti. Veuillez réessayer.";
 
 // Le detail technique reste dans la console : le visiteur recoit une phrase qui
 // lui dit quoi faire, pas une trace reseau.
@@ -50,6 +50,8 @@ const lastUserMessage = (messages) => {
  * @param {Function} [options.streamResponse] - l'appel au Space, injectable pour les tests.
  * @param {object} [options.typewriterOptions] - minuteurs de la machine a ecrire.
  * @param {() => string | null} [options.getTurnstileToken] - jeton de verification Cloudflare.
+ * @param {(options: { signal?: AbortSignal }) => Promise<string | null>} [options.waitForTurnstileToken]
+ *   attend un jeton quand il n'est pas encore la ; resout `null` si l'attente est abandonnee.
  * @param {() => string} [options.getSessionHash] - identifiant de la discussion, voir `conversation.js`.
  * @param {(kind: string) => void} [options.onError] - suivi d'audience.
  * @param {(model: string) => void} [options.onModel] - nom du modele signe par le Space.
@@ -58,6 +60,7 @@ export const createChatHandler = ({
   streamResponse = streamChatbotResponse,
   typewriterOptions = {},
   getTurnstileToken = () => 'no-check',
+  waitForTurnstileToken = async () => getTurnstileToken(),
   getSessionHash = readSessionHash,
   onError = () => {},
   onModel = () => {},
@@ -97,20 +100,36 @@ export const createChatHandler = ({
     });
 
     // Interruption volontaire : on pose d'un coup le texte deja produit par le
-    // Space plutot que de le perdre, puis on cesse d'ecrire.
+    // Space plutot que de le perdre, puis on cesse d'ecrire. Le controleur
+    // interrompt aussi une attente de jeton Turnstile en cours.
+    const stopController = new AbortController();
     signals.stopClicked.listener = () => {
       if (isStopped) return;
       isStopped = true;
+      stopController.abort();
       typewriter.cancel();
       emitUpTo(receivedText);
     };
 
-    // Le jeton Cloudflare n'est pas encore la : on prefere le dire plutot que
-    // de laisser partir une requete qui sera rejetee.
+    // Le jeton Cloudflare n'est pas encore la : on attend qu'il arrive au lieu
+    // de refuser le message. Le visiteur garde sa question, et l'envoi part
+    // tout seul des que la verification est passee.
     if (!getTurnstileToken()) {
-      emit(MISSING_TOKEN_MESSAGE);
-      signals.onClose();
-      return;
+      let token = null;
+      try {
+        token = await waitForTurnstileToken({ signal: stopController.signal });
+      } catch {
+        token = null;
+      }
+      if (isStopped) {
+        signals.onClose();
+        return;
+      }
+      if (!token) {
+        emit(VERIFICATION_UNAVAILABLE_MESSAGE);
+        signals.onClose();
+        return;
+      }
     }
 
     try {

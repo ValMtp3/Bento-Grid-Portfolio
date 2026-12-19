@@ -192,16 +192,82 @@ describe('createChatHandler', () => {
     assert.deepEqual(kinds, ['cold_start']);
   });
 
-  it('n\'appelle pas le Space tant que la verification de securite n\'est pas passee', async () => {
+  // Le message ne part qu'avec un jeton. S'il n'est pas encore la, le handler
+  // attend au lieu de refuser : le visiteur garde sa question et n'a rien a
+  // renvoyer une fois la verification passee.
+  it('attend le jeton Turnstile puis envoie le message sans le perdre', async () => {
+    let releaseToken;
+    let spaceCalled = 0;
+    const handler = createHandler(
+      async ({ onUpdate }) => {
+        spaceCalled += 1;
+        onUpdate('Une reponse.');
+        return 'Une reponse.';
+      },
+      {
+        getTurnstileToken: () => null,
+        waitForTurnstileToken: () =>
+          new Promise((resolve) => {
+            releaseToken = resolve;
+          }),
+      },
+    );
+    const { signals, displayed, state } = createSignalsDouble();
+
+    const handling = handler(bodyWith([{ role: 'user', text: 'Salut' }]), signals);
+    await new Promise((resolve) => globalThis.setTimeout(resolve, 0));
+
+    assert.equal(spaceCalled, 0, 'le Space ne doit pas etre appele sans jeton');
+    assert.equal(displayed(), '', 'aucun refus ne doit s\'afficher pendant l\'attente');
+
+    releaseToken('jeton-valide');
+    await handling;
+
+    assert.equal(spaceCalled, 1, 'le message doit partir des que le jeton arrive');
+    assert.equal(displayed(), 'Une reponse.');
+    assert.equal(state.closed, 1);
+  });
+
+  it('explique une verification de securite impossible sans appeler le Space', async () => {
     const handler = createHandler(
       () => assert.fail('le Space ne doit pas etre appele sans jeton'),
-      { getTurnstileToken: () => null },
+      {
+        getTurnstileToken: () => null,
+        waitForTurnstileToken: async () => null,
+      },
     );
     const { signals, displayed, state } = createSignalsDouble();
 
     await handler(bodyWith([{ role: 'user', text: 'Salut' }]), signals);
 
     assert.match(displayed(), /vérification/i);
+    assert.equal(state.closed, 1);
+  });
+
+  it('abandonne l\'attente du jeton si le visiteur arrete la generation', async () => {
+    let spaceCalled = 0;
+    const handler = createHandler(
+      async () => {
+        spaceCalled += 1;
+        return 'ok';
+      },
+      {
+        getTurnstileToken: () => null,
+        waitForTurnstileToken: ({ signal }) =>
+          new Promise((resolve) => {
+            signal.addEventListener('abort', () => resolve(null), { once: true });
+          }),
+      },
+    );
+    const { signals, displayed, state } = createSignalsDouble();
+
+    const handling = handler(bodyWith([{ role: 'user', text: 'Salut' }]), signals);
+    await new Promise((resolve) => globalThis.setTimeout(resolve, 0));
+    signals.stopClicked.listener();
+    await handling;
+
+    assert.equal(spaceCalled, 0);
+    assert.equal(displayed(), '');
     assert.equal(state.closed, 1);
   });
 
