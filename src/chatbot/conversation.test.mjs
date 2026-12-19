@@ -9,6 +9,7 @@ import {
   CONVERSATION_STORAGE_KEY,
   VISITOR_STORAGE_KEY,
   buildSessionHash,
+  createConversationSession,
   createReadableId,
   getSessionHash,
   readOrCreateId,
@@ -38,6 +39,28 @@ const brokenStorage = {
 
 // Hasard previsible : rend toujours le premier element de chaque liste.
 const alwaysFirst = () => 0;
+
+describe('createConversationSession', () => {
+  it('garde le visiteur et change la discussion au clic sur nouvelle conversation', () => {
+    const storage = createStorageDouble({ [VISITOR_STORAGE_KEY]: 'visiteur' });
+    const firstChat = createConversationSession(storage);
+    const otherChat = createConversationSession(storage);
+    const first = firstChat.getSessionHash();
+    assert.equal(firstChat.getSessionHash(), first);
+    assert.notEqual(otherChat.getSessionHash(), first);
+
+    firstChat.reset();
+    const next = firstChat.getSessionHash();
+    assert.notEqual(next, first);
+    assert.equal(next.split('~')[0], 'visiteur');
+    assert.equal(firstChat.getSessionHash(), next);
+  });
+
+  it('conserve la session en mémoire quand le stockage est bloqué', () => {
+    const chat = createConversationSession(brokenStorage);
+    assert.equal(chat.getSessionHash(), chat.getSessionHash());
+  });
+});
 
 describe('createReadableId', () => {
   it('assemble un adjectif, un nom et un suffixe', () => {

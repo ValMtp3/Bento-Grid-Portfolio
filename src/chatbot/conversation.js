@@ -147,3 +147,20 @@ export const getSessionHash = ({
     readOrCreateId(localStorage, VISITOR_STORAGE_KEY),
     readOrCreateId(sessionStorage, CONVERSATION_STORAGE_KEY),
   );
+
+// Le widget et la page ont chacun un fil affiche. L'identifiant suit ce
+// fil, meme lorsque le navigateur refuse l'acces au stockage.
+export const createConversationSession = (storage = readStorage('localStorage')) => {
+  let visitorId;
+  let discussionId = createReadableId();
+
+  return {
+    getSessionHash: () => {
+      visitorId ??= readOrCreateId(storage, VISITOR_STORAGE_KEY);
+      return buildSessionHash(visitorId, discussionId);
+    },
+    reset: () => {
+      discussionId = createReadableId();
+    },
+  };
+};

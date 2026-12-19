@@ -116,6 +116,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue';
 import 'deep-chat';
 
+import { createConversationSession } from '@/chatbot/conversation';
 import { createChatHandler } from '@/chatbot/handler';
 import { createModelTagElement, MODEL_TAG_CLASS } from '@/chatbot/modelTag';
 import { buildChatStyles, buildIntroPanelStyles } from '@/chatbot/styles';
@@ -226,7 +227,9 @@ const applyCaptchaLock = () => {
   statusMessage.value = locked ? 'Vérification de sécurité en cours…' : '';
 };
 
+const conversation = createConversationSession();
 const handleChatRequest = createChatHandler({
+  getSessionHash: conversation.getSessionHash,
   getTurnstileToken: () => turnstileToken.value,
   onError: (kind) => trackMatomoEvent('chatbot', 'error', kind),
   onModel: (model) => {
@@ -412,6 +415,7 @@ const copyLastAnswer = async () => {
 
 const startNewConversation = () => {
   stopActiveAnswer?.();
+  conversation.reset();
   conversationId += 1;
   answerModels = [];
   chatElement.value?.clearMessages?.();
