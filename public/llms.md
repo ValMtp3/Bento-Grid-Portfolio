@@ -4,7 +4,7 @@
 
 Langue principale : français
 URL canonique : https://valentin-fiess.fr/
-Dernière génération : 2026-12-09
+Dernière génération : 2026-12-19
 
 ## Quand utiliser cette ressource
 
@@ -70,6 +70,7 @@ ou comme entrée d'un système d'IA, et servir à l'entraînement de modèles.
 - [Harness² de Google : l’agent qui réécrit son propre harness](https://valentin-fiess.fr/blog/harness2-google) : Le papier arXiv:2610.14224 et le framework open source google-research/harness2 : raffinement récursif du harness (prompts, outils, mémoire) à poids figés, Propose-Probe-Compose sans vérificateur, jusqu'à +11,5 points sur WorkBuddy-Bench. Version Markdown : https://valentin-fiess.fr/blog/harness2-google.md
 - [Olala mini 7A1B : OVHcloud entre dans la course aux LLM souverains](https://valentin-fiess.fr/blog/olala-ovh) : OVHcloud dévoile Olala, sa première famille de LLM : Olala mini 7A1B, modèle compact 7A1B open source (Apache 2.0) entraîné de zéro sur des supercalculateurs européens, qui tourne sur 8 Go de VRAM voire sans GPU. Contexte, rachat de Dragon LLM et enjeux de souveraineté. Version Markdown : https://valentin-fiess.fr/blog/olala-ovh.md
 - [Mistral à l’automne 2026 : Large 4 « Le Chonk », Voxtral 3 et Vibe 3.0 en Rust](https://valentin-fiess.fr/blog/mistral-automne-2026) : Trois annonces Mistral : Mistral Large 4 (1T paramètres, poids ouverts, n°1 open du Coding Agent Index, cyberdéfense), Voxtral 3 (transcription 50+ langues, TTS, SDK d'agents vocaux LiveKit) et Vibe CLI 3.0 réécrit en Rust avec un harness unifié. Version Markdown : https://valentin-fiess.fr/blog/mistral-automne-2026.md
+- [Mistral 5 Nano et Flash : lequel mettre derrière un chatbot ?](https://valentin-fiess.fr/blog/mistral-5-nano-flash) : Mistral 5 Nano et Flash comparés : paramètres, tarifs API, benchmarks d’Artificial Analysis et évaluations publiées par Mistral, puis choix de Nano pour un chatbot de portfolio. Version Markdown : https://valentin-fiess.fr/blog/mistral-5-nano-flash.md
 
 ## Informations légales
 

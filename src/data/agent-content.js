@@ -17,6 +17,7 @@
 // les jumeaux .md et llms.txt servis en clair, et alimente le bundle JS du site.
 
 import { chatbotRagSiteStatique } from './blog/chatbot-rag-site-statique.js';
+import { mistral5NanoFlash } from './blog/mistral-5-nano-flash.js';
 import { chiffrementFichiersGo } from './blog/chiffrement-fichiers-go.js';
 import { chiffrementPostQuantique } from './blog/chiffrement-post-quantique.js';
 import { llmSouverainRgpdFrance } from './blog/llm-souverain-rgpd-france.js';
@@ -500,6 +501,7 @@ détaillées (architecture, arbitrages, points durs).
 - [Harness² de Google : l'agent qui réécrit son propre harness](/blog/harness2-google)
 - [Olala mini 7A1B : le premier LLM souverain d'OVHcloud](/blog/olala-ovh)
 - [Mistral à l'automne 2026 : Large 4, Voxtral 3 et Vibe 3.0 en Rust](/blog/mistral-automne-2026)
+- [Mistral 5 Nano et Flash : lequel mettre derrière un chatbot ?](/blog/mistral-5-nano-flash)
 
 ## Études de cas de projets
 
@@ -514,6 +516,7 @@ De nouveaux articles paraissent au fil des réalisations et de la veille.`,
 
   'blog-site-vue-agents-ia': siteVueAgentsIa,
   'blog-chatbot-rag-site-statique': chatbotRagSiteStatique,
+  'blog-mistral-5-nano-flash': mistral5NanoFlash,
   'blog-rag-multi-tenant-permissions': ragMultiTenantPermissions,
   'blog-chiffrement-fichiers-go': chiffrementFichiersGo,
   'blog-chiffrement-post-quantique': chiffrementPostQuantique,

@@ -309,6 +309,20 @@ export const seoRoutes = [
     },
   },
   {
+    path: '/blog/mistral-5-nano-flash',
+    slug: 'blog-mistral-5-nano-flash',
+    published: '2026-12-19',
+    lastmod: '2026-12-19',
+    title: 'Mistral 5 Nano et Flash : lequel mettre derrière un chatbot ? | Valentin Fiess',
+    description:
+      'Mistral 5 Nano et Flash comparés : paramètres, tarifs API, benchmarks d’Artificial Analysis et évaluations publiées par Mistral, puis choix de Nano pour un chatbot de portfolio.',
+    og: {
+      kicker: 'valentin-fiess.fr/blog/mistral-5-nano-flash',
+      heading: 'Mistral 5 Nano et Flash',
+      sub: 'Benchmarks, poids ouverts et retour sur mon chatbot',
+    },
+  },
+  {
     path: '/ingenieur-ia-montpellier',
     slug: 'ingenieur-ia-montpellier',
     lastmod: '2026-12-09',

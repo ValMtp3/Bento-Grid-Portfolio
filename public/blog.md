@@ -23,6 +23,7 @@ détaillées (architecture, arbitrages, points durs).
 - [Harness² de Google : l'agent qui réécrit son propre harness](/blog/harness2-google)
 - [Olala mini 7A1B : le premier LLM souverain d'OVHcloud](/blog/olala-ovh)
 - [Mistral à l'automne 2026 : Large 4, Voxtral 3 et Vibe 3.0 en Rust](/blog/mistral-automne-2026)
+- [Mistral 5 Nano et Flash : lequel mettre derrière un chatbot ?](/blog/mistral-5-nano-flash)
 
 ## Études de cas de projets
 
