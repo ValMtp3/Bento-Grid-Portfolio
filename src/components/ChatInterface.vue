@@ -288,6 +288,9 @@ const configureChat = (previousMessages = []) => {
 
   element.htmlClassUtilities = hasSuggestions.value ? introPanelStyles(isDark) : {};
   element.errorMessages = { displayServiceErrorMessages: false };
+  // Deep Chat n'envoie que la saisie par defaut : 20 messages de contexte
+  // plus la question courante.
+  element.requestBodyLimits = { maxMessages: 21 };
 
   // Le widget n'a pas la place d'un panneau d'accueil : l'accueil y est un
   // simple message. Sur la page, le panneau porte deja le bonjour.
