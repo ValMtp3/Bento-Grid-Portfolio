@@ -1,12 +1,35 @@
 {
-  "generatedAt": "2026-12-17T21:35:49.424Z",
+  "generatedAt": "2026-12-20T11:20:05.761Z",
   "github": {
-    "lastCommit": null,
+    "lastCommit": {
+      "repo": "ValMtp3/Bento-Grid-Portfolio",
+      "sha": "02e5cdb92b502ac5b4a2d3d4d5cfb5b76b618695",
+      "date": "2026-12-19T18:20:57Z",
+      "message": "fix(chatbot): fiabiliser Turnstile et conserver les messages en attente (#104)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/02e5cdb92b502ac5b4a2d3d4d5cfb5b76b618695"
+    },
     "week": {
       "days": 7,
-      "commits": 0,
-      "repos": 0,
-      "languages": []
+      "commits": 4,
+      "repos": 1,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 64
+        },
+        {
+          "name": "Vue",
+          "share": 22
+        },
+        {
+          "name": "Docs",
+          "share": 12
+        },
+        {
+          "name": "Config",
+          "share": 1
+        }
+      ]
     }
   },
   "om": {
