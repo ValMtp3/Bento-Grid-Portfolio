@@ -34,26 +34,29 @@ ${fence}
 
 ## Un « RAG » sans base vectorielle
 
-Mon corpus est un seul fichier JSON écrit à la main, d'environ 150 lignes, rangé par
-sujet (expériences, projets, formations, compétences, contact). Il fait quelques milliers de
-tokens en entier. Dans ces conditions, une base vectorielle et des embeddings seraient de
-l'outillage pour un problème que je n'ai pas.
+Mon corpus est un Google Sheet publié en CSV, recopié par un petit script dans un
+${t}data.json${t} de secours d'environ 300 lignes, rangé par sujet (expériences, projets,
+formations, compétences, contact). Il fait quelques milliers de tokens en entier. Dans ces
+conditions, une base vectorielle et des embeddings seraient de l'outillage pour un problème que
+je n'ai pas.
 
 Ce que fait mon code à la place :
 
-1. **Un noyau fixe** part à chaque requête : nom, titre, disponibilité, localisation, contact.
+1. **Un noyau fixe** part à chaque requête : nom, titre, disponibilité, localisation, contact,
+   langues, chiffres clés et liens.
 2. **Deux sections maximum** s'y ajoutent, choisies par comptage de mots-clés. Chaque section
-   a une liste de mots (« stage », « alternance », « stack »…), comparée à la question une fois
+   a une liste de mots (« alternance », « stack », « projet »…), comparée à la question une fois
    mise en minuscules et privée de ses accents.
 3. **Sans intention claire**, le CV complet est envoyé : mieux vaut trop de contexte qu'une
    réponse bancale.
 
-Le commentaire de tête de mon code estime environ 2 200 tokens pour le CV entier contre environ
-1 000 pour une question ciblée. C'est une estimation écrite par moi, pas une mesure.
+Le commentaire de tête de mon code estime environ 3 700 tokens pour le CV entier, 1 000 à
+1 700 pour une question ciblée et 900 pour une salutation. C'est une estimation écrite par moi,
+pas une mesure.
 
-Limites assumées : un synonyme absent de la liste (« boulot » pour « emploi ») ne déclenche
-aucune section et renvoie donc le CV complet. C'est un surcoût, pas une erreur. À l'inverse, un
-mot ambigu peut déclencher une section dont la question ne parlait pas.
+Limites assumées : un mot absent de la liste (« boulot » pour parler des expériences) ne
+déclenche aucune section et renvoie donc le CV complet. C'est un surcoût, pas une erreur. À
+l'inverse, un mot ambigu peut déclencher une section dont la question ne parlait pas.
 
 Le jour où le corpus dépasse ce qui tient confortablement dans un prompt, il faudra de vrais
 embeddings. Tant qu'il tient, la solution la plus simple est aussi la plus facile à tester : mes
@@ -61,16 +64,18 @@ tests Python de sélection tournent avec la bibliothèque standard, sans réseau
 
 ## Le prompt : dire « je ne sais pas » plutôt qu'inventer
 
-Le prompt système a cinq blocs : le rôle, la longueur (deux à quatre phrases, « la règle la plus
-importante »), le ton, la mise en forme et la vérité. Celui-ci tient en une consigne :
+Le prompt système est découpé en blocs : rôle, longueur (deux à quatre phrases, « la règle la
+plus importante »), ton, mise en forme, vérité, engagements et limites, confidentialité, puis
+les informations du CV. La règle de vérité tient en une consigne :
 
-« Les infos ci-dessous sont ta seule source. Info absente ? Dis-le franchement et renvoie vers
-l'email ou le formulaire de contact. N'invente rien. »
+« Les informations ci-dessous sont ta seule source. […] Info absente : dis-le et renvoie vers
+le formulaire de contact ou l'email des informations. N'invente rien. »
 
 Pour un chatbot de recrutement, une réponse fausse coûte plus cher qu'une réponse qui renvoie
-vers moi. Le modèle est appelé avec une température de 0,5 et une réponse plafonnée à 600
-tokens. Une chaîne de repli passe à un autre modèle Mistral quand le premier est saturé, et un
-modèle de modération filtre les messages avant la génération.
+vers moi. Mistral 5 Nano est appelé en premier (température 1,0, raisonnement ${t}low${t}) ;
+Mistral 5 Flash (mêmes réglages) puis Mistral Small 4 (température 0,5, sans raisonnement)
+prennent le relais en cas d'erreur HTTP. La réponse est plafonnée à 2 000 tokens. Un modèle de
+modération filtre les messages avant la génération.
 
 ## Le piège n°1 : l'API Gradio en deux temps
 
@@ -162,6 +167,8 @@ devine pas ce qui est dangereux.**
   évaluations de qualité de réponse et un suivi des coûts.
 
 ## Sources
+
+Relues le **20 décembre 2026**.
 
 - [MDN — Content-Security-Policy](https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy)
 - [Cloudflare Turnstile — documentation](https://developers.cloudflare.com/turnstile/)`,

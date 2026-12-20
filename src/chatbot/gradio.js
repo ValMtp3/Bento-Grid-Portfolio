@@ -44,6 +44,10 @@ export const parseGradioEvent = (eventBlock) => {
   return { event, response: typeof response === 'string' ? response : null };
 };
 
+// Le Space ne transmet au modèle que les 8 derniers messages d'historique
+// (4 échanges) : inutile d'envoyer davantage depuis le navigateur.
+const MAX_HISTORY_PAIRS = 4;
+
 /**
  * Convertit la liste de messages affiches en l'historique attendu par le Space :
  * [[question, reponse], ...]. Le message d'accueil, qui n'a pas de question en
@@ -68,7 +72,7 @@ export const buildHistory = (messages) => {
     }
   }
 
-  return history;
+  return history.slice(-MAX_HISTORY_PAIRS);
 };
 
 const httpError = (status) => {

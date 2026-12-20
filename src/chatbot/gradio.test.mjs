@@ -101,6 +101,21 @@ describe('buildHistory', () => {
 
     assert.deepEqual(buildHistory(messages), []);
   });
+
+  it('ne garde que les quatre derniers echanges, comme le Space', () => {
+    const messages = [];
+    for (let index = 1; index <= 5; index += 1) {
+      messages.push({ role: 'user', content: `Question ${index}` });
+      messages.push({ role: 'bot', content: `Reponse ${index}` });
+    }
+
+    assert.deepEqual(buildHistory(messages), [
+      ['Question 2', 'Reponse 2'],
+      ['Question 3', 'Reponse 3'],
+      ['Question 4', 'Reponse 4'],
+      ['Question 5', 'Reponse 5'],
+    ]);
+  });
 });
 
 describe('streamChatbotResponse', () => {
