@@ -129,6 +129,16 @@
 }
 
 @layer base {
+  /* Le papier reste distinct du fond, même en bas d'une longue page. */
+  :root.dark {
+    --color-coffee-bean-950: #171412;
+    --color-coffee-bean-900: #2b2522;
+    --color-coffee-bean-800: #39312b;
+    --color-soft-blush-100: #f3e7dc;
+    --color-soft-blush-200: #e6d9cd;
+    --color-soft-blush-300: #d1c1b4;
+    --color-soft-blush-400: #bcaa9e;
+  }
   html,
   body {
     /* Le fond sombre est porte ici, et pas seulement par le conteneur de
@@ -153,7 +163,7 @@
   }
   h1,
   h2 {
-    @apply font-heading font-bold;
+    @apply font-heading font-bold leading-tight;
   }
   p,
   li,
@@ -187,42 +197,45 @@
 
 @utility bg-custom-gradient {
   background: #fff1ea;
-  background: linear-gradient(135deg, #fff1ea 0%, #f9d8c9 52%, #eef4ff 100%);
-  background: -moz-linear-gradient(135deg, #fff1ea 0%, #f9d8c9 52%, #eef4ff 100%);
-  background: -webkit-linear-gradient(135deg, #fff1ea 0%, #f9d8c9 52%, #eef4ff 100%);
+  /* Un grain fin dans le fond clair ; les fiches opaques gardent leur aplat. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cg opacity='.16'%3E%3Cpath d='M0 0h160v160H0z' filter='url(%23grain)'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #fff1ea 0%, #fae3d7 58%, #eef3fb 100%);
 }
 
 @utility bg-custom-gradient-dark {
-  background: #120602;
-  background: linear-gradient(135deg, #120602 0%, #2a130d 55%, #06142f 100%);
-  background: -moz-linear-gradient(135deg, #120602 0%, #2a130d 55%, #06142f 100%);
-  background: -webkit-linear-gradient(135deg, #120602 0%, #2a130d 55%, #06142f 100%);
+  background: var(--color-coffee-bean-950);
 }
 
 @layer components {
+  /* Surfaces brutes et carrees : bordure franche 1 px et ombre dure decalee
+     facon affiche d'atelier, zero flou SaaS. */
   .bento-cell {
-    @apply rounded-xl bg-soft-blush-50 shadow-sm shadow-coffee-bean-950/10 border border-coffee-bean-100 dark:bg-soft-blush-50/[0.07] dark:border-soft-blush-50/[0.12] dark:shadow-coffee-bean-950/20;
-    /* Proprietes listees une a une : "all" animerait aussi la couleur de fond
-       et les ombres portees a chaque changement d'etat, pour rien. */
+    @apply rounded-none border border-coffee-bean-950/20 bg-soft-blush-50 shadow-[3px_3px_0_0_rgba(42,19,13,0.08)] dark:border-soft-blush-50/25 dark:bg-coffee-bean-900 dark:shadow-[3px_3px_0_0_rgba(0,0,0,0.55)];
     transition-property: transform, border-color, box-shadow;
-    transition-duration: 300ms;
+    transition-duration: 160ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .bento-cell:hover {
-    @apply border-regal-navy-300 shadow-md dark:border-regal-navy-600;
-    /* Un pixel et demi : assez pour que la carte reponde, trop peu pour que le
-       regard saute d'une cellule a l'autre en balayant la grille. */
-    transform: translateY(-1.5px);
+  .bento-cell:not(.bento-static):hover {
+    @apply border-regal-navy-700 shadow-[4px_4px_0_0_rgba(18,59,125,0.22)] dark:border-soft-blush-50/45 dark:shadow-[4px_4px_0_0_rgba(0,0,0,0.55)];
+    transform: translate(-1px, -1px);
   }
-  /* Etiquettes techniques : fond assez contraste pour rester lisible sur une carte soft-blush-50. */
+  /* Boutons francs a angles droits : ombre dure au survol, aucun halo flou. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-none border border-coffee-bean-950/90 bg-spicy-paprika-700 px-5 py-2.5 font-code text-sm font-medium text-soft-blush-50 shadow-[2px_2px_0_0_rgba(42,19,13,0.35)] transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-px hover:-translate-y-px hover:bg-spicy-paprika-800 hover:shadow-[3px_3px_0_0_rgba(42,19,13,0.5)] active:translate-x-0 active:translate-y-0 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-spicy-paprika-300/60 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:shadow-[2px_2px_0_0_rgba(255,241,234,0.18)] dark:hover:bg-spicy-paprika-400;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-none border border-regal-navy-700/60 bg-transparent px-5 py-2.5 font-code text-sm font-medium text-regal-navy-800 transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-px hover:-translate-y-px hover:border-regal-navy-700 hover:bg-regal-navy-50 hover:shadow-[2px_2px_0_0_rgba(18,59,125,0.25)] active:translate-x-0 active:translate-y-0 active:shadow-none dark:border-regal-navy-400/50 dark:text-regal-navy-200 dark:hover:border-regal-navy-300 dark:hover:bg-regal-navy-950/60;
+  }
+  /* Etiquettes techniques rectangulaires avec repere lateral franc. */
   .tag {
-    @apply inline-block border-l-2 px-2 py-1 font-code text-[10px] uppercase tracking-wide;
+    @apply inline-flex items-center rounded-none border-l-2 px-2 py-0.5 font-code text-[11px] uppercase tracking-wide leading-snug;
   }
   .tag-paprika {
-    @apply border-spicy-paprika-400 bg-spicy-paprika-100 text-spicy-paprika-700 dark:border-spicy-paprika-500 dark:bg-spicy-paprika-950/50 dark:text-spicy-paprika-200;
+    @apply border-spicy-paprika-500 bg-spicy-paprika-100/80 text-spicy-paprika-800 dark:border-spicy-paprika-500 dark:bg-spicy-paprika-950/60 dark:text-spicy-paprika-200;
   }
   .tag-navy {
-    @apply border-regal-navy-400 bg-regal-navy-50 text-regal-navy-700 dark:border-regal-navy-500 dark:bg-regal-navy-950/50 dark:text-regal-navy-200;
+    @apply border-regal-navy-600 bg-regal-navy-50 text-regal-navy-800 dark:border-regal-navy-400 dark:bg-regal-navy-950/60 dark:text-regal-navy-200;
   }
 
   /* Revelation au defilement. L'etat masque est pose par la directive v-reveal,
@@ -334,7 +347,7 @@
     @apply mb-2 block text-sm font-semibold text-regal-navy-700 dark:text-regal-navy-300;
   }
   .form-field {
-    @apply w-full rounded-md border border-coffee-bean-200 bg-soft-blush-50 px-4 py-2.5 text-base text-coffee-bean-700 outline-none transition-colors placeholder:text-coffee-bean-400 focus:border-regal-navy-700 dark:border-coffee-bean-700 dark:bg-coffee-bean-900/60 dark:text-soft-blush-200 dark:placeholder:text-soft-blush-400/60 dark:focus:border-regal-navy-400;
+    @apply w-full rounded-none border border-coffee-bean-950/25 bg-soft-blush-50 px-4 py-2.5 text-base text-coffee-bean-800 outline-none transition-colors placeholder:text-coffee-bean-400 focus:border-regal-navy-700 dark:border-soft-blush-50/20 dark:bg-coffee-bean-950/70 dark:text-soft-blush-100 dark:placeholder:text-soft-blush-400/60 dark:focus:border-spicy-paprika-400;
   }
   .form-error {
     @apply mt-1 block font-code text-xs text-spicy-paprika-700 dark:text-spicy-paprika-300;

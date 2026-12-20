@@ -1,20 +1,25 @@
 <template>
-  <div
-    class="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-300 dark:from-blue-900 dark:to-blue-700 transition-colors duration-300"
-  >
-    <h1 class="text-8xl font-extrabold text-blue-600 dark:text-blue-400 mb-4">404</h1>
-    <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Page non trouvée</h2>
-    <p class="text-gray-600 dark:text-gray-300 mb-8 text-center px-4">
-      Oups ! La page que vous cherchez n'existe pas ou a été déplacée.<br />
-      Retournez à l'accueil ou explorez le site.
-    </p>
-    <router-link
-      to="/"
-      class="px-6 py-3 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-none font-semibold shadow transition-colors"
-    >
-      Retour à l'accueil
-    </router-link>
-  </div>
+  <main class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-4 py-16 text-center">
+    <div class="bento-cell w-full p-8 sm:p-12">
+      <p class="mb-3 font-code text-xs font-semibold uppercase tracking-[0.18em] text-spicy-paprika-700 dark:text-spicy-paprika-400">
+        $ erreur 404
+      </p>
+      <h1 class="mb-3 font-heading text-5xl font-bold text-coffee-bean-950 dark:text-soft-blush-50 sm:text-7xl">
+        404
+      </h1>
+      <p class="mx-auto mb-8 max-w-md text-base leading-relaxed text-coffee-bean-700 dark:text-soft-blush-300">
+        Cette adresse n'existe pas ou a été déplacée. Retournez à l'accueil ou explorez les projets.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <router-link to="/" class="btn-primary px-6">
+          Retour à l'accueil
+        </router-link>
+        <router-link to="/projets" class="btn-secondary px-6">
+          Voir les projets
+        </router-link>
+      </div>
+    </div>
+  </main>
 </template>
 
 <script setup>

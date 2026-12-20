@@ -76,10 +76,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
   <!-- Hors de la grille bento du haut : cette cellule ferme la page sans
        concurrencer le profil, les competences et les projets. -->
   <div class="bento-cell px-5 py-4 sm:px-6 sm:py-5">
-    <p
-      class="mb-3 font-code text-[10px] font-semibold uppercase tracking-[0.18em] text-spicy-paprika-600 dark:text-spicy-paprika-400"
-    >
-      $ mes préférés — séries &amp; films
+    <p class="mb-3 font-code text-xs font-semibold uppercase tracking-[0.16em] text-spicy-paprika-700 dark:text-spicy-paprika-400">
+      $ favoris — séries &amp; films
     </p>
 
     <div
@@ -90,13 +88,13 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
     >
       <p
         :style="seriesLabelColumn"
-        class="row-start-1 font-code text-[10px] uppercase tracking-[0.14em] text-regal-navy-600 dark:text-regal-navy-400"
+        class="row-start-1 font-code text-[11px] uppercase tracking-[0.12em] text-regal-navy-700 dark:text-regal-navy-300"
       >
         ~ séries
       </p>
       <p
         :style="filmsLabelColumn"
-        class="row-start-1 font-code text-[10px] uppercase tracking-[0.14em] text-regal-navy-600 dark:text-regal-navy-400"
+        class="row-start-1 font-code text-[11px] uppercase tracking-[0.12em] text-regal-navy-700 dark:text-regal-navy-300"
       >
         ~ films
       </p>
@@ -117,7 +115,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
       <template v-if="!loaded">
         <div v-for="slot in SERIES_COUNT + FILMS_COUNT" :key="`skeleton-${slot}`" class="row-start-2">
           <span
-            class="block aspect-[2/3] w-full rounded-md bg-coffee-bean-100 dark:bg-soft-blush-50/[0.06]"
+            class="block aspect-[2/3] w-full rounded-none bg-coffee-bean-100 dark:bg-soft-blush-50/[0.06]"
             aria-hidden="true"
           />
           <span class="mt-1.5 block h-[15px]" aria-hidden="true" />
@@ -140,12 +138,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
             height="278"
             loading="lazy"
             decoding="async"
-            class="poster-art aspect-[2/3] w-full rounded-md object-cover shadow-sm ring-1 ring-coffee-bean-950/10 group-hover:-translate-y-0.5 dark:ring-soft-blush-50/15"
+            class="poster-art aspect-[2/3] w-full rounded-none object-cover ring-1 ring-coffee-bean-950/20 group-hover:-translate-y-0.5 dark:ring-soft-blush-50/20"
           />
           <!-- Le rang est pose dans l'angle et non en debord : la bande
                defilante rognerait tout ce qui sort du cadre. -->
           <span
-            class="absolute left-0 top-0 flex h-4 w-4 items-center justify-center rounded-br rounded-tl-md bg-spicy-paprika-500 font-code text-[9px] font-bold text-soft-blush-50"
+            class="absolute left-0 top-0 flex h-5 w-5 items-center justify-center rounded-none bg-spicy-paprika-600 font-code text-[10px] font-bold text-soft-blush-50"
             aria-hidden="true"
           >
             {{ entry.rank }}
@@ -153,7 +151,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
         </span>
         <span
           :title="entry.title"
-          class="mt-1.5 block truncate font-code text-[10px] text-coffee-bean-700 group-hover:text-spicy-paprika-700 dark:text-soft-blush-300 dark:group-hover:text-spicy-paprika-300"
+          class="mt-1.5 block truncate font-code text-[11px] text-coffee-bean-700 group-hover:text-spicy-paprika-700 dark:text-soft-blush-300 dark:group-hover:text-spicy-paprika-300"
         >
           {{ entry.title }}
         </span>

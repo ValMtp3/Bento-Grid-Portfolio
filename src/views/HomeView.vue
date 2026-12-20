@@ -64,11 +64,11 @@ onBeforeUnmount(() => sectionObserver?.disconnect());
 </script>
 
 <template>
-  <div ref="homeContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <div ref="homeContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10 sm:space-y-12">
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <PresentationComponent class="bento-enter" />
-      <StatusComponent class="bento-enter" style="--cell-delay: 70ms" />
-      <StatsComponent class="bento-enter" style="--cell-delay: 140ms" />
+      <PresentationComponent class="bento-static" />
+      <StatusComponent class="bento-static" />
+      <StatsComponent class="bento-static" />
       <FinanceComponent class="bento-enter" style="--cell-delay: 210ms" />
       <PulseComponent class="bento-enter" style="--cell-delay: 280ms" />
       <FootballComponent class="bento-enter" style="--cell-delay: 350ms" />

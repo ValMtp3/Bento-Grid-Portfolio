@@ -24,7 +24,7 @@
       <!-- Meme cadre que les cellules du bento, sans leur reaction au survol :
            une carte de cette taille n'a pas a bouger quand la souris la traverse. -->
       <div
-        class="h-[72dvh] overflow-hidden rounded-xl border border-coffee-bean-100 shadow-sm shadow-coffee-bean-950/10 md:h-200 dark:border-soft-blush-50/[0.12] dark:shadow-coffee-bean-950/20"
+        class="h-[72dvh] overflow-hidden rounded-none border border-coffee-bean-950/25 shadow-[4px_4px_0_0_rgba(42,19,13,0.12)] md:h-200 dark:border-soft-blush-50/20 dark:shadow-[4px_4px_0_0_rgba(0,0,0,0.45)]"
       >
         <ChatInterface />
       </div>

@@ -126,7 +126,7 @@ const stack = ['Go', 'AES-256-GCM', 'ChaCha20-Poly1305', 'Argon2id', 'zstd', 'Go
       target="_blank"
       rel="noopener noreferrer"
       @click="trackMatomoEvent('portfolio_project', 'open_repository', 'Chiffremento CLI — case study')"
-      class="mt-10 inline-flex bg-spicy-paprika-700 px-5 py-2.5 font-code text-sm font-medium text-soft-blush-50 shadow-md shadow-spicy-paprika-500/30 transition-all duration-300 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 hover:shadow-lg"
+      class="btn-primary mt-10"
     >
       Voir le dépôt sur GitHub
     </a>

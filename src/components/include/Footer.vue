@@ -44,7 +44,7 @@ const scrollToTop = () => {
         <!-- Identite -->
         <div class="lg:col-span-2">
           <p
-            class="mb-2 font-code text-[10px] font-semibold uppercase tracking-[0.2em] text-spicy-paprika-600 dark:text-spicy-paprika-400"
+            class="mb-2 font-code text-xs uppercase tracking-[0.16em] text-spicy-paprika-700 dark:text-spicy-paprika-400"
           >
             $ valentin fiess
           </p>
@@ -52,24 +52,23 @@ const scrollToTop = () => {
             class="font-heading text-2xl font-bold text-coffee-bean-950 dark:text-soft-blush-50"
           >
             Ingénieur IA &amp; Data
-            <span class="select-none" aria-hidden="true">🦞</span>
           </p>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-coffee-bean-700 dark:text-soft-blush-300">
             Des solutions d'intelligence artificielle, de RAG et de Data qui transforment des
             besoins métier en outils concrets.
           </p>
           <router-link
-            class="mt-5 inline-flex items-center bg-spicy-paprika-700 px-5 py-2.5 font-code text-sm text-soft-blush-50 transition-colors hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400"
+            class="btn-primary mt-5"
             to="/#contact"
           >
-            Me contacter →
+            Me contacter
           </router-link>
         </div>
 
         <!-- Navigation -->
         <nav aria-label="Navigation du pied de page">
           <p
-            class="mb-4 font-code text-[10px] font-semibold uppercase tracking-[0.2em] text-regal-navy-600 dark:text-regal-navy-400"
+            class="mb-4 font-code text-xs font-semibold uppercase tracking-[0.16em] text-regal-navy-700 dark:text-regal-navy-300"
           >
             Navigation
           </p>
@@ -89,7 +88,7 @@ const scrollToTop = () => {
         <!-- Ailleurs / legal -->
         <div>
           <p
-            class="mb-4 font-code text-[10px] font-semibold uppercase tracking-[0.2em] text-regal-navy-600 dark:text-regal-navy-400"
+            class="mb-4 font-code text-xs font-semibold uppercase tracking-[0.16em] text-regal-navy-700 dark:text-regal-navy-300"
           >
             Ailleurs
           </p>
@@ -108,7 +107,7 @@ const scrollToTop = () => {
           </ul>
 
           <p
-            class="mb-4 mt-7 font-code text-[10px] font-semibold uppercase tracking-[0.2em] text-regal-navy-600 dark:text-regal-navy-400"
+            class="mb-4 mt-7 font-code text-xs font-semibold uppercase tracking-[0.16em] text-regal-navy-700 dark:text-regal-navy-300"
           >
             Légal
           </p>
@@ -131,9 +130,7 @@ const scrollToTop = () => {
         class="mt-10 flex flex-col gap-2 border-t border-coffee-bean-200/60 pt-6 font-code text-xs text-coffee-bean-600 dark:border-soft-blush-50/10 dark:text-soft-blush-400 sm:flex-row sm:items-center sm:justify-between"
       >
         <p>© {{ currentYear }} Valentin Fiess</p>
-        <p>
-          Développé en VueJS <span class="select-none" aria-hidden="true">❤️</span>
-        </p>
+        <p>Construit avec Vue 3 et Vite</p>
       </div>
     </div>
   </footer>

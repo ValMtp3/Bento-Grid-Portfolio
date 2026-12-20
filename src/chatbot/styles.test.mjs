@@ -24,6 +24,14 @@ describe('buildChatStyles', () => {
     assert.notEqual(light.style.backgroundColor, dark.style.backgroundColor);
   });
 
+  it('reprend le fond et le papier sombre du site dans la page et la fenêtre de chat', () => {
+    for (const variant of ['page', 'widget']) {
+      const { style, messageStyles } = buildChatStyles({ isDark: true, variant });
+      assert.equal(style.backgroundColor, 'var(--color-coffee-bean-950)');
+      assert.equal(messageStyles.default.ai.bubble.background, 'var(--color-coffee-bean-900)');
+    }
+  });
+
   it('n\'utilise que des couleurs de la charte du site', () => {
     // Garde-fou contre une couleur ecrite au juge dans un objet de style : la
     // charte est dans tailwind.css, pas dans ce module.

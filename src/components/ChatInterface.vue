@@ -18,7 +18,7 @@
           Valentin Chatbot
         </p>
         <p
-          class="truncate font-code text-[10px] uppercase tracking-[0.18em] text-coffee-bean-600 dark:text-soft-blush-300"
+          class="truncate font-code text-[11px] uppercase tracking-[0.16em] text-coffee-bean-600 dark:text-soft-blush-300"
         >
           $ assistant du portfolio
         </p>
@@ -175,7 +175,7 @@ import { DARK, resolvedTheme } from '@/theme';
 import { removeTurnstile, renderTurnstile, resetTurnstile } from '@/turnstile';
 
 const DEFAULT_INITIAL_MESSAGE =
-  "Bonjour ! Je suis Valentin Chatbot 🦞, l'assistant virtuel de Valentin. Je peux répondre à vos questions sur son parcours, ses projets et ses compétences. Que souhaitez-vous savoir ?";
+  "Bonjour, je suis l'assistant virtuel de Valentin. Je peux répondre à vos questions sur son parcours, ses projets et ses compétences. Que souhaitez-vous savoir ?";
 
 const SUGGESTED_QUESTIONS = [
   'Quel est ton parcours ?',

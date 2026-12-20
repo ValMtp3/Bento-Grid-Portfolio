@@ -4,11 +4,11 @@
       v-if="!isOpen"
       ref="triggerButton"
       @click="openChatbot"
-      class="chatbot-trigger group flex h-14 items-center gap-3 border border-coffee-bean-100 bg-soft-blush-50/95 px-3 shadow-sm shadow-coffee-bean-950/10 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-spicy-paprika-300 hover:shadow-md active:translate-y-0 dark:border-soft-blush-50/15 dark:bg-coffee-bean-900/95 dark:shadow-coffee-bean-950/30"
+      class="chatbot-trigger group flex h-14 items-center gap-3 rounded-none border border-coffee-bean-950/25 bg-soft-blush-50 px-3 shadow-[3px_3px_0_0_rgba(42,19,13,0.18)] transition-[transform,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-px hover:-translate-y-px hover:border-spicy-paprika-600 hover:shadow-[4px_4px_0_0_rgba(230,90,40,0.28)] active:translate-x-0 active:translate-y-0 active:shadow-none dark:border-soft-blush-50/20 dark:bg-coffee-bean-950 dark:shadow-[3px_3px_0_0_rgba(0,0,0,0.5)]"
       aria-label="Ouvrir le chatbot"
     >
       <span
-        class="lobster-icon flex h-9 w-9 shrink-0 items-center justify-center border border-spicy-paprika-200 bg-spicy-paprika-50 text-xl transition-transform duration-300 dark:border-spicy-paprika-700 dark:bg-spicy-paprika-950"
+        class="lobster-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-spicy-paprika-500/70 bg-spicy-paprika-100/70 text-xl transition-transform duration-150 dark:border-spicy-paprika-500 dark:bg-spicy-paprika-950"
         aria-hidden="true"
       >
         🦞
@@ -17,14 +17,11 @@
         <span class="block font-heading text-sm font-bold text-coffee-bean-950 dark:text-soft-blush-50">
           Valentin Chatbot
         </span>
-        <span class="block font-code text-[10px] text-coffee-bean-600 dark:text-soft-blush-300">
+        <span class="block font-code text-[11px] text-coffee-bean-600 dark:text-soft-blush-300">
           Posez-moi une question
         </span>
       </span>
-      <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-        <span class="absolute inline-flex h-full w-full animate-ping bg-green-400 opacity-60"></span>
-        <span class="relative inline-flex h-2.5 w-2.5 bg-green-500"></span>
-      </span>
+      <span class="h-2 w-2 shrink-0 rounded-none bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
     </button>
 
     <div
@@ -32,13 +29,13 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="chatbot-title"
-      class="flex h-[70vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-coffee-bean-100 bg-soft-blush-50 shadow-2xl shadow-coffee-bean-950/25 md:h-150 md:w-96 dark:border-soft-blush-50/[0.12] dark:bg-coffee-bean-950"
+      class="flex h-[70vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-none border border-coffee-bean-950/25 bg-soft-blush-50 shadow-[5px_5px_0_0_rgba(42,19,13,0.22)] md:h-150 md:w-96 dark:border-soft-blush-50/20 dark:bg-coffee-bean-950 dark:shadow-[5px_5px_0_0_rgba(0,0,0,0.55)]"
     >
       <div
         class="flex items-center gap-3 border-b border-coffee-bean-100 px-4 py-3 dark:border-soft-blush-50/10"
       >
         <span
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-spicy-paprika-200 bg-spicy-paprika-50 text-lg dark:border-spicy-paprika-700/60 dark:bg-spicy-paprika-950/40"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-spicy-paprika-500/70 bg-spicy-paprika-100/70 text-lg dark:border-spicy-paprika-500 dark:bg-spicy-paprika-950/60"
           aria-hidden="true"
         >
           🦞
@@ -52,7 +49,7 @@
             Valentin Chatbot
           </h3>
           <p
-            class="truncate font-code text-[10px] uppercase tracking-[0.18em] text-coffee-bean-600 dark:text-soft-blush-300"
+            class="truncate font-code text-[11px] uppercase tracking-[0.16em] text-coffee-bean-600 dark:text-soft-blush-300"
           >
             $ assistant du portfolio
           </p>
@@ -61,7 +58,7 @@
         <button
           ref="closeButton"
           @click="closeChatbot"
-          class="chatbot-close flex min-h-11 min-w-11 items-center justify-center rounded-lg text-coffee-bean-500 hover:text-spicy-paprika-600 dark:text-soft-blush-400 dark:hover:text-spicy-paprika-300"
+          class="chatbot-close flex min-h-11 min-w-11 items-center justify-center rounded-none text-coffee-bean-600 hover:text-spicy-paprika-700 dark:text-soft-blush-400 dark:hover:text-spicy-paprika-300"
           aria-label="Fermer le chatbot"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

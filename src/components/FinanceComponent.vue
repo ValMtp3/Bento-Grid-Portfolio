@@ -183,7 +183,7 @@ onMounted(async () => {
         <div
           v-for="(tile, index) in tiles"
           :key="tile.key"
-          class="stat-reveal rounded-lg border border-coffee-bean-100 bg-soft-blush-50/60 px-3 py-2.5 transition-colors duration-200 hover:border-regal-navy-300 dark:border-soft-blush-50/10 dark:bg-soft-blush-50/[0.04] dark:hover:border-regal-navy-600"
+          class="stat-reveal rounded-none border border-coffee-bean-950/15 bg-soft-blush-100/50 px-3 py-2.5 transition-colors duration-150 hover:border-regal-navy-600 dark:border-soft-blush-50/15 dark:bg-coffee-bean-950/50 dark:hover:border-spicy-paprika-500"
           :style="{ '--stat-delay': `${360 + index * 50}ms` }"
         >
           <!-- Le chiffre d'abord, gros : c'est ce qu'on vient lire. Puis ce

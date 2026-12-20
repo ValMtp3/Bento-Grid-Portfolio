@@ -32,9 +32,9 @@ const nextDate = computed(() => formatMatchDate(next.value?.date));
 // n'est pas dramatisee en rouge mais simplement neutre.
 const OUTCOMES = {
   win: {
-    label: 'Victoire 🎉',
+    label: 'Victoire',
     classes:
-      'border-emerald-400 bg-emerald-50 text-emerald-700 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300',
+      'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300',
   },
   draw: {
     label: 'Match nul',
@@ -72,13 +72,11 @@ onMounted(() => {
          ecrase dans une colonne etroite et se coupe sur trois lignes. -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
       <div>
-        <p
-          class="mb-1 font-code text-[10px] font-semibold uppercase tracking-[0.18em] text-spicy-paprika-600 dark:text-spicy-paprika-400"
-        >
+        <p class="mb-1 font-code text-xs font-semibold uppercase tracking-[0.16em] text-spicy-paprika-700 dark:text-spicy-paprika-400">
           $ hors du code
         </p>
         <h3
-          class="font-heading font-bold text-base sm:text-lg text-coffee-bean-950 dark:text-soft-blush-50"
+          class="font-heading text-base font-bold text-coffee-bean-950 dark:text-soft-blush-50 sm:text-lg"
         >
           Olympique de Marseille
         </h3>
@@ -124,7 +122,7 @@ onMounted(() => {
         />
         <span class="font-semibold">{{ last.home.tla }}</span>
         <span
-          class="font-heading text-3xl font-bold leading-none sm:text-5xl text-coffee-bean-950 dark:text-soft-blush-50"
+          class="font-heading text-3xl font-bold leading-none tabular-nums text-coffee-bean-950 dark:text-soft-blush-50 sm:text-5xl"
         >
           {{ last.score.home }} – {{ last.score.away }}
         </span>
@@ -146,9 +144,7 @@ onMounted(() => {
       v-if="next"
       class="mt-auto border-t border-coffee-bean-200/60 pt-4 dark:border-soft-blush-50/10"
     >
-      <p
-        class="mb-1 font-code text-[10px] uppercase tracking-[0.14em] text-regal-navy-600 dark:text-regal-navy-400"
-      >
+      <p class="mb-1 font-code text-[11px] uppercase tracking-[0.14em] text-regal-navy-700 dark:text-regal-navy-300">
         ~ prochain match
       </p>
       <p

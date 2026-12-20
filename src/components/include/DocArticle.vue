@@ -31,7 +31,7 @@ const body = computed(() => renderMarkdown(entry.value?.body ?? ''));
       </h1>
 
       <article
-        class="doc-article dark:bg-coffee-bean-900/60 dark:border dark:border-coffee-bean-800/40 bg-soft-blush-50 p-6 shadow rounded-xl"
+        class="doc-article bento-cell bento-static p-6"
         v-html="body"
       />
     </div>
@@ -152,25 +152,21 @@ const body = computed(() => renderMarkdown(entry.value?.body ?? ''));
   outline-offset: 2px;
 }
 
-/* Le projet n'active pas la variante `dark` par une classe : Tailwind v4 la
-   derive de prefers-color-scheme. Ce bloc doit suivre la meme regle, sinon le
-   fond du code reste sombre sur sombre. */
-@media (prefers-color-scheme: dark) {
-  .doc-article :deep(code) {
-    background: rgb(255 255 255 / 10%);
-  }
+/* Le choix du visiteur peut différer du thème de son appareil. */
+.dark .doc-article :deep(:not(pre) > code) {
+  background: rgb(255 241 234 / 10%);
+}
 
-  .doc-article :deep(a) {
-    color: var(--color-regal-navy-300, #7aa7ef);
-  }
+.dark .doc-article :deep(a) {
+  color: var(--color-regal-navy-300);
+}
 
-  .doc-article :deep(pre) {
-    background: rgb(255 255 255 / 8%);
-  }
+.dark .doc-article :deep(pre) {
+  background: var(--color-coffee-bean-950);
+}
 
-  .doc-article :deep(th),
-  .doc-article :deep(td) {
-    border-bottom-color: rgb(255 255 255 / 18%);
-  }
+.dark .doc-article :deep(th),
+.dark .doc-article :deep(td) {
+  border-bottom-color: rgb(255 241 234 / 22%);
 }
 </style>

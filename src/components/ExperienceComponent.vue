@@ -50,9 +50,9 @@ const experiences = [
       >
         <span
           v-if="exp.featured"
-          class="mb-3 font-code text-[10px] uppercase tracking-[0.16em] text-spicy-paprika-600 dark:text-spicy-paprika-400"
+          class="mb-2 w-fit border-l-2 border-spicy-paprika-500 bg-spicy-paprika-100/70 px-2 py-0.5 font-code text-[11px] uppercase tracking-[0.1em] text-spicy-paprika-800 dark:bg-spicy-paprika-950/60 dark:text-spicy-paprika-300"
         >
-          ~ latest role
+          ~ dernier poste
         </span>
         <span class="font-code text-sm text-regal-navy-600 dark:text-regal-navy-400 mb-1 font-semibold">{{ exp.year }}</span>
         <h3 class="font-heading font-bold text-coffee-bean-950 dark:text-soft-blush-50 mb-1">

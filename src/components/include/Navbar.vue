@@ -47,10 +47,10 @@ const isActive = (link) => {
         <!-- Logo -->
         <router-link
           to="/"
-          class="shrink-0 whitespace-nowrap font-heading font-bold text-lg sm:text-xl text-coffee-bean-950 dark:text-soft-blush-50 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors"
+          class="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-heading text-base font-bold text-coffee-bean-950 transition-colors hover:text-spicy-paprika-700 dark:text-soft-blush-50 dark:hover:text-spicy-paprika-400 sm:text-lg"
           @click="closeMenu"
         >
-          VALENTIN FIESS 🦞
+          Valentin Fiess
         </router-link>
 
         <!-- Desktop Navigation -->
@@ -59,8 +59,10 @@ const isActive = (link) => {
             v-for="link in navLinks"
             :key="link.name"
             :to="link.to"
-            class="whitespace-nowrap text-xs font-heading font-medium text-coffee-bean-700 dark:text-soft-blush-200 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-colors relative py-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-spicy-paprika-500 dark:after:bg-spicy-paprika-400 after:transition-all after:duration-300 hover:after:w-full"
-            :class="{ 'text-spicy-paprika-500 dark:text-spicy-paprika-400': isActive(link) }"
+            class="relative whitespace-nowrap py-1.5 font-code text-xs uppercase tracking-wider text-coffee-bean-800 transition-colors hover:text-spicy-paprika-700 dark:text-soft-blush-200 dark:hover:text-spicy-paprika-400 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-spicy-paprika-600 after:transition-[width] after:duration-200 after:content-[''] hover:after:w-full dark:after:bg-spicy-paprika-400"
+            :class="{
+              'font-semibold text-spicy-paprika-700 after:w-full dark:text-spicy-paprika-400': isActive(link),
+            }"
           >
             {{ link.name }}
           </router-link>
@@ -71,9 +73,9 @@ const isActive = (link) => {
           <ThemeToggle />
           <router-link
             to="/#contact"
-            class="font-code bg-spicy-paprika-700 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 text-soft-blush-50 px-4 py-2 sm:px-5 sm:py-2 shadow-md shadow-spicy-paprika-500/20 hover:shadow-spicy-paprika-500/30 transition-all duration-300 rounded-none text-xs"
+            class="btn-primary px-4 py-2 text-xs uppercase tracking-wider"
           >
-            CONTACT
+            Contact
           </router-link>
         </div>
 
@@ -126,12 +128,12 @@ const isActive = (link) => {
           :key="link.name"
           :to="link.to"
           @click="closeMenu"
-          class="block px-3 py-2.5 rounded-md text-base font-heading font-medium text-coffee-bean-800 dark:text-soft-blush-200 hover:bg-soft-blush-100 dark:hover:bg-coffee-bean-900 hover:text-spicy-paprika-500 dark:hover:text-spicy-paprika-400 transition-all"
+          class="block rounded-none px-3 py-2.5 font-code text-sm uppercase tracking-wider text-coffee-bean-800 transition-colors hover:bg-soft-blush-100 hover:text-spicy-paprika-700 dark:text-soft-blush-200 dark:hover:bg-coffee-bean-900 dark:hover:text-spicy-paprika-400"
         >
           {{ link.name }}
         </router-link>
         <div class="flex items-center justify-between px-3 pt-1">
-          <span class="text-base font-heading font-medium text-coffee-bean-800 dark:text-soft-blush-200">
+          <span class="font-code text-sm uppercase tracking-wider text-coffee-bean-800 dark:text-soft-blush-200">
             Thème
           </span>
           <ThemeToggle />
@@ -139,9 +141,9 @@ const isActive = (link) => {
         <router-link
           to="/#contact"
           @click="closeMenu"
-          class="block text-center font-code bg-spicy-paprika-700 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 text-soft-blush-50 px-4 py-3 shadow-md shadow-spicy-paprika-500/20 transition-all rounded-none text-base mx-3"
+          class="btn-primary mx-3 flex py-3 text-sm uppercase tracking-wider"
         >
-          CONTACT
+          Contact
         </router-link>
       </div>
     </transition>

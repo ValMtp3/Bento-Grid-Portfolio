@@ -19,24 +19,16 @@ const scrollGithubChartToRecent = () => {
 </script>
 
 <template>
-  <!-- GitHub activity cell -->
-  <div class="md:col-span-2 bento-cell p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
-    <div class="flex items-start justify-between gap-3 mb-4">
-      <div>
-        <p class="font-code text-xs text-regal-navy-700 dark:text-regal-navy-300 mb-1">
-          ~ dev activity
-        </p>
-        <h3
-          class="font-heading font-bold text-base sm:text-lg text-coffee-bean-950 dark:text-soft-blush-50"
-        >
-          Historique GitHub
-        </h3>
-      </div>
+  <div class="md:col-span-2 bento-cell p-4 sm:p-6 flex flex-col justify-center overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <h2 class="font-heading text-base font-bold text-coffee-bean-950 dark:text-soft-blush-50 sm:text-lg">
+        Contributions GitHub
+      </h2>
       <a
         href="https://github.com/ValMtp3"
         target="_blank"
         rel="noopener noreferrer"
-        class="font-code text-xs text-spicy-paprika-600 dark:text-spicy-paprika-400 hover:text-spicy-paprika-700 dark:hover:text-spicy-paprika-300 transition-colors"
+        class="font-code text-sm text-regal-navy-700 dark:text-regal-navy-300 hover:underline underline-offset-4"
       >
         @ValMtp3
       </a>
@@ -47,7 +39,7 @@ const scrollGithubChartToRecent = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Voir l'historique de contributions GitHub de Valentin Fiess"
-      class="block overflow-x-auto rounded-md border border-coffee-bean-100 dark:border-soft-blush-50/10 bg-soft-blush-100/60 dark:bg-coffee-bean-950/40 p-2.5 hover:border-spicy-paprika-300 dark:hover:border-spicy-paprika-500 transition-colors"
+      class="block overflow-x-auto hover:outline hover:outline-spicy-paprika-500"
     >
       <img
         src="https://raw.githubusercontent.com/ValMtp3/Bento-Grid-Portfolio/main/public/assets/assets_index/github-contributions.svg"
@@ -61,9 +53,5 @@ const scrollGithubChartToRecent = () => {
         class="h-auto w-[720px] max-w-none opacity-90 sm:w-full"
       />
     </a>
-    <div class="mt-3 flex flex-wrap gap-2">
-      <span class="tag tag-navy">commits publics</span>
-      <span class="tag tag-paprika">projets data / IA / web</span>
-    </div>
   </div>
 </template>
