@@ -1,15 +1,23 @@
 # Direction artistique du portfolio
 
-Ce document est la source de verite visuelle et UX du portfolio de Valentin Fiess. Toute evolution, humaine ou realisee par un agent IA, doit conserver cette identite et privilegier la coherence plutot que l'ajout d'effets isoles.
+Ce document guide les choix visuels et éditoriaux du portfolio de Valentin Fiess. Avant d’ajouter un élément, préciser ce qu’il aide à comprendre sur Valentin ou à faire sur le site.
 
 ## Intention
 
-Le portfolio doit transmettre quatre qualites :
+**Ce qu’on veut retenir : « Il expérimente. »** On doit pouvoir raconter un choix de Valentin après avoir fermé l’onglet. Par exemple : pour répondre à des questions sur son CV, il a commencé par le plus petit des deux modèles qu’il comparait. Son article explique pourquoi et ce qu’il lui reste à mesurer.
 
-- chaleureux : une interface accueillante, humaine et accessible ;
-- lisible : une information hierarchisee et rapidement comprehensible ;
-- technique : une image credible liee au web, a la Data et a l'intelligence artificielle ;
-- personnel : une identite reconnaissable, notamment grace au homard utilise comme mascotte.
+### Écrire comme dans le carnet de travail de Valentin
+
+- Écrire à la première personne. Partir d’une question qu’on s’est vraiment posée, d’un essai ou d’un détail observé. Une décision suffit pour l’accueil ; le projet ou l’article accueille les nuances.
+- Distinguer ce que j’ai essayé, ce que j’ai mesuré et ce que je suppose. Indiquer la source d’un chiffre et le contexte d’une comparaison. Éviter les promesses générales (« des outils concrets, fiables et faciles à utiliser »).
+- Laisser l’humour venir des faits. « Que des achats ce mois-ci, plutôt le jeudi » fonctionne parce que la phrase dépend des données. Ne jamais figer cette observation dans l’interface.
+- Garder les goûts personnels à leur place : l’OM, les films, Montpellier et le homard racontent le quotidien. Inutile de les transformer en métaphores sur l’IA.
+
+**Test de relecture :** masquer le nom et le portrait. Quel détail permet encore de reconnaître Valentin ? Si la réponse tient à un effet graphique, chercher un exemple dans ses projets ou son blog.
+
+### Pistes envisagées
+
+Le carnet de travail est le fil conducteur choisi. Il donne plus de place au raisonnement et moins aux listes de technologies. Une entrée par les passions aurait rendu le site plus intime, au risque de retarder la découverte du métier. Une entrée pédagogique aurait facilité la compréhension de l’IA, mais laissé moins de place aux choix personnels. On garde le langage courant de cette dernière piste et les modules personnels de la première.
 
 Le contenu doit rester comprehensible par trois publics :
 
@@ -36,7 +44,7 @@ Les cinq couleurs suivantes proviennent de la palette de reference fournie. Elle
 - Spicy Paprika est reserve aux actions et points d'attention ; il ne doit pas devenir une couleur de fond omnipresente.
 - Regal Navy exprime la dimension tech, Data et IA sans concurrencer l'action principale paprika.
 - Le vert est tolere uniquement pour un statut positif ou de disponibilite.
-- Dans la section Competences, le vert identifie aussi le domaine Data & IA, aux cotes du paprika pour Web & Automation et du Regal Navy pour MLOps & DevOps.
+- Dans les compétences, le vert identifie les agents IA, le paprika les données et l’apprentissage, le bleu les outils de développement et de déploiement.
 - Les gris neutres et couleurs exterieures a la palette doivent rester exceptionnels et justifies par la semantique ou l'accessibilite.
 
 Dans l'interface, les roles sont stabilises ainsi :
@@ -85,14 +93,16 @@ Intel One Mono doit apporter une touche geek et Data, sans etre utilisee pour de
 
 ## Style actuel a preserver
 
+- Angles droits, filets de `1px` et ombres décalées discrètes. Le relief distingue les grandes surfaces. À l’intérieur, une marge ou un alignement suffit souvent.
 - Composition modulaire fondee sur une grille Bento rectiligne et structuree.
-- Fonds en degrade chaud, avec une presence discrete du bleu technique.
-- Cartes claires ou translucides avec bordures fines et ombres mesurees.
-- Alternance clair/sombre basee sur Seashell et Coffee Bean.
+- En clair, garder le papier Seashell et le dégradé chaud existant, avec une présence discrète du bleu technique.
+- En sombre, décliner Coffee Bean en deux surfaces opaques : fond café désaturé `#171412` et cartes `#2B2522`. Un filet Seashell à 25 % et une ombre noire décalée de `3px` donnent l’épaisseur du papier. La carte reste lisible sur toute la hauteur de la page.
+- Utiliser l’ivoire pour les titres, le beige clair pour le texte et les nuances plus sourdes pour les légendes. Réserver le paprika aux actions. Les articles et le chat suivent le thème choisi dans le site, même s’il diffère de celui de l’appareil.
 - Iconographie technique simple et majoritairement monochrome.
 - Images venues de l'exterieur (logos partenaires, affiches TMDB) desaturees au repos et restituees en couleur au survol : leurs teintes ne sont pas negociables, la palette du portfolio si. Classes `brand-logo` et `poster-art`.
-- Homard comme signature personnelle et mascotte du chatbot.
+- Le homard signe le portrait et incarne le chatbot. Dans la navigation, le nom seul suffit. Garder la surprise au clic sur le homard et son accès au clavier.
 - Contenu direct : parcours, disponibilite, competences, projets et contact.
+- Pages secondaires (404, Stack, Politique, Contact) alignees sur la palette : pas de degrade bleu ni de gris/bleus Tailwind par defaut (exception : `JusticeView.vue`, page de pieces justificatives `noindex`).
 
 ## Langage visuel Bento
 
@@ -101,12 +111,12 @@ La grille Bento est le socle de la direction artistique, pas seulement une metho
 ### Geometrie
 
 - Les compositions sont construites avec des rectangles et des carres clairement alignes sur une grille.
-- Les cartes gardent une silhouette presque carree : les angles sont adoucis, mais jamais organiques ou excessivement arrondis.
+- Les cartes et modules assument une silhouette franchement carree a angles droits (`rounded-none`), renforcee par une bordure `1px` nette et une ombre dure decalee.
 - Les grands blocs servent a la narration et aux contenus prioritaires ; les petits blocs portent les statuts, chiffres, liens et metadonnees.
-- Les espacements entre cartes sont reguliers afin de donner l'impression d'un systeme modulaire coherent.
+- Les espacements entre cartes sont reguliers (`gap-4`), tandis que l'ecart entre sections editoriales est plus genereux afin de structurer la lecture.
 - Les elements internes respectent les axes et alignements de leur carte plutot que de flotter librement.
 
-Le rayon `rounded-xl` des cartes reste volontairement modere : il adoucit la grille sans supprimer son caractere rectiligne, carre et technique.
+Les ombres dures decalees remplacent les ombres floues et les halos colores : elles donnent du relief facon affiche imprimee ou atelier technique, sans tomber dans le style lisse des templates IA.
 
 ### Lecture de la grille
 
@@ -119,19 +129,11 @@ Le rayon `rounded-xl` des cartes reste volontairement modere : il adoucit la gri
 
 L'identite technique repose sur des details sobres inspires du terminal, du code et des interfaces de monitoring. Ces marqueurs doivent rester comprehensibles pour un visiteur non technique.
 
-### Intel One Mono comme voix du systeme
+### Intel One Mono pour les repères
 
-Intel One Mono represente la voix technique de l'interface. Elle est utilisee pour des libelles comme :
+Garder les dates, les unités et les sources près de ce qu’elles précisent. Réserver les signes de terminal aux endroits où ils ont un sens, par exemple une vraie commande. Les index des grandes sections servent à se repérer dans la page.
 
-- `~ dev activity` ;
-- `> projets recents` ;
-- `$ disponible` ;
-- `01 / EXPERIENCE` ;
-- `2024 - 2026` ;
-- `PYTHON`, `RAG`, `MLOPS` ;
-- des valeurs, compteurs, statuts et metadonnees.
-
-Les signes `~`, `>`, `$`, `/`, crochets et numerotations peuvent servir de ponctuation visuelle. Ils suggerent le terminal sans transformer le portfolio en imitation de console difficile a lire.
+Dans la première grille, un titre suffit quand il donne déjà le sujet. « Ingénieur IA & Data » se comprend sans « $ profil IA / Data ». Pour le graphique, « Contributions GitHub » suffit avec le compte et le calendrier. Les légendes doivent rester lisibles sur téléphone.
 
 ### Motifs et informations techniques
 
@@ -145,27 +147,31 @@ Les signes `~`, `>`, `$`, `/`, crochets et numerotations peuvent servir de ponct
 
 - Nordwand Mono raconte : elle porte les phrases, explications et benefices concrets.
 - Intel One Mono structure : elle porte les donnees, statuts, dates et reperes techniques.
-- Le homard humanise l'ensemble et evite une interface froide ou interchangeable.
+- Le portrait ouvre la lecture. Les mots de Valentin et ses décisions donnent ensuite son caractère au site.
 - Les references geek restent un second niveau de lecture : elles enrichissent l'experience d'un profil technique sans empecher un RH de comprendre le contenu principal.
 
 ## Formes
 
-Le systeme utilise trois niveaux uniquement :
+Le systeme privilegie l'angle droit (`rounded-none`) et l'ombre dure decalee :
 
-1. Cartes et surfaces principales : `rounded-xl` (`0.75rem`).
-2. Boutons et actions : angles droits (`rounded-none`) pour une silhouette franche, carree et technique. Les champs et cadres internes utilisent `rounded-md` (`0.375rem`).
-3. Cercles et pills : `rounded-full`, uniquement pour avatars, indicateurs de statut et tags courts.
+1. Cartes, surfaces principales et modales/chatbot : `rounded-none`, bordure `1px` nette et ombre dure decalee (`shadow-[3px_3px_0_0_...]`).
+2. Boutons, champs, cadres internes, barres de donnees, portrait et tags : `rounded-none` (`.btn-primary`, `.btn-secondary`, `.form-field`, `.tag`).
+3. Cercle (`rounded-full`) : reserve aux elements intrinsèquement circulaires (ex. avatar photo en sticker sur `/about`).
 
-Une forme doit exprimer sa fonction. Les grands rayons decoratifs (`rounded-2xl` et plus) ne sont pas utilises sans justification particuliere, car ils affaiblissent le caractere carre et modulaire du Bento.
+Les boutons n'utilisent jamais de halo ou d'ombre floue coloree : leur relief repose sur une bordure franche et une ombre dure decalee au survol. Les grands rayons decoratifs (`rounded-md`, `rounded-xl`, `rounded-2xl` et plus) sont evites pour conserver le caractere brut, carre et humain du site.
 
-Les tags ne doivent pas ressembler a des boutons : ils sont plus petits, en Intel One Mono, sans ombre, avec une bordure fine et un fond discret. Les pills sont reservees aux statuts ou valeurs dont la forme compacte porte un sens ; les technologies utilisent par defaut des etiquettes rectangulaires.
+Les tags ne doivent pas ressembler a des boutons : ils sont plus petits (`11px`), en Intel One Mono, sans ombre, avec une bordure gauche `border-l-2` et un fond discret.
+
+Dans **Compétences**, présenter d’abord le travail sur les agents IA, puis les données et l’apprentissage, enfin le développement et le déploiement. Chaque fiche se termine par un exemple vécu, à la première personne. Pour actualiser cette sélection, relire les rubriques `skills` et `experiences` du CV qui alimente le chatbot.
+
+Sur téléphone, les fiches se lisent l’une après l’autre. Chaque compétence a sa case à angles droits, son icône monochrome de `32px` et son nom en dessous. Garder les silhouettes des logos [Simple Icons](https://simpleicons.org/). Pour les pratiques et outils sans logo, utiliser les pictogrammes géométriques [IBM Carbon](https://carbondesignsystem.com/elements/icons/library/) via Iconify. Le nom reste lisible sans icône. Au survol à la souris, la case se soulève de `2px` avec une ombre franche et l’accent de son domaine sur l’icône et le bord. Si les mouvements sont réduits, seuls l’ombre et l’accent changent. La case reste informative.
 
 ## Mouvement et interaction
 
-- Les animations doivent aider a comprendre une interaction, jamais distraire du contenu.
-- Les cartes Bento partagent un hover de `300 ms` associant une bordure Regal Navy et une elevation legere.
-- Les interactions supplementaires restent possibles lorsqu'elles signalent une fonction particuliere, par exemple une carte projet cliquable.
-- Les transformations fortes et animations permanentes sont a eviter.
+- Les animations doivent rester seches, lisibles et utiles, jamais decoratives.
+- Réserver le déplacement au survol aux éléments cliquables et aux petites cases de compétences. Les grandes cartes informatives restent fixes ; si elles contiennent un lien, c’est le lien qui réagit. Au clavier, le contour de focus indique la cible.
+- Les boutons utilisent une transition ciblee (`150 ms` sur fond, ombre et transformation) — pas de `transition-all` ni de `hover:scale` decoratif.
+- Les animations en boucle (`animate-ping`) sur des indicateurs statiques (disponibilite, chatbot) et les transformations lourdes sont a eviter.
 - `prefers-reduced-motion` doit etre respecte pour tout mouvement non essentiel.
 
 ## Principes UX
@@ -213,14 +219,15 @@ Les index suivent l'ordre de lecture de la page, de `01` a `06`. Le repere est e
 
 ### Premiere impression
 
-Le premier ecran doit communiquer en quelques secondes :
+**Périmètre de la première passe :** navigation, présentation, dernier poste, calendrier GitHub et place du bandeau de consentement. Conserver la grille, les polices, la palette, les liens, l’ordre des autres sections et le fonctionnement du consentement.
 
-- le positionnement `Developpeur Data & IA` ;
-- la valeur apportee : transformer des besoins metier en solutions d'intelligence artificielle, RAG et Data concretes ;
-- la disponibilite professionnelle immediate ;
-- une action principale pour telecharger le CV et une action secondaire pour le consulter ; le contact principal reste accessible dans la navigation.
+1. **Portrait, Valentin Fiess, Ingénieur IA & Data.** Le nom se lit immédiatement. Sur téléphone, rapprocher le portrait du nom pour garder le CV à portée de main.
+2. **Le métier d’abord, puis un exemple.** « Je développe des assistants qui répondent à partir de documents. Ici, le document, c’est mon CV. » Le lien [Mon chatbot : pourquoi Nano ?](src/data/blog/mistral-5-nano-flash.js) donne accès à l’expérience. Le modèle en service peut changer ; l’article conserve le contexte du choix.
+3. **Disponibilité et CV.** Une seule ligne de disponibilité, pilotée par `AVAILABILITY`, disparaît quand la recherche est fermée. Donner la priorité à « Télécharger mon CV », conserver « Voir mon CV » et l’accès au contact. Les technologies sont détaillées dans les compétences et les projets.
+4. **Dernier poste.** Shaarp, Montpellier, dates et poste. À la place du tableau qui répète le contrat et la disponibilité : « À chaque changement de modèle ou de consigne, je rejouais les mêmes cas réels pour voir ce qui changeait dans les réponses. » [Source : parcours](src/data/agent-content.js).
+5. **Activité GitHub.** Le graphique, la période et le compte suffisent. Éviter les étiquettes qui répètent le titre. Laisser les contributions accessibles via le lien existant.
 
-Les informations biographiques et le detail du diplome restent dans les sections dediees afin de ne pas diluer ce message initial.
+**À vérifier avant validation :** à 390 × 844 et 1280 × 800, en clair et en sombre, le métier et l’accès au CV se voient dès la première visite, même avec le bandeau cookies. Accepter et refuser restent aussi faciles. Vérifier aussi les petits écrans, la navigation au clavier, la réduction des animations et l’absence de doublon lorsque la disponibilité change.
 
 ### Presentation des experiences
 

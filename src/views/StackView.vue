@@ -117,7 +117,7 @@ const stack = [
 </script>
 
 <template>
-  <div class="text-gray-800 dark:text-soft-blush-200">
+  <div class="text-coffee-bean-800 dark:text-soft-blush-200">
     <div class="container mx-auto p-6">
       <h1 class="text-3xl font-bold mb-6 text-center dark:text-soft-blush-50">
         Ma Stack Développement

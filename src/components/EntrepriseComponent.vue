@@ -64,7 +64,7 @@ const marqueeSlides = [...entreprise, ...entreprise];
               <!-- Plaque uniforme : absorbe les fonds blancs ou colores deja incrustes
                    dans certains logos, pour que la rangee se lise comme un seul systeme. -->
               <div
-                class="mb-2 flex h-14 w-full items-center justify-center rounded-md bg-white px-3 md:h-16"
+                class="mb-2 flex h-14 w-full items-center justify-center rounded-none border border-coffee-bean-950/10 bg-white px-3 md:h-16"
               >
                 <ResponsiveImage
                   :alt="client.alt"

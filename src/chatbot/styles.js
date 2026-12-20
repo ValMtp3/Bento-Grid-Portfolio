@@ -1,34 +1,14 @@
 // Habillage de deep-chat aux couleurs et au rythme du site.
 //
-// deep-chat s'affiche dans un shadow DOM : c'est une boite fermee, ou ni les
-// classes Tailwind ni le CSS du site n'entrent. Tout se passe donc par objets
-// JavaScript et par une feuille de style injectee, et la charte est recopiee ici
-// a la main depuis tailwind.css. Le theme sombre ne peut pas non plus s'appuyer
-// sur la classe `.dark` de <html> : il est pilote par le drapeau `isDark`.
-//
-// Le vocabulaire visuel est celui du reste du portfolio, pas un style invente
-// pour l'occasion :
-//   - surfaces arrondies facon `.bento-cell` (rounded-xl, bordure fine, ombre
-//     discrete), et non des coins droits ;
-//   - metadonnees en `font-code` 10px capitales tres espacees, comme les
-//     etiquettes `$ En recherche` des cellules du bento ;
-//   - une seule courbe d'animation, cubic-bezier(0.22, 1, 0.36, 1), celle que
-//     tailwind.css utilise pour reveal-rise, stat-reveal et bar-grow ;
-//   - degrades a 135 degres, l'angle du fond du site.
-
-// Charte du site, reprise de tailwind.css. Toute couleur utilisee plus bas doit
-// venir de cette table : c'est ce que verifie styles.test.mjs.
+// Les sélecteurs du site ne ciblent pas le contenu du shadow DOM. Les variables
+// CSS sont héritées ; garder les valeurs hexadécimales pour les teintes fixes
+// auxquelles on ajoute un canal alpha.
 const PALETTE = {
   blush50: '#fff1ea',
-  blush100: '#fde5da',
-  blush200: '#f9cdbd',
-  blush300: '#f2a98e',
   coffee100: '#f4d7cb',
   coffee200: '#e6b49f',
   coffee600: '#532015',
   coffee700: '#35130c',
-  coffee800: '#210a05',
-  coffee900: '#160703',
   coffee950: '#120602',
   navy300: '#7aa7ef',
   navy400: '#4c82df',
@@ -65,28 +45,26 @@ const LOBSTER_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(
 const themeOf = (isDark) =>
   isDark
     ? {
-        surface: PALETTE.coffee950,
-        // Surface en verre, comme `.bento-cell` en theme sombre : un voile clair
-        // tres peu opaque plutot qu'un gris pose par-dessus le fond.
-        aiBubble: `${PALETTE.blush50}12`,
-        aiBorder: `${PALETTE.blush50}1f`,
-        aiText: PALETTE.blush100,
+        surface: 'var(--color-coffee-bean-950)',
+        aiBubble: 'var(--color-coffee-bean-900)',
+        aiBorder: `${PALETTE.blush50}40`,
+        aiText: 'var(--color-soft-blush-100)',
         userBubble: `linear-gradient(135deg, ${PALETTE.navy700} 0%, ${PALETTE.navy800} 100%)`,
         userBorder: `${PALETTE.navy400}4d`,
         userText: PALETTE.blush50,
-        inputSurface: `${PALETTE.coffee900}99`,
-        inputBorder: PALETTE.coffee700,
+        inputSurface: 'var(--color-coffee-bean-900)',
+        inputBorder: `${PALETTE.blush50}70`,
         inputFocusBorder: PALETTE.navy400,
         submitSurface: PALETTE.navy700,
-        inputText: PALETTE.blush100,
+        inputText: 'var(--color-soft-blush-100)',
         meta: PALETTE.navy300,
-        muted: PALETTE.blush200,
+        muted: 'var(--color-soft-blush-300)',
         link: PALETTE.navy300,
         accent: PALETTE.paprika300,
         accentStrong: PALETTE.paprika300,
-        codeSurface: `${PALETTE.coffee950}b3`,
-        shadow: `0 1px 2px ${PALETTE.coffee950}59`,
-        shadowRaised: `0 6px 16px ${PALETTE.coffee950}80`,
+        codeSurface: 'var(--color-coffee-bean-950)',
+        shadow: '2px 2px 0 #00000066',
+        shadowRaised: '3px 3px 0 #00000080',
         hoverBorder: PALETTE.navy600,
         avatarSurface: `${PALETTE.paprika300}1f`,
         avatarBorder: `${PALETTE.paprika300}4d`,

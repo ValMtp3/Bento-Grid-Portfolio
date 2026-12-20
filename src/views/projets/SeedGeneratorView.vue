@@ -112,7 +112,7 @@ const stack = ['Go', 'crypto/rand', 'HKDF-SHA-512', 'BIP-39', 'SSE', 'CSP strict
       target="_blank"
       rel="noopener noreferrer"
       @click="trackMatomoEvent('portfolio_project', 'open_repository', 'Seed Generator — case study')"
-      class="mt-10 inline-flex bg-spicy-paprika-700 px-5 py-2.5 font-code text-sm font-medium text-soft-blush-50 shadow-md shadow-spicy-paprika-500/30 transition-all duration-300 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 hover:shadow-lg"
+      class="btn-primary mt-10"
     >
       Voir le dépôt sur GitLab
     </a>

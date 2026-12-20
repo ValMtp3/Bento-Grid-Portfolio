@@ -101,13 +101,11 @@ onBeforeUnmount(() => clearInterval(clock));
   <div class="md:col-span-2 bento-cell p-5 sm:p-6 flex flex-col gap-4">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p
-          class="mb-1 font-code text-[10px] font-semibold uppercase tracking-[0.18em] text-regal-navy-600 dark:text-regal-navy-400"
-        >
+        <p class="mb-1 font-code text-xs font-semibold uppercase tracking-[0.16em] text-regal-navy-700 dark:text-regal-navy-300">
           $ en direct
         </p>
         <h3
-          class="font-heading font-bold text-base sm:text-lg text-coffee-bean-950 dark:text-soft-blush-50"
+          class="font-heading text-base font-bold tabular-nums text-coffee-bean-950 dark:text-soft-blush-50 sm:text-lg"
         >
           Montpellier, {{ now }}
         </h3>
@@ -131,11 +129,9 @@ onBeforeUnmount(() => clearInterval(clock));
     </div>
 
     <div
-      class="border-t border-coffee-bean-200/60 pt-4 dark:border-soft-blush-50/10"
+      class="border-t border-coffee-bean-950/15 pt-4 dark:border-soft-blush-50/15"
     >
-      <p
-        class="mb-2 font-code text-[10px] uppercase tracking-[0.14em] text-regal-navy-600 dark:text-regal-navy-400"
-      >
+      <p class="mb-2 font-code text-[11px] uppercase tracking-[0.14em] text-regal-navy-700 dark:text-regal-navy-300">
         ~ dernier commit
       </p>
 
@@ -177,7 +173,7 @@ onBeforeUnmount(() => clearInterval(clock));
       </p>
       <!-- La legende juste en dessous porte deja l'information en texte : la
            barre ferait doublon a la synthese vocale. -->
-      <div class="flex h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
+      <div class="flex h-2 w-full overflow-hidden rounded-none border border-coffee-bean-950/15 dark:border-soft-blush-50/15" aria-hidden="true">
         <span
           v-for="language in languages"
           :key="language.name"
@@ -195,7 +191,7 @@ onBeforeUnmount(() => clearInterval(clock));
                carte claire. -->
           <span
             :style="{ backgroundColor: colorFor(language.name) }"
-            class="h-2 w-2 rounded-full ring-1 ring-coffee-bean-950/15 dark:ring-soft-blush-50/25"
+            class="h-2 w-2 rounded-none ring-1 ring-coffee-bean-950/20 dark:ring-soft-blush-50/25"
             aria-hidden="true"
           />
           {{ language.name }} {{ language.share }} %

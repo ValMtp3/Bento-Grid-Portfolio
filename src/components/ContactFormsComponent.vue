@@ -170,7 +170,7 @@ const onSubmit = async () => {
       >
         <div ref="turnstileContainer" v-show="!turnstileToken" class="min-h-[50px]"></div>
         <button
-          class="w-full rounded-none bg-spicy-paprika-700 px-8 py-3 font-code text-base font-semibold text-soft-blush-50 outline-none transition-colors duration-300 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 disabled:cursor-not-allowed disabled:opacity-50 sm:ml-auto sm:w-auto"
+          class="btn-primary w-full px-8 py-3 text-base sm:ml-auto sm:w-auto"
           type="submit"
           :disabled="!turnstileToken || isSubmitting"
           :aria-busy="isSubmitting"
@@ -192,16 +192,16 @@ const onSubmit = async () => {
       ref="successMessage"
       role="status"
       tabindex="-1"
-      class="flex flex-col items-center justify-center p-8 bg-spicy-paprika-50 dark:bg-spicy-paprika-950/20 rounded-xl border border-spicy-paprika-100 dark:border-spicy-paprika-900/30"
+      class="flex flex-col items-center justify-center rounded-none border border-spicy-paprika-500/40 bg-spicy-paprika-50 p-8 dark:border-spicy-paprika-500/40 dark:bg-spicy-paprika-950/20"
     >
-      <div class="text-4xl mb-3 select-none">🦞</div>
-      <p class="text-center text-spicy-paprika-600 dark:text-spicy-paprika-400 text-xl font-bold">
-        Votre message a été envoyé avec succès !
+      <div class="text-4xl mb-3 select-none" aria-hidden="true">🦞</div>
+      <p class="text-center font-heading text-xl font-bold text-spicy-paprika-700 dark:text-spicy-paprika-300">
+        Message envoyé
       </p>
-      <p class="text-center text-xs text-gray-500 dark:text-soft-blush-300 mt-2 font-medium">
-        Le Homard Mascotte a validé l'envoi de votre message.
+      <p class="mt-2 text-center text-sm text-coffee-bean-600 dark:text-soft-blush-300">
+        Merci, je vous répondrai dès que possible.
       </p>
     </div>
-    <p v-if="errorMessage" role="alert" class="text-center text-red-700 dark:text-red-300 mt-2">{{ errorMessage }}</p>
+    <p v-if="errorMessage" role="alert" class="mt-3 text-center text-sm text-spicy-paprika-700 dark:text-spicy-paprika-300">{{ errorMessage }}</p>
   </section>
 </template>

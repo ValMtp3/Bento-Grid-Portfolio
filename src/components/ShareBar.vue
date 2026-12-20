@@ -14,15 +14,13 @@ defineProps({
 
 <template>
   <div v-if="parts.length">
-    <p
-      class="mb-2 font-code text-[10px] uppercase tracking-[0.14em] text-regal-navy-600 dark:text-regal-navy-400"
-    >
+    <p class="mb-2 font-code text-[11px] uppercase tracking-[0.14em] text-regal-navy-700 dark:text-regal-navy-300">
       {{ caption }}
     </p>
     <!-- La legende juste en dessous porte deja l'information en texte : la
          barre ferait doublon a la synthese vocale. -->
     <div
-      class="bar-grow flex h-2 w-full overflow-hidden rounded-full"
+      class="bar-grow flex h-2.5 w-full overflow-hidden rounded-none border border-coffee-bean-950/15 dark:border-soft-blush-50/15"
       :style="{ '--bar-delay': `${delay}ms` }"
       aria-hidden="true"
     >
@@ -43,7 +41,7 @@ defineProps({
         <!-- L'anneau garde la pastille visible sur les deux fonds de carte. -->
         <span
           :style="{ backgroundColor: segmentColor(index) }"
-          class="h-2 w-2 rounded-full ring-1 ring-coffee-bean-950/15 dark:ring-soft-blush-50/25"
+          class="h-2 w-2 rounded-none ring-1 ring-coffee-bean-950/20 dark:ring-soft-blush-50/25"
           aria-hidden="true"
         />
         {{ part.label }}

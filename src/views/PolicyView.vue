@@ -6,7 +6,7 @@ import { EMAIL_B64 } from '@/data/seo.js';
 </script>
 
 <template>
-  <div class="text-gray-800 dark:text-soft-blush-200">
+  <div class="text-coffee-bean-800 dark:text-soft-blush-200">
     <div class="container mx-auto p-6">
       <h1 class="text-3xl font-bold mb-6 text-center dark:text-soft-blush-50">
         Politique de Confidentialité
@@ -70,7 +70,7 @@ import { EMAIL_B64 } from '@/data/seo.js';
           données à tout moment en me contactant à l'adresse suivante :
           <EmailProtection
             :value="EMAIL_B64"
-            class="text-blue-600 dark:text-regal-navy-300"
+            class="text-regal-navy-700 underline decoration-regal-navy-300 underline-offset-2 hover:text-spicy-paprika-700 dark:text-regal-navy-300 dark:hover:text-spicy-paprika-300"
           />.
         </p>
       </DocSection>
@@ -125,7 +125,7 @@ import { EMAIL_B64 } from '@/data/seo.js';
           Pour exercer ces droits, vous pouvez me contacter par email à l'adresse suivante :
           <EmailProtection
             :value="EMAIL_B64"
-            class="text-blue-600 dark:text-regal-navy-300"
+            class="text-regal-navy-700 underline decoration-regal-navy-300 underline-offset-2 hover:text-spicy-paprika-700 dark:text-regal-navy-300 dark:hover:text-spicy-paprika-300"
           />.
         </p>
       </DocSection>

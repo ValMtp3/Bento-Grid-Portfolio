@@ -13,14 +13,14 @@ defineProps({
   <article class="bento-cell flex h-full flex-col p-5 sm:p-6">
     <p
       v-if="badge"
-      class="mb-3 font-code text-[10px] font-semibold uppercase tracking-[0.16em] text-spicy-paprika-600 dark:text-spicy-paprika-400"
+      class="mb-2 w-fit border-l-2 border-spicy-paprika-500 bg-spicy-paprika-100/70 px-2 py-0.5 font-code text-[11px] uppercase tracking-[0.1em] text-spicy-paprika-800 dark:bg-spicy-paprika-950/60 dark:text-spicy-paprika-300"
     >
       {{ badge }}
     </p>
     <ResponsiveImage
       :alt="project.alt"
       :src="project.image"
-      class="mb-5 h-48 w-full rounded-md border border-coffee-bean-100 bg-white object-contain sm:h-56 dark:border-coffee-bean-800"
+      class="mb-5 h-48 w-full rounded-none border border-coffee-bean-950/15 bg-soft-blush-100/50 object-contain sm:h-56 dark:border-soft-blush-50/15 dark:bg-coffee-bean-950/70"
       loading="lazy"
       sizes="(max-width: 639px) calc(100vw - 72px), (max-width: 767px) calc(100vw - 96px), (max-width: 1279px) calc(50vw - 82px), 550px"
     />
@@ -40,7 +40,7 @@ defineProps({
       <span
         v-for="techno in project.technos"
         :key="`${project.name}-${techno}`"
-        class="border-l-2 border-regal-navy-400 bg-regal-navy-50/50 px-2 py-1 font-code text-[10px] uppercase tracking-wide text-regal-navy-700 dark:border-regal-navy-500 dark:bg-regal-navy-950/20 dark:text-regal-navy-300"
+        class="tag tag-navy"
       >
         {{ techno }}
       </span>
@@ -54,7 +54,7 @@ defineProps({
         @click="
           trackMatomoEvent('portfolio_project', getProjectAnalyticsAction(project), project.name)
         "
-        class="inline-flex bg-spicy-paprika-700 px-5 py-2.5 font-code text-sm font-medium text-soft-blush-50 shadow-md shadow-spicy-paprika-500/30 transition-all duration-300 hover:bg-spicy-paprika-800 dark:bg-spicy-paprika-500 dark:text-coffee-bean-950 dark:hover:bg-spicy-paprika-400 hover:shadow-lg"
+        class="btn-primary"
       >
         {{ getProjectLinkLabel(project) }}
       </a>
@@ -62,7 +62,7 @@ defineProps({
         v-if="project.caseStudy"
         :to="project.caseStudy"
         @click="trackMatomoEvent('portfolio_project', 'open_case_study', project.name)"
-        class="inline-flex border border-regal-navy-300 px-5 py-2.5 font-code text-sm font-medium text-regal-navy-700 transition-colors hover:border-regal-navy-500 hover:bg-regal-navy-50 dark:border-regal-navy-700 dark:text-regal-navy-200 dark:hover:bg-regal-navy-950/40"
+        class="btn-secondary"
       >
         Lire l'étude de cas
       </router-link>
