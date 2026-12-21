@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-12-20T16:28:35.623Z",
+  "generatedAt": "2026-12-21T02:58:14.284Z",
   "github": {
     "lastCommit": {
       "repo": "ValMtp3/Bento-Grid-Portfolio",
-      "sha": "93dde84dd72d32d2e554ead729154d1726c0c216",
-      "date": "2026-12-20T12:13:07Z",
-      "message": "fix(chatbot): aligner l'historique sur le Space et actualiser l'article",
-      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/93dde84dd72d32d2e554ead729154d1726c0c216"
+      "sha": "6254cf4582e59268c0e4bfd5beee202e40c036d3",
+      "date": "2026-12-20T22:34:55Z",
+      "message": "feat(portfolio): affirmer la direction artistique (#105)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/6254cf4582e59268c0e4bfd5beee202e40c036d3"
     },
     "week": {
       "days": 7,
-      "commits": 5,
+      "commits": 6,
       "repos": 1,
       "languages": [
         {
-          "name": "JavaScript",
-          "share": 63
+          "name": "Vue",
+          "share": 46
         },
         {
-          "name": "Vue",
-          "share": 21
+          "name": "JavaScript",
+          "share": 37
         },
         {
           "name": "Docs",
-          "share": 15
+          "share": 13
         },
         {
-          "name": "Config",
-          "share": 1
+          "name": "CSS",
+          "share": 3
         }
       ]
     }
