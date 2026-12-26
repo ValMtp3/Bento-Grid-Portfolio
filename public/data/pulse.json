@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:58:14.284Z",
+  "generatedAt": "2026-12-26T21:11:06.931Z",
   "github": {
     "lastCommit": {
       "repo": "ValMtp3/Bento-Grid-Portfolio",
@@ -10,24 +10,24 @@
     },
     "week": {
       "days": 7,
-      "commits": 6,
+      "commits": 2,
       "repos": 1,
       "languages": [
         {
           "name": "Vue",
-          "share": 46
-        },
-        {
-          "name": "JavaScript",
-          "share": 37
+          "share": 69
         },
         {
           "name": "Docs",
           "share": 13
         },
         {
+          "name": "JavaScript",
+          "share": 12
+        },
+        {
           "name": "CSS",
-          "share": 3
+          "share": 6
         }
       ]
     }
