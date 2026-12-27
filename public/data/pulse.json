@@ -1,35 +1,12 @@
 {
-  "generatedAt": "2026-12-26T21:11:06.931Z",
+  "generatedAt": "2026-12-27T12:17:36.339Z",
   "github": {
-    "lastCommit": {
-      "repo": "ValMtp3/Bento-Grid-Portfolio",
-      "sha": "6254cf4582e59268c0e4bfd5beee202e40c036d3",
-      "date": "2026-12-20T22:34:55Z",
-      "message": "feat(portfolio): affirmer la direction artistique (#105)",
-      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/6254cf4582e59268c0e4bfd5beee202e40c036d3"
-    },
+    "lastCommit": null,
     "week": {
       "days": 7,
-      "commits": 2,
-      "repos": 1,
-      "languages": [
-        {
-          "name": "Vue",
-          "share": 69
-        },
-        {
-          "name": "Docs",
-          "share": 13
-        },
-        {
-          "name": "JavaScript",
-          "share": 12
-        },
-        {
-          "name": "CSS",
-          "share": 6
-        }
-      ]
+      "commits": 0,
+      "repos": 0,
+      "languages": []
     }
   },
   "om": {
