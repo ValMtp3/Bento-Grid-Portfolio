@@ -20,13 +20,13 @@
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
-    "@fontsource/intel-one-mono": "^5.3.1",
+    "@fontsource/intel-one-mono": "^6.0.0",
     "@iconify/vue": "^5.0.6",
     "deep-chat": "2.5.1",
     "js-cookie": "^3.0.8",
     "swiper": "^14.5.0",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.6"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -35,6 +35,6 @@
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.5",
     "takumi-js": "^2.23.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }
