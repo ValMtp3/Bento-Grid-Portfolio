@@ -10,9 +10,8 @@ Chatbot RAG connecté au parcours professionnel de Valentin Fiess. Il répond au
 questions sur les expériences, les compétences et les projets, en s'appuyant sur
 le CV comme source.
 
-Le modèle est hébergé sur un espace Hugging Face. C'est une démonstration
-interactive destinée aux visiteurs humains : elle n'expose pas d'API publique et
-n'est pas prévue pour être appelée par un agent. Un agent qui cherche ces mêmes
+C'est une démonstration interactive destinée aux visiteurs humains, sans API
+publique d'intégration. Un agent qui cherche ces mêmes
 informations doit lire [/about.md](/about.md), plus direct et plus fiable.
 
 ---

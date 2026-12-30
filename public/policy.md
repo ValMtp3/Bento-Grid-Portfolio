@@ -14,7 +14,7 @@ sections. Une version résumée et plus lisible est disponible sur
 
 1. **Introduction** — portée du document et responsable du traitement.
 2. **Données collectées** — informations transmises via le formulaire de
-   contact et données de navigation.
+   contact, échanges avec le chatbot et données de navigation.
 3. **Finalité des données** — répondre aux messages reçus et mesurer
    l'audience du site.
 4. **Destinataires** — les données ne sont ni vendues ni transmises à des fins

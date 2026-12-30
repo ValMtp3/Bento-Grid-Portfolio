@@ -96,6 +96,7 @@ jobs:
 
       - name: Build site
         env:
+          VITE_CHATBOT_BACKEND: ${{ vars.VITE_CHATBOT_BACKEND }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_API: ${{ secrets.VITE_EMAILJS_API }}

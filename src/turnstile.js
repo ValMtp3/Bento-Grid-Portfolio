@@ -78,13 +78,14 @@ const loadTurnstile = () => {
  * @param {import('vue').Ref<string | null>} tokenRef
  * @param {object} [options]
  * @param {'always' | 'execute' | 'interaction-only'} [options.appearance]
+ * @param {string} [options.action] - identifie le formulaire dans la vérification serveur.
  * @param {() => void} [options.onError]
  * @param {(isInteractive: boolean) => void} [options.onInteractive]
  */
 export const renderTurnstile = async (
   container,
   tokenRef,
-  { appearance = 'always', onError = () => {}, onInteractive = () => {} } = {},
+  { appearance = 'always', action, onError = () => {}, onInteractive = () => {} } = {},
 ) => {
   try {
     const turnstile = await loadTurnstile();
@@ -94,6 +95,7 @@ export const renderTurnstile = async (
       sitekey: TURNSTILE_SITE_KEY,
       theme: 'auto',
       appearance,
+      ...(action ? { action } : {}),
       callback: (token) => {
         tokenRef.value = token;
       },

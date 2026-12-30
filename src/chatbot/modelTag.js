@@ -124,14 +124,16 @@ export const createModelTagElement = (model, doc = globalThis.document) => {
   const name = doc.createElement('span');
   name.className = `${MODEL_TAG_CLASS}-name`;
   // `textContent` et jamais `innerHTML` : ce nom vient d'un serveur exterieur.
-  name.textContent = model;
+  name.textContent = model.replace(/^workers-ai:/, '');
 
   const tooltip = doc.createElement('span');
   tooltipCount += 1;
   tooltip.id = `chat-model-tip-${tooltipCount}`;
   tooltip.className = `${MODEL_TAG_CLASS}-tip`;
   tooltip.setAttribute('role', 'tooltip');
-  tooltip.textContent = MODEL_TOOLTIP;
+  tooltip.textContent = model.startsWith('workers-ai:')
+    ? 'Réponse générée avec Cloudflare Workers AI.'
+    : MODEL_TOOLTIP;
 
   // Le lecteur d'ecran lit l'explication en meme temps que le nom du modele :
   // elle ne depend donc pas du survol, qui n'existe pas pour lui.

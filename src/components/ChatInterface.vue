@@ -165,6 +165,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue';
 import 'deep-chat';
 
+import { streamCloudflareResponse } from '@/chatbot/cloudflare';
 import { createConversationSession } from '@/chatbot/conversation';
 import { createChatHandler } from '@/chatbot/handler';
 import { createModelTagElement, MODEL_TAG_CLASS } from '@/chatbot/modelTag';
@@ -191,6 +192,7 @@ const COPY_STATES = {
   failed: { label: 'Échec', icon: 'mdi:alert-circle-outline' },
 };
 const COPY_FEEDBACK_MS = 2000;
+const useCloudflare = import.meta.env.VITE_CHATBOT_BACKEND === 'cloudflare';
 
 const props = defineProps({
   initialMessage: { type: String, default: DEFAULT_INITIAL_MESSAGE },
@@ -341,6 +343,7 @@ const handleTurnstileInteractive = (isInteractive) => {
 const mountTurnstile = () => {
   turnstileRender = renderTurnstile(turnstileContainer, turnstileToken, {
     appearance: 'interaction-only',
+    action: useCloudflare ? 'chat' : undefined,
     onError: handleTurnstileError,
     onInteractive: handleTurnstileInteractive,
   });
@@ -365,8 +368,17 @@ const retryTurnstile = async () => {
   void mountTurnstile();
 };
 
+const renewChatToken = () => {
+  if (!turnstileContainer.value) return;
+  turnstileToken.value = null;
+  turnstileState.value = 'loading';
+  if (!resetTurnstile(turnstileWidgetId)) void retryTurnstile();
+};
+
 const conversation = createConversationSession();
 const handleChatRequest = createChatHandler({
+  streamResponse: useCloudflare ? streamCloudflareResponse : undefined,
+  renewTurnstileToken: useCloudflare ? renewChatToken : undefined,
   getSessionHash: conversation.getSessionHash,
   getTurnstileToken: () => turnstileToken.value,
   waitForTurnstileToken,

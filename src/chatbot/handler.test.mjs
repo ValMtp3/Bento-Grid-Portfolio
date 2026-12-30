@@ -52,6 +52,24 @@ const respondWith = (text) => async ({ onUpdate }) => {
 const bodyWith = (messages) => ({ messages });
 
 describe('createChatHandler', () => {
+  it('transmet le jeton résolu puis le renouvelle après un envoi Cloudflare', async () => {
+    const received = [];
+    let renewals = 0;
+    const handler = createHandler(async ({ turnstileToken, onUpdate }) => {
+      received.push(turnstileToken);
+      onUpdate('ok');
+    }, {
+      getTurnstileToken: () => null,
+      waitForTurnstileToken: async () => `jeton-${renewals}`,
+      renewTurnstileToken: () => { renewals += 1; },
+    });
+    const { signals } = createSignalsDouble();
+    await handler(bodyWith([{ role: 'user', text: 'Salut' }]), signals);
+    await handler(bodyWith([{ role: 'user', text: 'Et ensuite ?' }]), signals);
+    assert.deepEqual(received, ['jeton-0', 'jeton-1']);
+    assert.equal(renewals, 2);
+  });
+
   // L'identifiant est RELU a chaque message : il peut naitre apres le premier
   // envoi, si le stockage du navigateur n'etait pas encore accessible. Le faux
   // en rend un different a chaque appel, sinon ce test passerait aussi avec un
