@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-31T07:14:11.974Z",
+  "generatedAt": "2026-12-31T20:08:01.716Z",
   "mix": [
     {
       "label": "Crypto",
-      "share": 60
+      "share": 55
     },
     {
       "label": "Actions",
-      "share": 30
+      "share": 35
     },
     {
       "label": "ETF",
