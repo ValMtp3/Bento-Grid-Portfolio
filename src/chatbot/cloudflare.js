@@ -2,11 +2,12 @@ import { TIMEOUT_MESSAGE } from './gradio.js';
 
 const CHATBOT_API_URL = '/api/chat';
 const TIMEOUT_MS = 60_000;
-const CLOUDFLARE_MODEL_NAME = /^workers-ai:[a-z0-9._-]{1,28}$/i;
+const CHAT_MODEL_NAME = /^(?:workers-ai:|mistral-api:)[a-z0-9][a-z0-9._-]{0,38}$/i;
 
 export const streamCloudflareResponse = async ({
   message,
   history = [],
+  sessionHash,
   turnstileToken,
   onUpdate,
   onModel = () => {},
@@ -29,6 +30,7 @@ export const streamCloudflareResponse = async ({
       body: JSON.stringify({
         message,
         history: history.map(([question, answer]) => [question.slice(0, 1000), answer.slice(0, 2000)]),
+        sessionHash,
         token: turnstileToken,
       }),
       signal: requestSignal,
@@ -86,7 +88,7 @@ export const streamCloudflareResponse = async ({
     }
     if (!complete) throw new Error('Réponse incomplète de Workers AI');
     if (!content.trim()) throw new Error('Réponse vide');
-    if (model && CLOUDFLARE_MODEL_NAME.test(model)) onModel(model);
+    if (model && CHAT_MODEL_NAME.test(model)) onModel(model);
     return content;
   } catch (error) {
     if (timeout.signal.aborted) throw new Error(TIMEOUT_MESSAGE);

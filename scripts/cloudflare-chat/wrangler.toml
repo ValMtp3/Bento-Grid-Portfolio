@@ -8,8 +8,13 @@ routes = [{ pattern = "valentin-fiess.fr/api/chat", zone_name = "valentin-fiess.
 [vars]
 CHAT_HOSTNAME = "valentin-fiess.fr"
 
-[ai]
-binding = "AI"
+[[durable_objects.bindings]]
+name = "MISTRAL_COORDINATOR"
+class_name = "MistralCoordinator"
+
+[exports.MistralCoordinator]
+type = "durable-object"
+storage = "sqlite"
 
 [[ratelimits]]
 name = "CHAT_RATE_LIMIT"
