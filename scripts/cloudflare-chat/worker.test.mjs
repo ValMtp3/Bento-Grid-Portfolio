@@ -136,6 +136,7 @@ it('utilise le Sheet courant, ignore source_donnees et relie la conversation dan
     'answer-question', 'moderate-message', 'retrieve-cv-context', 'generate-response',
   ]);
   assert.equal(spans[0].attributes.find(({ key }) => key === 'langfuse.session.id').value.stringValue, 'discussion');
+  assert.equal(spans[3].attributes.find(({ key }) => key === 'langfuse.session.id').value.stringValue, 'discussion');
   assert.match(spans[3].attributes.find(({ key }) => key.endsWith('usage_details')).value.stringValue, /"total":11/);
 });
 

@@ -124,6 +124,8 @@ export const createChatWorker = ({ corpus, fetchImpl = (...args) => globalThis.f
         return errorResponse(415, 'content_type');
       }
 
+      const deadline = Date.now() + 85_000;
+      let trace;
       try {
         const ip = request.headers.get('CF-Connecting-IP');
         const { success: allowed } = await env.CHAT_RATE_LIMIT.limit({ key: ip || 'unknown' });
@@ -163,11 +165,12 @@ export const createChatWorker = ({ corpus, fetchImpl = (...args) => globalThis.f
         const client = createMistralClient({
           apiKey: env.MISTRAL_API_KEY,
           config,
+          deadline,
           fetchImpl: (url, options) => coordinator.fetch(new Request(url, options)),
         });
         const { message, history } = payload;
         const sessionHash = typeof payload.sessionHash === 'string' ? payload.sessionHash.slice(0, 1000) : '';
-        const trace = createTrace(env, ctx, fetchImpl, sessionHash, message);
+        trace = createTrace(env, ctx, fetchImpl, sessionHash, message);
         const moderation = trace.start('moderate-message', 'guardrail', message);
         const flagged = await client.moderate(message);
         moderation({ output: { flagged }, 'metadata.model': config.moderation_model });
@@ -214,6 +217,7 @@ export const createChatWorker = ({ corpus, fetchImpl = (...args) => globalThis.f
         return sseResponse(stream, model);
       } catch {
         // Les erreurs du fournisseur peuvent contenir la requete ou des donnees privees.
+        trace?.finish(undefined, 'ERROR', 'Service indisponible');
         return errorResponse(502, 'unavailable');
       }
     },

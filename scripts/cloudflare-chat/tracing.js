@@ -24,6 +24,14 @@ export const createTrace = (env, ctx, fetchImpl, sessionHash, message) => {
   const spans = [];
   const started = unixNano();
   const prefix = 'langfuse.observation.';
+  const traceAttributes = {
+    'langfuse.trace.name': 'portfolio-chatbot',
+    'langfuse.trace.tags': ['portfolio-chatbot', session ? 'declared-session' : 'anonymous'],
+    'langfuse.user.id': visitor,
+    'langfuse.session.id': session,
+    'langfuse.release': env.LANGFUSE_RELEASE,
+    'langfuse.environment': env.LANGFUSE_TRACING_ENVIRONMENT,
+  };
   let finished = false;
   const span = (spanId, name, startTimeUnixNano, attributes, parentSpanId) => ({
     traceId, spanId, parentSpanId, name, startTimeUnixNano, endTimeUnixNano: unixNano(), kind: 1,
@@ -34,6 +42,7 @@ export const createTrace = (env, ctx, fetchImpl, sessionHash, message) => {
     start(name, type, input) {
       const start = unixNano();
       return (details = {}) => spans.push(span(id(8), name, start, {
+        ...traceAttributes,
         [`${prefix}type`]: type,
         [`${prefix}input`]: input,
         ...Object.fromEntries(Object.entries(details).map(([key, value]) => [`${prefix}${key}`, value])),
@@ -43,12 +52,7 @@ export const createTrace = (env, ctx, fetchImpl, sessionHash, message) => {
       if (finished) return;
       finished = true;
       spans.unshift(span(rootId, 'answer-question', started, {
-        'langfuse.trace.name': 'portfolio-chatbot',
-        'langfuse.trace.tags': ['portfolio-chatbot', session ? 'declared-session' : 'anonymous'],
-        'langfuse.user.id': visitor,
-        'langfuse.session.id': session,
-        'langfuse.release': env.LANGFUSE_RELEASE,
-        'langfuse.environment': env.LANGFUSE_TRACING_ENVIRONMENT,
+        ...traceAttributes,
         [`${prefix}input`]: message,
         [`${prefix}output`]: output,
         [`${prefix}level`]: level,

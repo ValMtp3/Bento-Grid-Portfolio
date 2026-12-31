@@ -41,3 +41,36 @@ it('essaie les mêmes modèles dans l’ordre et transmet exactement les options
     { model: 'mistral-5-0-flash', messages, stream: true, safe_prompt: true, max_tokens: 2000, prompt_cache_key: 'portfolio-chatbot-cv', reasoning_effort: 'low' },
   ]);
 });
+
+it('garde le repli du Space si la connexion de modération coupe après les en-têtes', async () => {
+  const client = createMistralClient({
+    apiKey: 'fixture',
+    config: { MODERATIONS_URL: 'https://api.mistral.ai/v1/moderations', MISTRAL_MAX_ATTEMPTS: 3 },
+    fetchImpl: async () => new Response(new ReadableStream({
+      start(controller) { controller.error(new TypeError('Connexion interrompue')); },
+    })),
+  });
+  assert.equal(await client.moderate('Question'), false);
+});
+
+it('ne programme pas de nouvelle tentative après le délai global de réponse', async () => {
+  let calls = 0;
+  const client = createMistralClient({
+    apiKey: 'fixture',
+    config: {
+      CHAT_COMPLETIONS_URL: 'https://api.mistral.ai/v1/chat/completions',
+      CHAT_MODELS: { 'mistral-5-0-nano': {} },
+      CHAT_OPTIONS: { stream: true },
+      FALLBACK_STATUS_CODES: [429],
+      MISTRAL_MAX_ATTEMPTS: 3,
+      MISTRAL_RETRY_MAX_DELAY_SECONDS: 10,
+    },
+    deadline: Date.now() + 2000,
+    fetchImpl: async () => {
+      calls += 1;
+      return new Response(null, { status: 429, headers: { 'Retry-After': '8' } });
+    },
+  });
+  assert.deepEqual(await client.openChat([]), { status: 429 });
+  assert.equal(calls, 1);
+});

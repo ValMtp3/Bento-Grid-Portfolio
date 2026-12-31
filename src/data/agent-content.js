@@ -340,9 +340,12 @@ Valentin Fiess, 34470 Pérols, France. Contact : [formulaire de contact](/contac
 - **Formulaire de contact.** Les informations que vous saisissez volontairement
   (nom, email, message) servent uniquement à vous répondre. L'envoi transite par
   EmailJS et est protégé par Cloudflare Turnstile.
-- **Chatbot.** Votre question et les derniers échanges sont transmis au service
-  qui génère la réponse. Évitez de saisir des informations personnelles ou
-  confidentielles dans le chat.
+- **Chatbot.** Votre question et les derniers échanges sont transmis à Mistral AI
+  pour générer la réponse. Langfuse reçoit des traces techniques qui peuvent
+  contenir la question, l'historique, la réponse et un identifiant de discussion,
+  pour mesurer la qualité des réponses et diagnostiquer les erreurs. Leur durée
+  de conservation dépend des réglages du projet Langfuse. Évitez de saisir des
+  informations personnelles ou confidentielles dans le chat.
 - **Journaux techniques.** L'hébergeur conserve des journaux de connexion
   standard, nécessaires à la sécurité et au bon fonctionnement du service.
 

@@ -1,6 +1,6 @@
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export const createMistralClient = ({ apiKey, config, fetchImpl }) => {
+export const createMistralClient = ({ apiKey, config, fetchImpl, deadline = Date.now() + 85_000 }) => {
   const headers = {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${apiKey}`,
@@ -8,12 +8,21 @@ export const createMistralClient = ({ apiKey, config, fetchImpl }) => {
 
   const post = async (url, payload, timeout) => {
     for (let attempt = 0; attempt < config.MISTRAL_MAX_ATTEMPTS; attempt += 1) {
-      const response = await fetchImpl(url, {
-        method: 'POST',
-        headers: payload.stream ? { ...headers, Accept: 'text/event-stream' } : headers,
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(timeout),
-      });
+      const remaining = Math.min(timeout, deadline - Date.now());
+      if (remaining <= 0) throw new Error('Délai de réponse Mistral dépassé');
+      const streamClock = payload.stream ? new AbortController() : null;
+      const timer = streamClock && setTimeout(() => streamClock.abort(), remaining);
+      let response;
+      try {
+        response = await fetchImpl(url, {
+          method: 'POST',
+          headers: payload.stream ? { ...headers, Accept: 'text/event-stream' } : headers,
+          body: JSON.stringify(payload),
+          signal: streamClock?.signal ?? AbortSignal.timeout(remaining),
+        });
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
 
       const limit = response.headers.get('x-ratelimit-limit-req-minute');
       if (response.status !== 429 || (limit?.trim() && Number(limit) === 0)
@@ -24,6 +33,7 @@ export const createMistralClient = ({ apiKey, config, fetchImpl }) => {
       const delay = Number.isFinite(seconds)
         ? Math.max(0, Math.min(seconds, config.MISTRAL_RETRY_MAX_DELAY_SECONDS))
         : config.MISTRAL_RETRY_BASE_DELAY_SECONDS * (attempt + 1);
+      if (Date.now() + delay * 1000 >= deadline) return response;
       if (response.body) await response.body.cancel();
       await sleep(delay * 1000);
     }
@@ -31,20 +41,21 @@ export const createMistralClient = ({ apiKey, config, fetchImpl }) => {
 
   return {
     async moderate(message) {
-      let response;
+      let result;
       try {
-        response = await post(config.MODERATIONS_URL, {
+        const response = await post(config.MODERATIONS_URL, {
           model: config.moderation_model,
           input: [message],
         }, 30_000);
-      } catch {
+        if (!response.ok) {
+          if (response.body) await response.body.cancel();
+          return false;
+        }
+        result = await response.json();
+      } catch (error) {
+        if (error instanceof SyntaxError) throw error;
         return false;
       }
-      if (!response.ok) {
-        if (response.body) await response.body.cancel();
-        return false;
-      }
-      const result = await response.json();
       return Object.entries(result.results?.[0]?.category_scores ?? {})
         .some(([category, score]) => category !== 'pii' && score > 0.5);
     },

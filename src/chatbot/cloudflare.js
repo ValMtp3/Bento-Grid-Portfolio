@@ -1,7 +1,7 @@
 import { TIMEOUT_MESSAGE } from './gradio.js';
 
 const CHATBOT_API_URL = '/api/chat';
-const TIMEOUT_MS = 60_000;
+const TIMEOUT_MS = 90_000;
 const CHAT_MODEL_NAME = /^(?:workers-ai:|mistral-api:)[a-z0-9][a-z0-9._-]{0,38}$/i;
 
 export const streamCloudflareResponse = async ({
