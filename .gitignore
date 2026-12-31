@@ -34,6 +34,9 @@ coverage
 .env
 .env.*
 .env.local
+scripts/cloudflare-chat/.dev.vars*
+scripts/cloudflare-chat/.wrangler/
+scripts/cloudflare-chat/corpus.generated.json
 
 # Go build artifacts
 image_processor

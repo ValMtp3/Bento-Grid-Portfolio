@@ -1,4 +1,4 @@
-// Pont entre deep-chat et le Space Hugging Face.
+// Pont entre deep-chat et le service qui génère les réponses.
 //
 // deep-chat gere l'affichage et garde la liste des messages ; ce module lui
 // fournit le texte. Trois pieges, tous couverts par les tests :
@@ -26,6 +26,13 @@ const VERIFICATION_UNAVAILABLE_MESSAGE =
 // Le detail technique reste dans la console : le visiteur recoit une phrase qui
 // lui dit quoi faire, pas une trace reseau.
 const errorMessageFor = (error) => {
+  if (error?.backend === 'cloudflare') {
+    if (error.status === 403) return VERIFICATION_UNAVAILABLE_MESSAGE;
+    if (error.status === 400 || error.status === 413) return 'Écrivez une question de 1 à 1 000 caractères.';
+    if (error.status === 422) return 'Je ne peux pas répondre à cette question. Tu peux me demander des informations sur le parcours de Valentin.';
+    if (error.status === 429) return 'Trop de demandes. Réessayez dans une minute.';
+    return 'Le chatbot est indisponible pour le moment. Vous pouvez me joindre via la page Contact.';
+  }
   if (error?.status === 503) return COLD_START_MESSAGE;
   if (error?.message === TIMEOUT_MESSAGE) return TIMEOUT_MESSAGE;
   return GENERIC_ERROR_MESSAGE;
@@ -33,6 +40,7 @@ const errorMessageFor = (error) => {
 
 // Sert au suivi d'audience : la categorie de panne, jamais son message.
 const errorKindFor = (error) => {
+  if (error?.backend === 'cloudflare' && error.status === 429) return 'rate_limited';
   if (error?.status === 503) return 'cold_start';
   if (error?.message === TIMEOUT_MESSAGE) return 'timeout';
   return 'request_failure';
@@ -52,6 +60,7 @@ const lastUserMessage = (messages) => {
  * @param {() => string | null} [options.getTurnstileToken] - jeton de verification Cloudflare.
  * @param {(options: { signal?: AbortSignal }) => Promise<string | null>} [options.waitForTurnstileToken]
  *   attend un jeton quand il n'est pas encore la ; resout `null` si l'attente est abandonnee.
+ * @param {() => void} [options.renewTurnstileToken] - renouvelle le jeton à usage unique après l’envoi.
  * @param {() => string} [options.getSessionHash] - identifiant de la discussion, voir `conversation.js`.
  * @param {(kind: string) => void} [options.onError] - suivi d'audience.
  * @param {(model: string) => void} [options.onModel] - nom du modele signe par le Space.
@@ -61,6 +70,7 @@ export const createChatHandler = ({
   typewriterOptions = {},
   getTurnstileToken = () => 'no-check',
   waitForTurnstileToken = async () => getTurnstileToken(),
+  renewTurnstileToken = () => {},
   getSessionHash = readSessionHash,
   onError = () => {},
   onModel = () => {},
@@ -114,8 +124,8 @@ export const createChatHandler = ({
     // Le jeton Cloudflare n'est pas encore la : on attend qu'il arrive au lieu
     // de refuser le message. Le visiteur garde sa question, et l'envoi part
     // tout seul des que la verification est passee.
-    if (!getTurnstileToken()) {
-      let token = null;
+    let token = getTurnstileToken();
+    if (!token) {
       try {
         token = await waitForTurnstileToken({ signal: stopController.signal });
       } catch {
@@ -136,6 +146,11 @@ export const createChatHandler = ({
       await streamResponse({
         message: question,
         history: buildHistory(messages.slice(0, -1)),
+        turnstileToken: token,
+        signal: stopController.signal,
+        onModel: (model) => {
+          if (!isStopped) onModel(model);
+        },
         // Relu a chaque envoi : le stockage du navigateur peut n'etre
         // disponible qu'apres le premier message.
         sessionHash: getSessionHash(),
@@ -162,6 +177,7 @@ export const createChatHandler = ({
         emit(emittedLength > 0 ? `\n\n${errorMessageFor(error)}` : errorMessageFor(error));
       }
     } finally {
+      renewTurnstileToken();
       signals.onClose();
     }
   };

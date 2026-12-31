@@ -322,7 +322,8 @@ visiteurs. La version juridique complète se trouve sur la
 
 Ce site est un portfolio personnel. Il ne vend rien, ne crée aucun compte
 utilisateur et ne revend aucune donnée. La collecte est réduite à ce qui est
-nécessaire pour mesurer l'audience et permettre une prise de contact.
+nécessaire pour mesurer l'audience, permettre une prise de contact et faire
+fonctionner le chatbot.
 
 ## Responsable du traitement
 
@@ -339,6 +340,12 @@ Valentin Fiess, 34470 Pérols, France. Contact : [formulaire de contact](/contac
 - **Formulaire de contact.** Les informations que vous saisissez volontairement
   (nom, email, message) servent uniquement à vous répondre. L'envoi transite par
   EmailJS et est protégé par Cloudflare Turnstile.
+- **Chatbot.** Votre question et les derniers échanges sont transmis à Mistral AI
+  pour générer la réponse. Langfuse reçoit des traces techniques qui peuvent
+  contenir la question, l'historique, la réponse et un identifiant de discussion,
+  pour mesurer la qualité des réponses et diagnostiquer les erreurs. Leur durée
+  de conservation dépend des réglages du projet Langfuse. Évitez de saisir des
+  informations personnelles ou confidentielles dans le chat.
 - **Journaux techniques.** L'hébergeur conserve des journaux de connexion
   standard, nécessaires à la sécurité et au bon fonctionnement du service.
 
@@ -880,9 +887,8 @@ l'infrastructure.`,
 questions sur les expériences, les compétences et les projets, en s'appuyant sur
 le CV comme source.
 
-Le modèle est hébergé sur un espace Hugging Face. C'est une démonstration
-interactive destinée aux visiteurs humains : elle n'expose pas d'API publique et
-n'est pas prévue pour être appelée par un agent. Un agent qui cherche ces mêmes
+C'est une démonstration interactive destinée aux visiteurs humains, sans API
+publique d'intégration. Un agent qui cherche ces mêmes
 informations doit lire [/about.md](/about.md), plus direct et plus fiable.`,
   },
 
@@ -940,7 +946,7 @@ sections. Une version résumée et plus lisible est disponible sur
 
 1. **Introduction** — portée du document et responsable du traitement.
 2. **Données collectées** — informations transmises via le formulaire de
-   contact et données de navigation.
+   contact, échanges avec le chatbot et données de navigation.
 3. **Finalité des données** — répondre aux messages reçus et mesurer
    l'audience du site.
 4. **Destinataires** — les données ne sont ni vendues ni transmises à des fins

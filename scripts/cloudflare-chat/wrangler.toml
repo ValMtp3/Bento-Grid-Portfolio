@@ -1,0 +1,25 @@
+name = "portfolio-chatbot"
+main = "index.js"
+compatibility_date = "2026-12-30"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "valentin-fiess.fr/api/chat", zone_name = "valentin-fiess.fr" }]
+
+[vars]
+CHAT_HOSTNAME = "valentin-fiess.fr"
+
+[[durable_objects.bindings]]
+name = "MISTRAL_COORDINATOR"
+class_name = "MistralCoordinator"
+
+[exports.MistralCoordinator]
+type = "durable-object"
+storage = "sqlite"
+
+[[ratelimits]]
+name = "CHAT_RATE_LIMIT"
+namespace_id = "48731"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60

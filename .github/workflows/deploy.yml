@@ -75,6 +75,7 @@ jobs:
       # pire a diagnostiquer. On echoue donc avant de construire.
       - name: Check build secrets
         env:
+          VITE_CHATBOT_BACKEND: ${{ vars.VITE_CHATBOT_BACKEND }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_API: ${{ secrets.VITE_EMAILJS_API }}
@@ -92,10 +93,15 @@ jobs:
           done
 
           [ "$missing" -eq 0 ] || exit 1
+          case "${VITE_CHATBOT_BACKEND:-}" in
+            ""|huggingface|cloudflare) ;;
+            *) echo "::error::VITE_CHATBOT_BACKEND doit valoir huggingface ou cloudflare." ; exit 1 ;;
+          esac
           echo "Les quatre secrets de build sont presents."
 
       - name: Build site
         env:
+          VITE_CHATBOT_BACKEND: ${{ vars.VITE_CHATBOT_BACKEND }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_API: ${{ secrets.VITE_EMAILJS_API }}
