@@ -1,12 +1,35 @@
 {
-  "generatedAt": "2026-12-27T12:17:36.339Z",
+  "generatedAt": "2027-01-01T04:28:29.503Z",
   "github": {
-    "lastCommit": null,
+    "lastCommit": {
+      "repo": "ValMtp3/Bento-Grid-Portfolio",
+      "sha": "32545d4313767ff0062342036796d3273bdb7149",
+      "date": "2026-12-31T09:10:49Z",
+      "message": "feat(chatbot): héberger le moteur Mistral sur Cloudflare (#108)",
+      "url": "https://github.com/ValMtp3/Bento-Grid-Portfolio/commit/32545d4313767ff0062342036796d3273bdb7149"
+    },
     "week": {
       "days": 7,
-      "commits": 0,
-      "repos": 0,
-      "languages": []
+      "commits": 1,
+      "repos": 1,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 80
+        },
+        {
+          "name": "Python",
+          "share": 9
+        },
+        {
+          "name": "Docs",
+          "share": 8
+        },
+        {
+          "name": "Config",
+          "share": 2
+        }
+      ]
     }
   },
   "om": {
