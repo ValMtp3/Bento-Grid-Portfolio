@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T07:35:41.869Z",
+  "generatedAt": "2027-01-02T07:00:31.782Z",
   "mix": [
     {
       "label": "Crypto",
@@ -47,7 +47,7 @@
     "workingShare": 5
   },
   "behaviour": {
-    "avgHoldingDays": 202,
+    "avgHoldingDays": 203,
     "oldestPositionMonths": 10,
     "ordersLast30d": 14,
     "buyRatio": 100,
